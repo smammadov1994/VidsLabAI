@@ -34,7 +34,7 @@ export const HOME_FAQ: { q: string; a: ReactNode; open?: boolean }[] = [
     a: (
       <>
         {"Yes. Give Claude Code, Cursor, Codex or any agent your API key and the VidsLab agent skill: it calls the API for you. See the "}
-        <a href="https://docs.vidslab.ai/agent-skill" target="_blank" rel="noopener" data-docs-site="">
+        <a href="/docs/agent-skill" target="_blank" rel="noopener" data-docs-site="">
           agent docs
         </a>
         .

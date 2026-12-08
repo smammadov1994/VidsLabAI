@@ -207,7 +207,7 @@ export default function CreateVideoToVideoPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Seed Audio 1.5 Translate at $0.01334 per second, Wan 4 Preview at $0.025 per second, MiniMax H3 at $0.045 per second. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
+        <a href="/docs/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>

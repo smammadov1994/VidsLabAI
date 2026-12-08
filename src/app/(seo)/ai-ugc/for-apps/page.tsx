@@ -97,7 +97,7 @@ export default function AiUgcForAppsPage() {
             <h2 className="vls-h2">Make the parts yourself</h2>
             <p className="vls-sub">
               {"Prefer to make the stills and clips yourself? These are the models. "}
-              <a href="https://docs.vidslab.ai/system-runs">Run a system</a>
+              <a href="/docs/system-runs">Run a system</a>
               {" instead to let VidsLab do every step."}
             </p>
           </div>

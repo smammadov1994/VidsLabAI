@@ -353,7 +353,7 @@ export default function CreateImageEditingPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Flux 3 Klein at $0.01 per image, Seedream 5.5 at $0.0192 per image, Seedream 5.0 Flash at $0.02 per image. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
+        <a href="/docs/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>

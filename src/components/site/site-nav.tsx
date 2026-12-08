@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand-mark";
 
-export const DOCS_URL = "https://docs.vidslab.ai/";
+export const DOCS_URL = "/docs/";
 
 /**
  * The public nav bar and its phone menu sheet (landing/hero.js on the live site):

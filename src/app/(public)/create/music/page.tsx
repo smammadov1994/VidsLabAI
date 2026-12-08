@@ -77,7 +77,7 @@ export default function CreateMusicPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Seed Audio 1.5 Audio Separation at $0.0018 per second, Suno V6 at $0.08 per job. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
+        <a href="/docs/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>

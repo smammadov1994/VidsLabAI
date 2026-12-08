@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type 
 
 export type AppNav = "models" | "docs" | "pricing" | "systems" | "status";
 
-const DOCS_SITE = "https://docs.vidslab.ai";
+const DOCS_SITE = "/docs";
 const SUPPORT_MAIL = "support@vidslab.ai";
 const LOG_IN = "/sign-in?next=%2Fhome";
 const GET_STARTED = "/sign-in?mode=up&next=%2Fhome";

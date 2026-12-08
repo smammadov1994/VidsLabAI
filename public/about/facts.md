@@ -38,11 +38,11 @@ VidsLab (vidslab.ai) is one API key for 100 image, video and audio models from 1
 ## Links
 
 - API base URL: https://vidslab.ai/v1
-- Docs: https://docs.vidslab.ai
+- Docs: https://vidslab.ai/docs
 - Pricing: https://vidslab.ai/pricing
 - Models: https://vidslab.ai/models
-- CLI docs: https://docs.vidslab.ai/cli
+- CLI docs: https://vidslab.ai/docs/cli
 - Agent Skill: https://vidslab.ai/SKILL.md
-- Agent Skill guide: https://docs.vidslab.ai/agent-skill
+- Agent Skill guide: https://vidslab.ai/docs/agent-skill
 - llms.txt: https://vidslab.ai/llms.txt
 - GitHub: https://github.com/vidslab-ai

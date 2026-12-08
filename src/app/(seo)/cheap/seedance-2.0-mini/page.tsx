@@ -32,7 +32,7 @@ export default function CheapSeedance20MiniPage() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="/docs/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />

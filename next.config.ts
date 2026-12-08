@@ -5,7 +5,7 @@ type CatalogModel = { id: string; slug: string; kind: string };
 const models = (catalog as { data: { models: CatalogModel[] } }).data.models;
 
 /** Signed-in app routes. Signed out, the live site sends these to sign-in and comes back after. */
-const APP_ROUTES = ["home", "api-keys", "credits", "support", "logs", "usage", "account", "team", "billing", "welcome"];
+const APP_ROUTES = ["playground", "research", "home", "api-keys", "credits", "support", "logs", "usage", "account", "team", "billing", "welcome"];
 
 /**
  * `npm run build:pages` sets PAGES_EXPORT=1: a static export to out/ for GitHub Pages, served from PAGES_BASE_PATH
@@ -38,8 +38,16 @@ const nextConfig: NextConfig = {
     },
   },
   // A static host can't run these; the Pages build writes them as HTML redirect pages instead.
-  ...(PAGES ? {} : { redirects }),
+  ...(PAGES ? {} : { redirects, rewrites }),
 };
+
+/** The docs are static pages in public/docs (one index.html per page): serve /docs/setup from /docs/setup/index.html. */
+async function rewrites() {
+  return [
+    { source: "/docs", destination: "/docs/index.html" },
+    { source: "/docs/:path+", destination: "/docs/:path+/index.html" },
+  ];
+}
 
 async function redirects() {
   return [

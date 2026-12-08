@@ -46,7 +46,7 @@ curl -s -X POST https://vidslab.ai/v1/generations \
 | `GET /v1/compare` | Live side-by-side price comparisons across platforms in one JSON file. No key. |
 | `GET /v1/status` | Each model's status. |
 | `POST /v1/estimate` | Price one call. Free, no key. |
-| `POST /v1/chat/completions` | A text model's answer (`kind=text`), in the OpenAI chat shape, whole or streamed. `usage.price_usd` is what it cost. See https://docs.vidslab.ai/text-models.md. |
+| `POST /v1/chat/completions` | A text model's answer (`kind=text`), in the OpenAI chat shape, whole or streamed. `usage.price_usd` is what it cost. See https://vidslab.ai/docs/text-models.md. |
 | `POST /v1/generations/quote` | Quote the exact request with your key: `quoted_usd`, `reserved_usd`, `enough_credit`. Free, holds nothing. |
 | `POST /v1/generations` | Start a generation (`model`, `input`, `max_cost_usd`; header `Idempotency-Key`). Answers a `gen_...` id. |
 | `GET /v1/generations/{id}?wait=60` | Read a generation; waits up to 60 seconds for it to finish. |
@@ -77,7 +77,7 @@ curl -s -X POST https://vidslab.ai/v1/generations \
 
 When the catalog says `"coming_soon": true`, or a start answers `404 coming_soon`, Systems are coming soon: nothing can be started yet. Tell the user Systems are coming soon, and offer to make the video with the model endpoints instead.
 
-Full docs: https://docs.vidslab.ai (every page also as Markdown; live price table: `https://vidslab.ai/pricing.md`; everything in one file: `https://vidslab.ai/llms-full.txt`).
+Full docs: https://vidslab.ai/docs (every page also as Markdown; live price table: `https://vidslab.ai/pricing.md`; everything in one file: `https://vidslab.ai/llms-full.txt`).
 
 ## Which model to use
 
@@ -103,7 +103,7 @@ Never pick a model, an option or a price from memory: the catalogue changes. Rea
 
 Reading one model (`GET /v1/models/{id}`): `params` is every field `input` may carry, each with `required`, its allowed `values`, `min` / `max`, and for a file its `file.types` and size in `file.mb`. A field that is not in `params` is refused, never ignored. `prices` is USD per `unit`, keyed by setting (`*` is one price for every setting; a key such as a resolution is the price at that setting). `limits` lists combinations it refuses.
 
-Some models have notes of their own (how a voice is cloned from a recording, how reference files are named in the prompt, what each setting does, how the length is priced): read `https://docs.vidslab.ai/model-list.md` before the first call to a model you have not used, and `https://docs.vidslab.ai/input-fields.md` for every input field with an example per kind.
+Some models have notes of their own (how a voice is cloned from a recording, how reference files are named in the prompt, what each setting does, how the length is priced): read `https://vidslab.ai/docs/model-list.md` before the first call to a model you have not used, and `https://vidslab.ai/docs/input-fields.md` for every input field with an example per kind.
 
 ## Research: find videos that work
 

@@ -122,7 +122,7 @@ export default function AlternativesPage() {
       <h2>What stays the same whichever provider you leave</h2>
       <p>
         {"VidsLab takes one request shape for every model, prices each option in US dollars with the billing unit named, and charges only for successes. Moving a call over means changing the base URL, the key and the model id; the "}
-        <a href="https://docs.vidslab.ai/quickstart">quickstart</a>
+        <a href="/docs/quickstart">quickstart</a>
         {" walks through it with a working request."}
       </p>
       <p>

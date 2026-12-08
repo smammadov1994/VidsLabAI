@@ -1,0 +1,4472 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VidsLab API",
+    "version": "2026-11-01",
+    "summary": "One key for the top image, video and audio models, each at the lowest price.",
+    "description": "Prepaid and pay-per-outcome: you pay the listed price; if a backup route has to finish a call it can cost more, but never more than was held on your balance when it started, and a failed run costs nothing. A success is charged once. Docs: https://vidslab.ai/docs. Machine-readable: https://vidslab.ai/llms.txt.",
+    "contact": {
+      "email": "support@vidslab.ai"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://vidslab.ai",
+      "description": "Production"
+    }
+  ],
+  "externalDocs": {
+    "description": "VidsLab API docs",
+    "url": "https://vidslab.ai/docs"
+  },
+  "tags": [
+    {
+      "name": "Models",
+      "description": "The catalogue, status and free estimates. No key."
+    },
+    {
+      "name": "Generations",
+      "description": "Start and poll generations. API key required."
+    },
+    {
+      "name": "Systems",
+      "description": "Run a system: a whole video, start to finish, with checkpoints to approve. The catalogue is public; runs need an API key."
+    },
+    {
+      "name": "Text",
+      "description": "Text models, in the OpenAI chat shape. API key required."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    },
+    {
+      "apiKeyHeader": []
+    }
+  ],
+  "paths": {
+    "/v1/models": {
+      "get": {
+        "operationId": "listModels",
+        "summary": "List models",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Kind"
+          },
+          {
+            "$ref": "#/components/parameters/Maker"
+          },
+          {
+            "$ref": "#/components/parameters/Search"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Every available model.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelList"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/open/catalog": {
+      "get": {
+        "operationId": "listModelsOpenCatalog",
+        "summary": "List models (alias of /v1/models)",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Kind"
+          },
+          {
+            "$ref": "#/components/parameters/Maker"
+          },
+          {
+            "$ref": "#/components/parameters/Search"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Every available model.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelList"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/models/{id}": {
+      "get": {
+        "operationId": "getModel",
+        "summary": "One model",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ModelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "operationId": "getStatus",
+        "summary": "Each model's status",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusList"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/balance": {
+      "get": {
+        "operationId": "getBalance",
+        "summary": "The API balance",
+        "description": "What this key's account can spend now. Free, read only, any key.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BalanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/uploads": {
+      "get": {
+        "operationId": "listUploads",
+        "summary": "List your uploaded files",
+        "description": "The files this account uploaded that are still kept (about a week), newest first, each with a fresh link to put in an input field. Use one again instead of uploading the same file twice. Free, read only.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "audio"
+              ]
+            },
+            "description": "Only files of this kind."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "object",
+                    "data"
+                  ],
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "list"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "url",
+                          "mime",
+                          "kind",
+                          "bytes",
+                          "created_at",
+                          "expires_at"
+                        ],
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "The link to put in an input field."
+                          },
+                          "mime": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "image",
+                              "video",
+                              "audio"
+                            ]
+                          },
+                          "bytes": {
+                            "type": "integer"
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "expires_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "When the link, or the file itself, stops working."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      },
+      "post": {
+        "operationId": "uploadFile",
+        "summary": "Upload a file",
+        "description": "Send the file itself as the request body (no multipart), with its type in Content-Type and, if you like, its name in X-File-Name. The answer is a link to put in an input field. Pictures (JPEG, PNG, WEBP, GIF) up to 20 MB, videos (MP4, MOV, WEBM) up to 200 MB, sounds (MP3, WAV, M4A, OGG, WEBM) up to 50 MB. The real type is checked against the bytes. Files are kept 7 days. Free.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/gif": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "video/mp4": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "video/quicktime": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "video/webm": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "audio/mpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "audio/wav": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "audio/mp4": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "audio/ogg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "audio/webm": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-File-Name",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "The file's name, for your own records. It never becomes part of the link."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "description": "file_too_large: over the limit for its kind.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "unsupported_media_type: not a picture, video or sound we take, or not what its Content-Type says.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Authentication throttling can return rate_limited with Retry-After and without limits or retry_after_seconds. Per account by default, upload admission returns rate_limited above 600 uploads a minute and too_many_uploads when 64 uploads are already running per API process. Daily bytes are unlimited unless the deployment configures a cap, in which case exceeding it returns daily_upload_limit.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadRateLimitError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/estimate": {
+      "post": {
+        "operationId": "estimate",
+        "summary": "Price one call (free, no key)",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/compare": {
+      "get": {
+        "operationId": "listComparisons",
+        "summary": "Live side-by-side price comparisons (no key)",
+        "description": "Returns every compared model's live VidsLab prices alongside other platforms' public prices, with source URLs and check dates.",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "All public price comparisons.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareList"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/open/estimate": {
+      "post": {
+        "operationId": "estimateOpen",
+        "summary": "Price one call (free, no key)",
+        "tags": [
+          "Models"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/generations": {
+      "post": {
+        "operationId": "createGeneration",
+        "summary": "Start a generation",
+        "description": "Checks and prices the input, holds the price on the prepaid API wallet, and queues the job. Always asynchronous: poll GET /v1/generations/{id}. A failed job is never charged.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Queued (or the existing job for a repeated Idempotency-Key).",
+            "headers": {
+              "x-wallet-remaining-cents": {
+                "description": "Available balance after this job's hold, in cents.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-wallet-resets-at": {
+                "description": "When included monthly credit resets.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listGenerations",
+        "summary": "List your generations",
+        "description": "Your account's generations, newest first, 25 to a page. Free and never rate limited.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ListLimit"
+          },
+          {
+            "$ref": "#/components/parameters/StartingAfter"
+          },
+          {
+            "$ref": "#/components/parameters/ListStatus"
+          },
+          {
+            "$ref": "#/components/parameters/ListModel"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/v1/generations/quote": {
+      "post": {
+        "operationId": "quoteGeneration",
+        "summary": "Quote a generation (free, makes nothing)",
+        "description": "The same body as POST /v1/generations, the same checks and the same price, but nothing is created or held. Answers what it would cost, what is reserved, how long it is expected to take and whether your wallet has the credit. Needs a key (it reads your wallet). /v1/estimate stays the keyless price.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/v1/video-router/generate": {
+      "post": {
+        "operationId": "createGenerationVideoRouter",
+        "summary": "Start a generation (alias)",
+        "description": "Checks and prices the input, holds the price on the prepaid API wallet, and queues the job. Always asynchronous: poll GET /v1/generations/{id}. A failed job is never charged.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Queued (or the existing job for a repeated Idempotency-Key).",
+            "headers": {
+              "x-wallet-remaining-cents": {
+                "description": "Available balance after this job's hold, in cents.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-wallet-resets-at": {
+                "description": "When included monthly credit resets.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/v1/image-router/generate": {
+      "post": {
+        "operationId": "createGenerationImageRouter",
+        "summary": "Start a generation (alias)",
+        "description": "Checks and prices the input, holds the price on the prepaid API wallet, and queues the job. Always asynchronous: poll GET /v1/generations/{id}. A failed job is never charged.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Queued (or the existing job for a repeated Idempotency-Key).",
+            "headers": {
+              "x-wallet-remaining-cents": {
+                "description": "Available balance after this job's hold, in cents.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-wallet-resets-at": {
+                "description": "When included monthly credit resets.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/v1/generations/{id}": {
+      "get": {
+        "operationId": "getGeneration",
+        "summary": "Poll a generation",
+        "description": "Free and never rate limited. Send wait=60 to have the answer held until the generation finishes (at most 60 seconds), instead of polling every few seconds. Every answer is Cache-Control: no-store; an unfinished one carries Retry-After.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GenerationId"
+          },
+          {
+            "name": "wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 0
+            },
+            "description": "Hold the answer up to this many seconds (0 to 60; more counts as 60): it returns as soon as the status leaves queued or running, else at the deadline with the generation as it stands. Anything but whole seconds: 400 invalid_wait."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/generations/{id}/content": {
+      "get": {
+        "operationId": "getGenerationContent",
+        "summary": "The finished file",
+        "description": "A redirect (302) to the finished file in VidsLab's storage, signed for this call. Send the key; do not forward it to the file. 409 not_ready until the generation has succeeded.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GenerationId"
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "The file.",
+            "headers": {
+              "Location": {
+                "description": "Signed link to the file.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/v1/generations/{id}/content/{n}": {
+      "get": {
+        "operationId": "getGenerationContentN",
+        "summary": "The nth finished file",
+        "description": "A redirect (302) to the finished file in VidsLab's storage, signed for this call. Send the key; do not forward it to the file. 409 not_ready until the generation has succeeded.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GenerationId"
+          },
+          {
+            "$ref": "#/components/parameters/OutputNumber"
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "The file.",
+            "headers": {
+              "Location": {
+                "description": "Signed link to the file.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}": {
+      "get": {
+        "operationId": "getJob",
+        "summary": "Poll a generation (alias)",
+        "description": "Free and never rate limited. Send wait=60 to have the answer held until the generation finishes (at most 60 seconds), instead of polling every few seconds. Every answer is Cache-Control: no-store; an unfinished one carries Retry-After.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GenerationId"
+          },
+          {
+            "name": "wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 0
+            },
+            "description": "Hold the answer up to this many seconds (0 to 60; more counts as 60): it returns as soon as the status leaves queued or running, else at the deadline with the generation as it stands. Anything but whole seconds: 400 invalid_wait."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}/status": {
+      "get": {
+        "operationId": "getJobStatus",
+        "summary": "Poll a generation (alias)",
+        "description": "Free and never rate limited. Send wait=60 to have the answer held until the generation finishes (at most 60 seconds), instead of polling every few seconds. Every answer is Cache-Control: no-store; an unfinished one carries Retry-After.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GenerationId"
+          },
+          {
+            "name": "wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 0
+            },
+            "description": "Hold the answer up to this many seconds (0 to 60; more counts as 60): it returns as soon as the status leaves queued or running, else at the deadline with the generation as it stands. Anything but whole seconds: 400 invalid_wait."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}/result": {
+      "get": {
+        "operationId": "getJobResult",
+        "summary": "Poll a generation (alias)",
+        "description": "Free and never rate limited. Send wait=60 to have the answer held until the generation finishes (at most 60 seconds), instead of polling every few seconds. Every answer is Cache-Control: no-store; an unfinished one carries Retry-After.",
+        "tags": [
+          "Generations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GenerationId"
+          },
+          {
+            "name": "wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60,
+              "default": 0
+            },
+            "description": "Hold the answer up to this many seconds (0 to 60; more counts as 60): it returns as soon as the status leaves queued or running, else at the deadline with the generation as it stands. Anything but whole seconds: 400 invalid_wait."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/system-runs/catalog": {
+      "get": {
+        "operationId": "listSystems",
+        "summary": "The systems you can run",
+        "description": "Public, no key. May be cached for 10 minutes.",
+        "tags": [
+          "Systems"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/system-runs": {
+      "post": {
+        "operationId": "startSystemRun",
+        "summary": "Run a system",
+        "description": "While systems are coming soon (the catalog says coming_soon: true) this answers 404 coming_soon and nothing is started or charged. Otherwise it holds a small amount on your balance and starts the run at once. The run is billed to your balance as it goes (its media steps at their usual prices, and its own planning and writing); its answers name no price, and what it cost shows in Credits and in your usage logs. A balance that cannot start it answers 429 api_wallet_exhausted; one that runs short on the way makes the run wait (needs_input, error.code insufficient_credit) until you add credit and approve.",
+        "tags": [
+          "Systems"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RunIdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemRunRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A replay of a run that is already over.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRun"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The run, started.",
+            "headers": {
+              "x-wallet-remaining-cents": {
+                "description": "Available balance after this job's hold, in cents.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-wallet-resets-at": {
+                "description": "When included monthly credit resets.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listSystemRuns",
+        "summary": "Your system runs, newest first",
+        "tags": [
+          "Systems"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRunList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/system-runs/{system_run_id}": {
+      "get": {
+        "operationId": "getSystemRun",
+        "summary": "Read a system run",
+        "description": "Read it about every 10 seconds while queued or running. needs_approval: approve the waiting checkpoint, or reply with a change.",
+        "tags": [
+          "Systems"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SystemRunId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/system-runs/{system_run_id}/messages": {
+      "post": {
+        "operationId": "replySystemRun",
+        "summary": "Reply to the run",
+        "description": "Answers to its questions, a change at a checkpoint, a detail.",
+        "tags": [
+          "Systems"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SystemRunId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "inputs": {
+                    "$ref": "#/components/schemas/SystemRunRequest/properties/inputs"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "system_run_ended, system_run_busy or system_run_conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/system-runs/{system_run_id}/approve": {
+      "post": {
+        "operationId": "approveSystemRun",
+        "summary": "Say yes",
+        "description": "Go on past the checkpoint (waiting_for checkpoint), after a pause (for example once credit was added), or past the limit you set (waiting_for quote). With run_rest the yes also covers the rest of the run: no more checkpoints.",
+        "tags": [
+          "Systems"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SystemRunId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "checkpoint_id": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "run_rest": {
+                    "type": "boolean",
+                    "description": "Yes, and make the rest without stopping again."
+                  },
+                  "max_price_usd": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Optional, with run_rest: a limit on what the whole run spends on media. A step over it waits. Taken only when your balance covers it."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "system_run_ended, system_run_busy or system_run_conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/system-runs/{system_run_id}/cancel": {
+      "post": {
+        "operationId": "cancelSystemRun",
+        "summary": "Stop a system run",
+        "description": "What it made is kept and nothing more is charged. Safe to repeat.",
+        "tags": [
+          "Systems"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SystemRunId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "system_run_ended, system_run_busy or system_run_conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "operationId": "createChatCompletion",
+        "summary": "A text model's answer",
+        "description": "Holds the most the call can cost and charges the tokens it used, once. With stream: true the answer is server events (chat.completion.chunk) ending in data: [DONE]. A refused call is free; one that fails after the model has run is billed for what it used (price_usd in its error).",
+        "tags": [
+          "Text"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_:.-]{8,100}$"
+            },
+            "description": "A key that already made a call answers 409: nothing is sent or charged again."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatCompletionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompletion"
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "idempotency_key_in_progress or idempotency_key_used.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Over 20 MB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer vidslab_sk_... (an API key from the dashboard)."
+      },
+      "apiKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "parameters": {
+      "ModelId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+        },
+        "example": "seedance-2.5"
+      },
+      "GenerationId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^gen_[A-Za-z0-9_-]{4,80}$"
+        }
+      },
+      "Kind": {
+        "name": "kind",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "video",
+            "image",
+            "audio",
+            "lipsync",
+            "upscale"
+          ]
+        }
+      },
+      "Maker": {
+        "name": "maker",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Only this maker's models (any case)."
+      },
+      "Search": {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": "Only models whose id, name, maker or description has every word. q is the same."
+      },
+      "ListLimit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        }
+      },
+      "StartingAfter": {
+        "name": "starting_after",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^gen_[A-Za-z0-9_-]{4,80}$"
+        },
+        "description": "The last id of the page before."
+      },
+      "ListStatus": {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "running",
+            "succeeded",
+            "failed"
+          ]
+        }
+      },
+      "ListModel": {
+        "name": "model",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Only this model's generations."
+      },
+      "OutputNumber": {
+        "name": "n",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "description": "Which file, from 1."
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_:.-]{8,100}$"
+        },
+        "description": "A retry with the same key returns the job the first call made: nothing is started, held or charged twice. Tied to your account and to that first job."
+      },
+      "SystemRunId": {
+        "name": "system_run_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^srun_[0-9a-f]{32}$"
+        }
+      },
+      "RunIdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "description": "For the rest of the UTC day the same key with the same request returns the original run (header idempotent-replayed: true); with a different request it is refused (409 idempotency_conflict)."
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid request: invalid_json, invalid_request, invalid_input, variant_unavailable, max_price_exceeded, free_app_only, invalid_idempotency_key, invalid_wait, invalid_webhook_url, invalid_limit, invalid_status, invalid_model or invalid_starting_after.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "not_ready (the generation has not finished) or generation_failed (it failed, so there is no file).",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unprocessable": {
+        "description": "max_cost_exceeded or max_wait_exceeded: your max_cost_usd or max_wait_s leaves no route that can take the call. Nothing was held.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "unauthorized: the key is missing, unknown, revoked or expired.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "api_key_required, api_key_scope_forbidden or developer_access_forbidden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "model_not_found, generation_not_found, expired, output_not_found or not_found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Gone": {
+        "description": "model_retired: the model was taken out of the catalogue and can no longer be run. The message names a listed model to use instead when there is a close one.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooLarge": {
+        "description": "request_too_large: the body is over 1 MB.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooMany": {
+        "description": "rate_limited, read_rate_limited, request_per_minute, request_per_minute_user, request_per_day, api_wallet_exhausted or api_key_budget_exhausted.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "api_wallet_reconciliation_required: the balance is held for a billing review.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "api_error, internal_error or unavailable: something went wrong on our side. Retry with the same Idempotency-Key.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "What to make."
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "What to avoid."
+          },
+          "images": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|data:[A-Za-z]+/[A-Za-z0-9.+-]+;base64,)",
+              "maxLength": 1900000
+            },
+            "description": "Reference images, each a public https URL or a base64 data URL; a first frame or main reference goes first. At most the model's params.images.max (16 when it sets none)."
+          },
+          "image_mode": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "How images are read on a model with both first frames and references: first_frame (images[0] opens the video) or reference (every image is a reference). Left out, one image alone is a first frame and more are references."
+          },
+          "end_image": {
+            "type": "string",
+            "pattern": "^(https://|data:[A-Za-z]+/[A-Za-z0-9.+-]+;base64,)",
+            "maxLength": 1900000,
+            "description": "The last frame (https URL or base64 data URL)."
+          },
+          "video": {
+            "type": "string",
+            "pattern": "^(https://|data:[A-Za-z]+/[A-Za-z0-9.+-]+;base64,)",
+            "maxLength": 1900000,
+            "description": "A reference or source video (https URL or base64 data URL). Selects the +video_input variant where one exists."
+          },
+          "videos": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|data:[A-Za-z]+/[A-Za-z0-9.+-]+;base64,)",
+              "maxLength": 1900000
+            },
+            "description": "More reference videos, after video. video and videos together are at most the model's params.videos.max; every clip's seconds are billed on the +video_input price."
+          },
+          "audio": {
+            "type": "string",
+            "pattern": "^(https://|data:[A-Za-z]+/[A-Za-z0-9.+-]+;base64,)",
+            "maxLength": 1900000,
+            "description": "A source or reference sound (https URL or base64 data URL). For Talking Video (vidslab-video-flash), any playable audio or video file with sound can be supplied as the voice reference and is converted on our backend (optional: leave out to use the model's own voice)."
+          },
+          "audios": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|data:[A-Za-z]+/[A-Za-z0-9.+-]+;base64,)",
+              "maxLength": 1900000
+            },
+            "description": "More reference sounds, after audio. audio and audios together are at most the model's params.audios.max."
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 7200,
+            "description": "Seconds of output, within the model's params.duration min and max. For models with duration_must_cover, at least the input file's length in whole seconds."
+          },
+          "resolution": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "One of the model's params.resolution.values, e.g. 720p or 2k."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "One of the model's params.aspect_ratio.values, e.g. 9:16."
+          },
+          "quality": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "One of the model's params.quality.values."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "description": "Ask for sound where the model makes it. Selects the +audio variant."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Repeatable results where supported."
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "How many images, up to the model's params.n.max (4 at most today)."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Text to speak or lyrics (voice and music models). For Talking Video (vidslab-video-flash), the exact spoken script: up to 10 seconds per video (about 25 words)."
+          },
+          "voice": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "A voice id or name (voice models)."
+          },
+          "accent": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional spoken accent hint (for example American, British, Canadian or Western), for models that take it."
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Model-specific options, at most 8 KB as JSON."
+          }
+        },
+        "description": "Only the fields listed in the model's params are accepted; any other is refused (400), never dropped, except a field a model has stopped taking: it is ignored and named in the answer's warnings. Build on params only. Values are matched without regard to case. Omitted resolution, quality, aspect_ratio and duration get the model's first allowed value."
+      },
+      "EstimateRequest": {
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "examples": [
+              "seedance-2.5",
+              "seedance-2.5-boost"
+            ]
+          },
+          "input": {
+            "$ref": "#/components/schemas/Input"
+          }
+        },
+        "description": "The flat form (input fields at the top level of the body) is read as `input` too."
+      },
+      "GenerationRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "input"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "examples": [
+              "seedance-2.5",
+              "seedance-2.5-boost"
+            ]
+          },
+          "input": {
+            "$ref": "#/components/schemas/Input"
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 0,
+            "deprecated": true,
+            "description": "The older name of the cap, still accepted: a price above it answers 400 max_price_exceeded and nothing is held. Prefer max_cost_usd."
+          },
+          "max_cost_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The most you will pay for the call. A route whose price for the call is above it is skipped; when none is left the answer is 422 max_cost_exceeded and nothing is held. Checked again on the measured reference-video price. Quote the exact request first (POST /v1/generations/quote) and pass the quote."
+          },
+          "webhook_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2000,
+            "description": "A public https address: one POST when the generation succeeds or fails, JSON {event: generation.succeeded or generation.failed, generation: {id, object, status}} (no outputs or links: read GET /v1/generations/{id} with your key for them), header x-vidslab-event; retried a few times. A webhook is a nudge: read GET /v1/generations/{id} to confirm. Not https: 400 invalid_webhook_url."
+          },
+          "max_wait_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 86400,
+            "description": "A route is used only if it is expected to finish within this many seconds, and no new route is tried once this long has passed. When no route is left: 422 max_wait_exceeded. On a wholesale account it keeps working after the submit, as the latest moment the job may start: a job still waiting in our line then is tried on every route that can start it, at that route's own price and never above what was held, and once started runs to its end; if none can, the job fails with max_wait_exceeded and nothing is charged. Our line's own limit (10 minutes today) comes first when shorter."
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "route-1",
+              "route-2",
+              "route-3"
+            ],
+            "default": "auto",
+            "description": "auto: the cheapest healthy route with failover. route-N: start from that place in the ranking."
+          }
+        }
+      },
+      "ParamSpec": {
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "file": {
+            "type": "object",
+            "description": "What each file of a list must be (videos covers video, audios covers audio). A file outside it fails the generation before anything is charged.",
+            "properties": {
+              "types": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Accepted MIME types."
+              },
+              "mb": {
+                "type": "number",
+                "description": "The largest file, in MB."
+              },
+              "max_bytes": {
+                "type": "number",
+                "description": "The largest file in bytes, when set exactly (wins over mb)."
+              },
+              "convert": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "A type that is stored as another (e.g. image/webp as image/png)."
+              },
+              "seconds": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "total": {
+                    "type": "number"
+                  }
+                },
+                "description": "Seconds each clip or sound may run (min, max) and all of them together (total)."
+              },
+              "pixels": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "description": "Width x height of each clip."
+              }
+            }
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "On extra only: the only keys the model takes. Any other key is refused with 400."
+          },
+          "options": {
+            "type": "object",
+            "description": "On extra only: what a key takes. A value outside it is refused with 400 before anything is held.",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {},
+                  "description": "The allowed values."
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "integer": {
+                  "type": "boolean",
+                  "description": "A whole number."
+                }
+              }
+            }
+          },
+          "max_bytes": {
+            "type": "number",
+            "description": "On a text field: the longest value in UTF-8 bytes."
+          }
+        }
+      },
+      "Model": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "maker",
+          "kind",
+          "unit",
+          "prices",
+          "params",
+          "featured",
+          "routes",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "examples": [
+              "seedance-2.5",
+              "seedance-2.5-boost"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "maker": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image",
+              "audio",
+              "lipsync",
+              "upscale",
+              "text"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "per_second",
+              "per_image",
+              "per_job",
+              "per_1k_chars",
+              "per_minute",
+              "per_1m_tokens"
+            ],
+            "description": "per_second (from duration), per_image (from n), per_job (1), per_1k_chars (each started 1,000 characters of text; a Chinese, Japanese or Korean character counts as two), per_minute (each started minute)."
+          },
+          "description": {
+            "type": "string"
+          },
+          "prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "USD per unit by variant key: the resolution or quality, then +audio and +video_input flags; * for a single price."
+          },
+          "list_prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Only while a promotional price runs: the list price per unit of each discounted variant. prices is what a call is charged now; from discount_ends_at on, prices holds these and this field is gone."
+          },
+          "discount_ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only with list_prices: when the promotional price ends (UTC). A call started before it is charged the promotional price."
+          },
+          "voice_fee_usd": {
+            "type": "number",
+            "description": "Only on a model that makes a voice from a reference recording (audio): USD added once to the call that makes a new voice. In the estimate and the hold of every call with a recording; charged once per voice, so the same recording sent again pays for its words alone."
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ParamSpec"
+            },
+            "description": "The input fields this model takes."
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "still": {
+                "type": "string"
+              },
+              "video": {
+                "type": "string"
+              }
+            }
+          },
+          "reference_billing": {
+            "type": "object",
+            "properties": {
+              "min_output_ratio": {
+                "type": "number"
+              },
+              "rounding": {
+                "type": "string",
+                "enum": [
+                  "floor",
+                  "ceil"
+                ]
+              }
+            },
+            "description": "How a call with a reference video is counted: at least min_output_ratio x the output's seconds, the clips' seconds rounded as said."
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "save_pct": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99,
+            "description": "How much cheaper we are, percent, at the setting the price starts from (our cheapest one), rounded down."
+          },
+          "offer": {
+            "type": "object",
+            "description": "The price a model card leads with: our cheapest plain option against the usual price for the same unit.",
+            "properties": {
+              "variant": {
+                "type": "string"
+              },
+              "price_usd": {
+                "type": "number"
+              },
+              "market_usd": {
+                "type": "number"
+              },
+              "pct": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99
+              },
+              "checked": {
+                "type": "string"
+              }
+            }
+          },
+          "duration_must_cover": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "video",
+                "audio"
+              ]
+            },
+            "description": "duration must be at least the length of these input files."
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LimitRule"
+            },
+            "description": "Combinations of options this model does not take. When every test in `when` holds, every test in `then` must hold, or the call is refused with 400 invalid_input and the rule's message, before anything is held."
+          },
+          "routes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many routes can run it now."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "operational",
+              "degraded",
+              "down"
+            ]
+          },
+          "price_note": {
+            "type": "string",
+            "description": "Only when a call may cost more than its listed price (VidsLab 1.5 with no audio: a clip the backup route makes): both prices per 10 s clip, in words."
+          },
+          "context_window": {
+            "type": "integer",
+            "description": "Only on a text model: the most tokens it reads."
+          },
+          "max_output_tokens": {
+            "type": "integer"
+          },
+          "default_max_tokens": {
+            "type": "integer"
+          },
+          "reasoning_efforts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cache_write_billing": {
+            "type": "string",
+            "enum": [
+              "replaces",
+              "added"
+            ],
+            "description": "Whether written cache tokens pay prices.cache_write in place of prices.input, or on top of it."
+          }
+        }
+      },
+      "LimitTest": {
+        "description": "One test on one input field: a list of allowed values, or a numeric range. `images` is tested on how many are sent; `end_image`, `prompt`, `text`, `video` and `audio` on whether one is sent (true or false); any other field on its value.",
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "LimitRule": {
+        "type": "object",
+        "required": [
+          "when",
+          "then",
+          "message"
+        ],
+        "properties": {
+          "when": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/LimitTest"
+            },
+            "description": "The rule applies when every one of these tests holds."
+          },
+          "then": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/LimitTest"
+            },
+            "description": "Then every one of these must hold."
+          },
+          "message": {
+            "type": "string",
+            "description": "What the API answers when the rule is broken."
+          }
+        }
+      },
+      "ModelList": {
+        "type": "object",
+        "required": [
+          "object",
+          "data"
+        ],
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Model"
+            }
+          }
+        }
+      },
+      "ModelResponse": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Model"
+          }
+        }
+      },
+      "CompareRow": {
+        "type": "object",
+        "required": [
+          "provider",
+          "name",
+          "prices"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "highlight": {
+            "type": "boolean",
+            "description": "True on VidsLab's own row."
+          },
+          "prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "description": "USD per unit keyed by column id (null when not offered or not published)."
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checked": {
+            "type": "string",
+            "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+          }
+        }
+      },
+      "CompareCard": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "per",
+          "columns",
+          "rows"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "per": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "footnote": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompareRow"
+            }
+          }
+        }
+      },
+      "CompareEntry": {
+        "type": "object",
+        "required": [
+          "object",
+          "model",
+          "currency",
+          "checked",
+          "cards"
+        ],
+        "properties": {
+          "object": {
+            "const": "compare"
+          },
+          "model": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "unit"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "per_second",
+                  "per_image",
+                  "per_job",
+                  "per_1k_chars",
+                  "per_minute"
+                ]
+              }
+            }
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "checked": {
+            "type": "string"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompareCard"
+            }
+          }
+        }
+      },
+      "CompareList": {
+        "type": "object",
+        "required": [
+          "object",
+          "currency",
+          "checked",
+          "data"
+        ],
+        "properties": {
+          "object": {
+            "const": "compare_list"
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "checked": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompareEntry"
+            }
+          }
+        }
+      },
+      "BalanceResponse": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "object",
+              "available_cents",
+              "available_usd"
+            ],
+            "properties": {
+              "object": {
+                "const": "balance"
+              },
+              "available_cents": {
+                "type": "integer",
+                "description": "What the key can spend now: balance plus monthly credit left, minus holds."
+              },
+              "available_usd": {
+                "type": "number"
+              },
+              "balance_cents": {
+                "type": "integer"
+              },
+              "monthly_credit_remaining_cents": {
+                "type": "integer"
+              },
+              "held_cents": {
+                "type": "integer",
+                "description": "Reserved by generations still running."
+              },
+              "resets_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "deposits_paused": {
+                "type": "boolean",
+                "description": "True while adding credit is paused for a short time: buying credit answers 503 deposits_paused and auto-reload waits. The balance still spends as usual."
+              }
+            }
+          }
+        }
+      },
+      "UploadResponse": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "url",
+              "mime",
+              "bytes",
+              "kind",
+              "expires_at"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the stored file. Put it in images, end_image, video, videos, audio or audios. Use it in as many generations as you like until expires_at (about a week): a file needs no second upload."
+              },
+              "mime": {
+                "type": "string",
+                "description": "The file's real type, read from its first bytes.",
+                "example": "image/png"
+              },
+              "bytes": {
+                "type": "integer",
+                "description": "Size of the stored file."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "video",
+                  "audio"
+                ]
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the link stops working. The file itself is deleted 7 days after the upload."
+              },
+              "seconds": {
+                "type": "number",
+                "description": "Videos and sounds only, when the file can be measured: how long it runs, in seconds."
+              }
+            }
+          }
+        }
+      },
+      "StatusList": {
+        "type": "object",
+        "required": [
+          "object",
+          "data"
+        ],
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "model",
+                "status",
+                "routes"
+              ],
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "operational",
+                    "degraded",
+                    "down"
+                  ]
+                },
+                "routes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "Warnings": {
+        "type": "array",
+        "description": "Only when the request sent something the model no longer takes: each entry was ignored (param_ignored) or lowered to what the model makes (value_lowered) before pricing, and the call went ahead. Leave it out of your requests.",
+        "items": {
+          "type": "object",
+          "required": [
+            "code",
+            "param",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "param_ignored",
+                "value_lowered"
+              ]
+            },
+            "param": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Wholesale": {
+        "type": "object",
+        "required": [
+          "list_price_usd",
+          "discount_pct",
+          "saved_usd"
+        ],
+        "description": "Only on an account with wholesale switched on: the list price, the rate and the saving behind price_usd in the same answer. list_price_usd - saved_usd = price_usd, exact to the micro-dollar. A normal account never gets this field.",
+        "properties": {
+          "list_price_usd": {
+            "type": "number",
+            "description": "The public list price for the same call."
+          },
+          "discount_pct": {
+            "type": "number",
+            "description": "The account's wholesale rate, in percent. On a job, the rate it started with; on a quote, the account's rate now."
+          },
+          "saved_usd": {
+            "type": "number",
+            "description": "What the rate took off the list price."
+          }
+        }
+      },
+      "Estimate": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "model",
+              "variant",
+              "unit",
+              "units",
+              "price_usd"
+            ],
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "variant": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "per_second",
+                  "per_image",
+                  "per_job",
+                  "per_1k_chars",
+                  "per_minute"
+                ]
+              },
+              "units": {
+                "type": "number"
+              },
+              "price_usd": {
+                "type": "number",
+                "description": "The exact price a generation with this input holds and, on success, charges (the listed price; see up_to_usd)."
+              },
+              "list_price_usd": {
+                "type": "number",
+                "description": "Only while a promotional price runs on this call: what the same call costs at the list price. price_usd is what is charged."
+              },
+              "discount_ends_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Only with list_price_usd: when the promotional price ends (UTC)."
+              },
+              "up_to_usd": {
+                "type": "number",
+                "description": "Only when a call may cost more than price_usd: the most it can cost, which is what it holds. It is charged by the route that made it, never above this."
+              },
+              "price_note": {
+                "type": "string",
+                "description": "Only when a call may cost more than its listed price, in words: a backup route may finish it at its own, higher price (on VidsLab 1.5 with no audio, both prices per 10 s clip)."
+              },
+              "duration_must_cover": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "video",
+                    "audio"
+                  ]
+                }
+              },
+              "assumed_video_seconds": {
+                "type": "number",
+                "description": "Only on +video_input estimates when extra.video_seconds was omitted: how many reference video seconds the estimate assumed."
+              },
+              "note": {
+                "type": "string",
+                "description": "Plain-English billing note when applicable (e.g. reference video billing or duration_must_cover)."
+              },
+              "warnings": {
+                "$ref": "#/components/schemas/Warnings"
+              },
+              "wholesale": {
+                "$ref": "#/components/schemas/Wholesale",
+                "description": "Only with a key, on a wholesale account: the block behind price_usd at the account's rate now. Never without a key."
+              }
+            }
+          }
+        }
+      },
+      "Quote": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "object",
+              "model",
+              "variant",
+              "unit",
+              "units",
+              "price_usd",
+              "quoted_usd",
+              "reserved_usd",
+              "estimated_seconds",
+              "available_usd",
+              "enough_credit"
+            ],
+            "properties": {
+              "object": {
+                "const": "quote"
+              },
+              "model": {
+                "type": "string"
+              },
+              "variant": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "per_second",
+                  "per_image",
+                  "per_job",
+                  "per_1k_chars",
+                  "per_minute"
+                ]
+              },
+              "units": {
+                "type": "number",
+                "description": "For a reference-video price, the output seconds plus the reference video's seconds (declared with extra.video_seconds, else as long as the output)."
+              },
+              "price_usd": {
+                "type": "number",
+                "description": "Same as quoted_usd."
+              },
+              "quoted_usd": {
+                "type": "number",
+                "description": "What the generation costs if it succeeds. The estimate's price_usd."
+              },
+              "reserved_usd": {
+                "type": "number",
+                "description": "What is held on the wallet while it runs."
+              },
+              "estimated_seconds": {
+                "type": "number",
+                "description": "How long this call is expected to take, in seconds: about the 90th percentile of recent finished jobs of this model at this resolution, scaled to the call's length. An estimate, never a limit: a job that runs longer is never cancelled for it."
+              },
+              "available_usd": {
+                "type": "number",
+                "description": "What the wallet can spend now."
+              },
+              "enough_credit": {
+                "type": "boolean",
+                "description": "Whether available_usd covers reserved_usd. If false, POST /v1/generations answers 429 api_wallet_exhausted."
+              },
+              "price_note": {
+                "type": "string",
+                "description": "Only when a call may cost more than its listed price, in words: a backup route may finish it at its own, higher price (on VidsLab 1.5 with no audio, both prices per 10 s clip)."
+              },
+              "duration_must_cover": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "video",
+                    "audio"
+                  ]
+                }
+              },
+              "assumed_video_seconds": {
+                "type": "number",
+                "description": "Only on +video_input estimates when extra.video_seconds was omitted: how many reference video seconds the estimate assumed."
+              },
+              "note": {
+                "type": "string",
+                "description": "Plain-English billing note when applicable (e.g. reference video billing or duration_must_cover)."
+              },
+              "warnings": {
+                "$ref": "#/components/schemas/Warnings"
+              },
+              "wholesale": {
+                "$ref": "#/components/schemas/Wholesale",
+                "description": "Only on a wholesale account: the block behind price_usd at the account's rate now."
+              }
+            }
+          }
+        }
+      },
+      "GenerationList": {
+        "type": "object",
+        "required": [
+          "object",
+          "data",
+          "has_more"
+        ],
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Generation"
+            }
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "Send starting_after with the last id for the next page."
+          }
+        }
+      },
+      "Output": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Signed link, valid 6 hours; each poll returns a working link."
+          },
+          "mime": {
+            "type": "string"
+          }
+        }
+      },
+      "Generation": {
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "status",
+          "model",
+          "variant",
+          "units",
+          "price_usd",
+          "outputs",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^gen_[0-9A-Za-z]{24}$"
+          },
+          "object": {
+            "const": "generation"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "description": "succeeded and failed are final. A failed job is never charged."
+          },
+          "queue": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "ahead",
+              "waited_s",
+              "estimated_start_s",
+              "estimated_seconds"
+            ],
+            "description": "Only on a wholesale account: where the job stands in our line. An object while it is queued and waiting in our line; null once it has been sent to a route (there is no place in a line to show from then on). Every figure is rounded; the estimates are estimates, not promises. Other accounts never get this field.",
+            "properties": {
+              "ahead": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Jobs of the same model ahead of it in our line: exact up to 5, then to the nearest 5."
+              },
+              "waited_s": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Seconds since it was made, to the nearest 5."
+              },
+              "estimated_start_s": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Seconds until it is next tried on a route, to the nearest 30 (0: now). An estimate."
+              },
+              "estimated_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Seconds until it is expected to be done (the wait to start plus the model's usual time for this call), to the nearest 30. An estimate."
+              }
+            }
+          },
+          "model": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "units": {
+            "type": "number"
+          },
+          "price_usd": {
+            "type": "number",
+            "description": "The listed price; a backup route that finishes the job can raise it, never above what was held. Held while the job runs, charged once on success, released on failure."
+          },
+          "wholesale": {
+            "$ref": "#/components/schemas/Wholesale",
+            "description": "Only on a wholesale account: the block behind price_usd at the job's own rate (the one it started with). Worked out again when price_usd moves at the end."
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Output"
+            }
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "description": "Only on a failed generation. A failed generation is never charged.",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "cancelled",
+                  "content_policy",
+                  "invalid_input",
+                  "model_declined",
+                  "reference_changed",
+                  "max_cost_exceeded",
+                  "max_wait_exceeded",
+                  "model_busy",
+                  "model_unavailable",
+                  "all_routes_failed",
+                  "timeout",
+                  "processing_failed"
+                ],
+                "description": "Stable: branch on it."
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean",
+                "description": "True when the same request may work if sent again (trouble on our side, not your input)."
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "sexual",
+                  "minors",
+                  "copyright",
+                  "real_person",
+                  "other"
+                ],
+                "description": "Only on content_policy: the kind of block."
+              }
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status_url": {
+            "type": "string",
+            "description": "Create answer only."
+          },
+          "result_url": {
+            "type": "string",
+            "description": "Create answer only."
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/Warnings",
+            "description": "Create answer only. See Warnings."
+          }
+        }
+      },
+      "GenerationResponse": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Generation"
+          }
+        }
+      },
+      "SystemRunRequest": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 8000,
+            "description": "What you want made, in plain words."
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "high"
+            ],
+            "default": "medium"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "guided",
+              "pipeline"
+            ],
+            "default": "guided",
+            "description": "guided: checkpoints wait for you. pipeline: no stops at all (no checkpoints or questions)."
+          },
+          "webhook_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "A public https URL, told once when the run ends: POST {event: system_run.succeeded|failed|cancelled, run}. Also told once each time the run starts waiting for credit (event system_run.needs_credit)."
+          },
+          "approval": {
+            "type": "string",
+            "enum": [
+              "ask",
+              "auto"
+            ],
+            "deprecated": true,
+            "description": "No longer has an effect: a run never asks for a yes to a price. Still accepted."
+          },
+          "max_price_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 1000,
+            "description": "Optional. A limit on what the run spends on media: a step that would pass it waits for your yes (waiting_for quote). Without it, your balance is the limit. A pipeline sent with one starts only when your balance covers it."
+          },
+          "checkpoints": {
+            "type": "string",
+            "enum": [
+              "key",
+              "all",
+              "none"
+            ],
+            "default": "key",
+            "description": "key (the default) and all: the script, the frames and the first clip; none: no stops. The script stop is skipped when you send inputs.script."
+          },
+          "media": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "balanced",
+              "quality"
+            ],
+            "default": "balanced"
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of your brands (the app's brand id). Default: your selected brand."
+          },
+          "system": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9][a-z0-9-]{0,59}$",
+            "description": "One of the systems (an id from GET /v1/system-runs/catalog). Name it in the prompt too."
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "images": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                }
+              },
+              "audio": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "video": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "product_name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "brief": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "script": {
+                "type": "string",
+                "maxLength": 8000
+              },
+              "aspect_ratio": {
+                "type": "string",
+                "enum": [
+                  "9:16",
+                  "16:9",
+                  "1:1",
+                  "4:5"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SystemRunCheckpoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "script",
+              "frames",
+              "clip"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "image",
+                    "video",
+                    "audio"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "approved",
+              "changed"
+            ]
+          }
+        }
+      },
+      "SystemRun": {
+        "type": "object",
+        "required": [
+          "object",
+          "run_id",
+          "status",
+          "request",
+          "checkpoints",
+          "messages",
+          "price",
+          "created_at"
+        ],
+        "properties": {
+          "object": {
+            "const": "system_run"
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^srun_[0-9a-f]{32}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "needs_input",
+              "needs_approval",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "waiting_for": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "answers",
+              "quote",
+              "checkpoint",
+              null
+            ]
+          },
+          "request": {
+            "type": "object"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the run says now."
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "question": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "quote_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "deprecated": true,
+            "description": "Always null: a run names no price. Kept for older clients."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "checkpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemRunCheckpoint"
+            }
+          },
+          "made": {
+            "type": "array",
+            "description": "Every file made so far, in order (frames, clips, voice). Show each to your user as it appears.",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "url",
+                "label"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "image",
+                    "video",
+                    "audio"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "system",
+                    "member"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "output": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Set once the run succeeded.",
+            "properties": {
+              "videos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "audio": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A written answer (hooks, a script)."
+              },
+              "media_cost_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "deprecated": true,
+                "description": "Always null. Kept for older clients."
+              }
+            }
+          },
+          "price": {
+            "type": "object",
+            "deprecated": true,
+            "description": "Always empty: a run names no price. What it cost shows in Credits and in your usage logs. Kept for older clients.",
+            "properties": {
+              "run_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Always null."
+              },
+              "media_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Always null."
+              },
+              "held_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Always null."
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          },
+          "next_action": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status_url": {
+            "type": "string"
+          },
+          "messages_url": {
+            "type": "string"
+          },
+          "approve_url": {
+            "type": "string"
+          },
+          "cancel_url": {
+            "type": "string"
+          }
+        }
+      },
+      "SystemRunList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemRun"
+            }
+          }
+        }
+      },
+      "System": {
+        "type": "object",
+        "description": "A system is a way of making a video, not a product with fixed specs: what a run costs depends on what is asked; it is billed to your balance as it goes.",
+        "required": [
+          "object",
+          "id",
+          "name",
+          "description",
+          "kind"
+        ],
+        "properties": {
+          "object": {
+            "const": "system"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "One line of what it is."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image"
+            ]
+          },
+          "thumbnail_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "SystemList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "false while running systems is not switched on yet."
+          },
+          "coming_soon": {
+            "type": "boolean",
+            "description": "true while systems are coming soon: they are listed, but POST /v1/system-runs answers 404 coming_soon and starts nothing."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/System"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "message",
+              "type",
+              "code"
+            ],
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "invalid_request_error",
+                  "authentication_error",
+                  "permission_error",
+                  "rate_limit_error",
+                  "api_error",
+                  "service_unavailable_error"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_json",
+                  "invalid_request",
+                  "invalid_input",
+                  "variant_unavailable",
+                  "max_price_exceeded",
+                  "invalid_idempotency_key",
+                  "free_app_only",
+                  "invalid_wait",
+                  "invalid_webhook_url",
+                  "invalid_limit",
+                  "invalid_status",
+                  "invalid_model",
+                  "invalid_starting_after",
+                  "empty_file",
+                  "upload_interrupted",
+                  "unauthorized",
+                  "key_expired",
+                  "key_quota_exceeded",
+                  "ip_not_allowed",
+                  "model_not_allowed",
+                  "api_key_required",
+                  "api_key_scope_forbidden",
+                  "developer_access_forbidden",
+                  "model_not_found",
+                  "model_retired",
+                  "generation_not_found",
+                  "expired",
+                  "output_not_found",
+                  "not_found",
+                  "method_not_allowed",
+                  "not_ready",
+                  "generation_failed",
+                  "request_too_large",
+                  "file_too_large",
+                  "unsupported_media_type",
+                  "max_cost_exceeded",
+                  "max_wait_exceeded",
+                  "rate_limited",
+                  "daily_upload_limit",
+                  "too_many_uploads",
+                  "request_per_minute",
+                  "request_per_minute_user",
+                  "request_per_day",
+                  "read_rate_limited",
+                  "api_wallet_exhausted",
+                  "api_key_budget_exhausted",
+                  "key_spend_limit_reached",
+                  "api_wallet_reconciliation_required",
+                  "deposits_paused",
+                  "api_error",
+                  "internal_error",
+                  "unavailable"
+                ],
+                "description": "Stable: branch on it. The HTTP status of each code is in x-error-statuses."
+              }
+            }
+          }
+        },
+        "x-error-statuses": {
+          "invalid_json": 400,
+          "invalid_request": 400,
+          "invalid_input": 400,
+          "variant_unavailable": 400,
+          "max_price_exceeded": 400,
+          "invalid_idempotency_key": 400,
+          "free_app_only": 400,
+          "invalid_wait": 400,
+          "invalid_webhook_url": 400,
+          "invalid_limit": 400,
+          "invalid_status": 400,
+          "invalid_model": 400,
+          "invalid_starting_after": 400,
+          "empty_file": 400,
+          "upload_interrupted": 400,
+          "unauthorized": 401,
+          "key_expired": 401,
+          "key_quota_exceeded": 402,
+          "ip_not_allowed": 403,
+          "model_not_allowed": 403,
+          "api_key_required": 403,
+          "api_key_scope_forbidden": 403,
+          "developer_access_forbidden": 403,
+          "model_not_found": 404,
+          "model_retired": 410,
+          "generation_not_found": 404,
+          "expired": 404,
+          "output_not_found": 404,
+          "not_found": 404,
+          "method_not_allowed": 405,
+          "not_ready": 409,
+          "generation_failed": 409,
+          "request_too_large": 413,
+          "file_too_large": 413,
+          "unsupported_media_type": 415,
+          "max_cost_exceeded": 422,
+          "max_wait_exceeded": 422,
+          "rate_limited": 429,
+          "daily_upload_limit": 429,
+          "too_many_uploads": 429,
+          "request_per_minute": 429,
+          "request_per_minute_user": 429,
+          "request_per_day": 429,
+          "read_rate_limited": 429,
+          "api_wallet_exhausted": 429,
+          "api_key_budget_exhausted": 429,
+          "key_spend_limit_reached": 429,
+          "api_wallet_reconciliation_required": 503,
+          "deposits_paused": 503,
+          "api_error": 500,
+          "internal_error": 502,
+          "unavailable": 502
+        },
+        "description": "Some errors add fields beside error: price_usd, wallet, key_budget, limits, observed, plan, reset_at, request_id."
+      },
+      "UploadRateLimitError": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Error"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "limits": {
+            "type": "object",
+            "required": [
+              "uploads_per_minute",
+              "uploads_at_once",
+              "daily_mb"
+            ],
+            "properties": {
+              "uploads_per_minute": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 600,
+                "description": "0 means the per-minute cap is disabled."
+              },
+              "uploads_at_once": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512,
+                "default": 64
+              },
+              "daily_mb": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "default": null,
+                "description": "Null means unlimited daily bytes."
+              }
+            },
+            "examples": [
+              {
+                "uploads_per_minute": 600,
+                "uploads_at_once": 64,
+                "daily_mb": null
+              }
+            ]
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "ChatCompletionRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "messages"
+        ],
+        "additionalProperties": false,
+        "description": "The OpenAI chat shape, as an allow-list: any other field is refused with 400. What a model does not take is refused before anything is held.",
+        "properties": {
+          "model": {
+            "type": "string",
+            "examples": [
+              "claude-opus-5.5",
+              "claude-fable-5.2",
+              "gemini-4-neon",
+              "kimi-k3.1-pro-uncensored",
+              "deepseek-v4.1-flash-uncensored",
+              "inkling-2-mini-uncensored"
+            ]
+          },
+          "messages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2000,
+            "items": {
+              "type": "object",
+              "required": [
+                "role"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "system",
+                    "developer",
+                    "user",
+                    "assistant",
+                    "tool"
+                  ]
+                }
+              }
+            },
+            "description": "Content is text, or text and image_url parts (images in user messages: an https link or a base64 data URL). Send an assistant message back as it was received, reasoning_details included."
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64000,
+            "default": 8192,
+            "description": "The most output tokens, reasoning included. Also max_completion_tokens."
+          },
+          "max_completion_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stream": {
+            "type": "boolean",
+            "default": false
+          },
+          "stream_options": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "include_usage": {
+                "type": "boolean"
+              }
+            }
+          },
+          "tools": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "object"
+            }
+          },
+          "tool_choice": {
+            "description": "auto or none; required or a named function on the models that list it in accepts.tool_choice."
+          },
+          "response_format": {
+            "type": "object",
+            "description": "text, json_object or json_schema."
+          },
+          "reasoning_effort": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "description": "One of the model's reasoning_efforts."
+          },
+          "reasoning": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "effort": {
+                "type": "string"
+              }
+            }
+          },
+          "stop": {
+            "description": "A string, or up to 4."
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Only where accepts.sampling is true; so are top_p and seed."
+          },
+          "top_p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "n": {
+            "const": 1
+          },
+          "user": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Accepted, not passed on."
+          },
+          "parallel_tool_calls": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ChatCompletion": {
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "created",
+          "model",
+          "choices",
+          "usage"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^chatcmpl_"
+          },
+          "object": {
+            "const": "chat.completion"
+          },
+          "created": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "index",
+                "message",
+                "finish_reason"
+              ],
+              "properties": {
+                "index": {
+                  "const": 0
+                },
+                "message": {
+                  "type": "object"
+                },
+                "finish_reason": {
+                  "type": "string",
+                  "enum": [
+                    "stop",
+                    "length",
+                    "tool_calls",
+                    "content_filter"
+                  ]
+                }
+              }
+            }
+          },
+          "usage": {
+            "type": "object",
+            "required": [
+              "prompt_tokens",
+              "completion_tokens",
+              "total_tokens",
+              "price_usd"
+            ],
+            "properties": {
+              "prompt_tokens": {
+                "type": "integer"
+              },
+              "completion_tokens": {
+                "type": "integer",
+                "description": "Reasoning included."
+              },
+              "total_tokens": {
+                "type": "integer"
+              },
+              "prompt_tokens_details": {
+                "type": "object",
+                "properties": {
+                  "cached_tokens": {
+                    "type": "integer"
+                  },
+                  "cache_write_tokens": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "price_usd": {
+                "type": "number",
+                "description": "What the call cost: each token at its own price, never more than was held."
+              },
+              "wholesale": {
+                "$ref": "#/components/schemas/Wholesale"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

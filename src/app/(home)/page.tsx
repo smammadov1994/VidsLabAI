@@ -23,7 +23,7 @@ const base = pageMetadata({
   ogDescription: "One API for every top video, image and audio model, each at the lowest price. Failed calls cost nothing.",
 });
 
-export const metadata: Metadata = { ...base, other: { "vidslab-docs": "https://docs.vidslab.ai" } };
+export const metadata: Metadata = { ...base, other: { "vidslab-docs": "https://vidslab.ai/docs" } };
 
 export default function HomePage() {
   return (

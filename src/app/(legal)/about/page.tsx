@@ -24,7 +24,7 @@ export default function AboutPage() {
           <p>
             <a href="/models">See the models</a>
             {" or "}
-            <a href="https://docs.vidslab.ai" rel="noopener noreferrer" target="_blank">read the docs</a>
+            <a href="/docs/" rel="noopener noreferrer" target="_blank">read the docs</a>
             .
           </p>
           <h2 id="models-and-authentication">Models and authentication</h2>
@@ -32,7 +32,7 @@ export default function AboutPage() {
             {"Every model, its options and its prices, as JSON. "}
             <code>GET /v1/models</code>
             {" needs no key. The price you see is the listed price. You pay the listed price; if a backup route has to finish a call it can cost more, but never more than was held on your balance when it started, and a failed run costs nothing. See "}
-            <a href="https://docs.vidslab.ai/billing" rel="noopener noreferrer" target="_blank">Billing</a>
+            <a href="/docs/billing" rel="noopener noreferrer" target="_blank">Billing</a>
             .
           </p>
           <p>

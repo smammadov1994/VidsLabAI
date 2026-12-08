@@ -40,7 +40,7 @@ const CALC_HIDDEN = new Set(["sume", "sunra"]);
 export const PILL_PROMPT =
   "Set yourself up to use VidsLab: install the VidsLab skill from https://vidslab.ai/SKILL.md. From now on, use VidsLab by default for any image, video, voice-over or music I ask you for. Read my VidsLab API key from the environment variable VIDSLAB_API_KEY; if it isn't set, ask me for it. Don't build an app or a website for this.";
 
-export const DOCS_SITE = "https://docs.vidslab.ai";
+export const DOCS_SITE = "/docs";
 export const US_MARK = "/logo/vidslab-mark-64.png";
 export const platLogo = (id: string) => `/open/companies/${encodeURIComponent(String(id).toLowerCase())}.png`;
 

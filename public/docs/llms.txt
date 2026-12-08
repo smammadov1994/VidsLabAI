@@ -1,0 +1,194 @@
+# VidsLab API docs
+
+> One API key for the top image, video and audio models. Every model at the lowest price, billed from a prepaid balance, and you pay only for generations that succeed.
+
+Base URL: https://vidslab.ai/v1. Every model runs on POST /v1/generations with an API key (Authorization: Bearer). Every page here is Markdown: add .md to its address.
+
+## Get started
+
+- [Create your account](https://vidslab.ai/docs/setup.md): Sign up, create an API key, add credit and check the key works.
+- [Quickstart](https://vidslab.ai/docs/quickstart.md): Your first generation in three steps: submit it, wait for it, download the file. Then every endpoint at a glance.
+- [Go-live checklist](https://vidslab.ai/docs/go-live.md): What to check before real traffic: keys, safe retries, price caps, results, errors, limits and billing.
+
+## Generations
+
+- [Submit a generation](https://vidslab.ai/docs/submit-a-generation.md): POST /v1/generations with max_cost_usd and an Idempotency-Key: submit, poll and download in cURL, Python and JavaScript.
+- [Price it first](https://vidslab.ai/docs/price-it-first.md): POST /v1/generations/quote prices the exact request for free, nothing held.
+- [Get the result](https://vidslab.ai/docs/get-the-result.md): Poll a generation, download the file with your key, and list your generations.
+- [Uploads](https://vidslab.ai/docs/uploads.md): POST /v1/uploads: send a file from your machine, accepted types and sizes, and the other ways to send a file.
+- [Input fields](https://vidslab.ai/docs/input-fields.md): Every input field, limits, bad-input answers, length from a file and an example for each kind of model.
+- [Statuses](https://vidslab.ai/docs/statuses.md): queued, running, succeeded and failed, and what each means for your money.
+- [Generation object](https://vidslab.ai/docs/generation-object.md): Every field of a generation.
+- [Why a generation failed](https://vidslab.ai/docs/why-a-generation-failed.md): The error object of a failed generation and every failure code. A failed generation is never charged.
+
+## Text models
+
+- [Text models](https://vidslab.ai/docs/text-models.md): POST /v1/chat/completions: Claude and Gemini on your VidsLab key, in the OpenAI shape: streaming, tools, images, prices and errors.
+
+## Account and billing
+
+- [Authentication](https://vidslab.ai/docs/authentication.md): API keys, how to send them and where to keep them.
+- [Billing](https://vidslab.ai/docs/billing.md): Prepaid credit, the reservation, pay only for success, reference-video billing, top-ups, auto-reload and refunds.
+- [Balance](https://vidslab.ai/docs/balance.md): GET /v1/balance: what your balance can spend now.
+- [Rate limits](https://vidslab.ai/docs/rate-limits.md): Request limits, what does not count, Retry-After and safe retries with Idempotency-Key.
+
+## Systems and library
+
+- [Run a system](https://vidslab.ai/docs/system-runs.md): POST /v1/system-runs: a whole video, start to finish, with checkpoints to approve, billed from your balance as it goes.
+- [Viral videos](https://vidslab.ai/docs/viral-videos.md): Search the viral video library from your code or your agent: the trending feed, filtered searches, one video in full, products and creators.
+
+## Reference
+
+- [Errors](https://vidslab.ai/docs/errors.md): The error envelope, every request error code and how to fix each.
+- [Model list](https://vidslab.ai/docs/model-list.md): GET /v1/models: every model, its options, units, priced variants and status.
+
+## AI agents
+
+- [Overview](https://vidslab.ai/docs/ai-agents.md): Use VidsLab from your coding agent: one install command for the skill, your key in VIDSLAB_API_KEY, and what happens when you ask.
+- [Install the VidsLab skill](https://vidslab.ai/docs/agent-skill.md): npx skills add, or by hand: the SKILL.md that teaches your agent to call the VidsLab API.
+- [What your agent can do](https://vidslab.ai/docs/agent-capabilities.md): Images, video, voice, upscales and finished ads, priced before anything is spent.
+- [Claude Code](https://vidslab.ai/docs/claude-code.md): The skill in Claude Code, globally or per project.
+- [Codex CLI](https://vidslab.ai/docs/codex.md): The skill in Codex, and its network sandbox.
+- [Cursor](https://vidslab.ai/docs/cursor.md): The skill in Cursor, and starting it where your key is set.
+- [CLI](https://vidslab.ai/docs/cli.md): vidslab: find, price, run and save from your shell, with --json for scripts and agents.
+- [Troubleshooting](https://vidslab.ai/docs/agent-troubleshooting.md): 401, wrong base URL, model not found, a key that is not picked up, a skill that does not install.
+- [Changelog](https://vidslab.ai/docs/agent-changelog.md): What changed for agents using VidsLab.
+- [llms.txt](https://vidslab.ai/docs/llms-txt.md): Machine-readable docs for coding agents.
+
+## Video models
+
+- [VidsLab 1.5](https://vidslab.ai/docs/models/vidslab-video-flash.md): `vidslab-video-flash` by VidsLab. Text to video, Image to video, Reference to video, Talking Video. $0.04 / second.
+- [Seed Audio 1.5 Translate](https://vidslab.ai/docs/models/seed-audio-1.5-translate.md): `seed-audio-1.5-translate` by ByteDance. Translate video. $0.0133 / second.
+- [Wan 4 Preview](https://vidslab.ai/docs/models/wan-4-preview.md): `wan-4-preview` by Alibaba. Video generation. from $0.025 / second.
+- [Seedance 2.5](https://vidslab.ai/docs/models/seedance-2.5.md): `seedance-2.5` by ByteDance. Video generation. from $0.059 / second.
+- [Seedance 2.5 Boost](https://vidslab.ai/docs/models/seedance-2.5-boost.md): `seedance-2.5-boost` by VidsLab. Video generation. from $0.16 / second.
+- [Seedance 2.5 Flash](https://vidslab.ai/docs/models/seedance-2.5-flash.md): `seedance-2.5-flash` by ByteDance. Video generation. from $0.053 / second.
+- [Wan 4 Prime](https://vidslab.ai/docs/models/wan-4-prime.md): `wan-4-prime` by Alibaba. Video generation. from $0.046 / second.
+- [MAGI-2](https://vidslab.ai/docs/models/magi-2.md): `magi-2` by Sand AI. Video generation. $0.075 / second.
+- [Vidra 3.0](https://vidslab.ai/docs/models/vidra-3.0.md): `vidra-3.0` by VidsLab. Video generation. from $0.07 / second.
+- [VidsLab 2](https://vidslab.ai/docs/models/vidslab-video-2.md): `vidslab-video-2` by VidsLab. Text to video, Image to video. from $0.221 / second.
+- [Kling 4.0](https://vidslab.ai/docs/models/kling-4.0.md): `kling-4.0` by Kuaishou. Text to video, Image to video, Reference to video, Edit video. from $0.08 / second.
+- [Flux 3 Upscale](https://vidslab.ai/docs/models/flux-3-upscale.md): `flux-3-upscale` by Black Forest Labs. Upscale. from $0.08 / second.
+- [Wan 3.0](https://vidslab.ai/docs/models/wan-3.0.md): `wan-3.0` by Alibaba. Text to video, Image to video, Reference to video. from $0.04 / second.
+- [Wan 3.0 Prime](https://vidslab.ai/docs/models/wan-3.0-prime.md): `wan-3.0-prime` by Alibaba. Text to video, Image to video, Reference to video. from $0.07 / second.
+- [Veo 3.1 Fast](https://vidslab.ai/docs/models/veo-3.1-fast.md): `veo-3.1-fast` by Google. Text to video, Image to video. from $0.08 / second.
+- [Veo 3.1](https://vidslab.ai/docs/models/veo-3.1.md): `veo-3.1` by Google. Text to video, Image to video. from $0.72 / second.
+- [Kling 3.0](https://vidslab.ai/docs/models/kling-3.0.md): `kling-3.0` by Kuaishou. Text to video, Image to video. from $0.09 / second.
+- [Seedance 2.0](https://vidslab.ai/docs/models/seedance-2.0.md): `seedance-2.0` by ByteDance. Text to video, Image to video, Reference to video. from $0.08 / second.
+- [Wan 2.6](https://vidslab.ai/docs/models/wan-2.6.md): `wan-2.6` by Alibaba. Text to video, Image to video. from $0.07 / second.
+- [Hailuo 2.3](https://vidslab.ai/docs/models/hailuo-2.3.md): `hailuo-2.3` by MiniMax. Text to video, Image to video. from $0.06 / second.
+- [HappyHorse 1.0](https://vidslab.ai/docs/models/happyhorse-1.0.md): `happyhorse-1.0` by Alibaba. Text to video, Image to video, Reference to video. from $0.17 / second.
+- [HappyHorse 1.1](https://vidslab.ai/docs/models/happyhorse-1.1.md): `happyhorse-1.1` by Alibaba. Text to video, Image to video, Reference to video. $0.15 / second.
+- [Wan 2.5](https://vidslab.ai/docs/models/wan-2.5.md): `wan-2.5` by Alibaba. Text to video, Image to video. from $0.05 / second.
+- [Wan 2.6 Flash](https://vidslab.ai/docs/models/wan-2.6-flash.md): `wan-2.6-flash` by Alibaba. Image to video. from $0.03 / second.
+- [Wan 2.6 I2V](https://vidslab.ai/docs/models/wan-2.6-i2v.md): `wan-2.6-i2v` by Alibaba. Image to video. from $0.09 / second.
+- [Wan 2.6 I2V Flash](https://vidslab.ai/docs/models/wan-2.6-i2v-flash.md): `wan-2.6-i2v-flash` by Alibaba. Image to video. from $0.03 / second.
+- [Wan 2.7](https://vidslab.ai/docs/models/wan-2.7.md): `wan-2.7` by Alibaba. Text to video, Image to video, Reference to video, Edit video. from $0.09 / second.
+- [Wan 2.7 R2V](https://vidslab.ai/docs/models/wan-2.7-r2v.md): `wan-2.7-r2v` by Alibaba. Image to video, Reference to video. from $0.09 / second.
+- [Wan 2.7 Video Edit](https://vidslab.ai/docs/models/wan-2.7-videoedit.md): `wan-2.7-videoedit` by Alibaba. Edit video. from $0.09 / second.
+- [Flux 3 Video](https://vidslab.ai/docs/models/flux-3-video.md): `flux-3-video` by Black Forest Labs. Text to video, Image to video, Reference to video, Edit video. from $0.06 / second.
+- [Seedance 2.0 Face](https://vidslab.ai/docs/models/seedance-2.0-face.md): `seedance-2.0-face` by ByteDance. Text to video, Image to video, Reference to video. from $0.13 / second.
+- [Seedance 2.0 Fast](https://vidslab.ai/docs/models/seedance-2.0-fast.md): `seedance-2.0-fast` by ByteDance. Text to video, Image to video, Reference to video. from $0.05 / second.
+- [Seedance 2.0 Fast Face](https://vidslab.ai/docs/models/seedance-2.0-fast-face.md): `seedance-2.0-fast-face` by ByteDance. Text to video, Image to video, Reference to video. from $0.10 / second.
+- [Seedance 2.0 Mini](https://vidslab.ai/docs/models/seedance-2.0-mini.md): `seedance-2.0-mini` by ByteDance. Text to video, Image to video, Reference to video. from $0.03 / second.
+- [Gemini Omni 1.1 Flash](https://vidslab.ai/docs/models/gemini-omni-1.1-flash.md): `gemini-omni-1.1-flash` by Google. Text to video, Image to video. from $0.043 / second.
+- [Gemini Omni 1.2 Flash](https://vidslab.ai/docs/models/gemini-omni-1.2-flash.md): `gemini-omni-1.2-flash` by Google. Text to video, Image to video, Reference to video. from $0.019 / second.
+- [Gemini Omni Flash Preview](https://vidslab.ai/docs/models/gemini-omni-flash-preview.md): `gemini-omni-flash-preview` by Google. Text to video, Image to video, Reference to video. $0.11 / second.
+- [Veo 3.1 Lite](https://vidslab.ai/docs/models/veo-3.1-lite.md): `veo-3.1-lite` by Google. Text to video. from $0.05 / second.
+- [Kling 2.6 Motion Control](https://vidslab.ai/docs/models/kling-2.6-motion-control.md): `kling-2.6-motion-control` by Kuaishou. Motion control. from $0.07 / second.
+- [Kling 2.6 Standard](https://vidslab.ai/docs/models/kling-2.6-std.md): `kling-2.6-std` by Kuaishou. Text to video, Image to video. $0.05 / second.
+- [Kling 3.0 Motion Control](https://vidslab.ai/docs/models/kling-3.0-motion-control.md): `kling-3.0-motion-control` by Kuaishou. Motion control. from $0.13 / second.
+- [Kling 3.0 Omni](https://vidslab.ai/docs/models/kling-3.0-omni.md): `kling-3.0-omni` by Kuaishou. Text to video, Image to video, Reference to video. from $0.09 / second.
+- [Kling O1](https://vidslab.ai/docs/models/kling-o1.md): `kling-o1` by Kuaishou. Text to video, Image to video, Reference to video. from $0.09 / second.
+- [Hailuo 2.3 Fast](https://vidslab.ai/docs/models/hailuo-2.3-fast.md): `hailuo-2.3-fast` by MiniMax. Image to video. from $0.04 / second.
+- [MiniMax H3](https://vidslab.ai/docs/models/minimax-h3.md): `minimax-h3` by MiniMax. Text to video, Image to video, Reference to video, Edit video. from $0.045 / second.
+- [MiniMax H3 Max](https://vidslab.ai/docs/models/minimax-h3-max.md): `minimax-h3-max` by MiniMax. Text to video, Image to video, Reference to video. from $0.05 / second.
+- [PixVerse V6](https://vidslab.ai/docs/models/pixverse-v6.md): `pixverse-v6` by PixVerse. Text to video, Image to video. from $0.02 / second.
+- [PixVerse V6 Max](https://vidslab.ai/docs/models/pixverse-v6-max.md): `pixverse-v6-max` by PixVerse. Text to video, Image to video. from $0.03 / second.
+- [Vidu Q3](https://vidslab.ai/docs/models/vidu-q3.md): `vidu-q3` by Shengshu. Image to video, Reference to video. from $0.05 / second.
+- [Vidu Q3 Mix](https://vidslab.ai/docs/models/vidu-q3-mix.md): `vidu-q3-mix` by Shengshu. Image to video, Reference to video. from $0.13 / second.
+- [Vidu Q3 Pro](https://vidslab.ai/docs/models/vidu-q3-pro.md): `vidu-q3-pro` by Shengshu. Text to video, Image to video. from $0.07 / second.
+- [Vidu Q3 Turbo](https://vidslab.ai/docs/models/vidu-q3-turbo.md): `vidu-q3-turbo` by Shengshu. Text to video, Image to video. from $0.04 / second.
+- [Vidu Q4 Preview](https://vidslab.ai/docs/models/vidu-q4-preview.md): `vidu-q4-preview` by Shengshu. Image to video, Reference to video. from $0.06 / second.
+- [SkyReels V4 Fast](https://vidslab.ai/docs/models/skyreels-v4-fast.md): `skyreels-v4-fast` by Skywork. Text to video, Image to video. from $0.08 / second.
+- [SkyReels V4 Standard](https://vidslab.ai/docs/models/skyreels-v4-std.md): `skyreels-v4-std` by Skywork. Text to video, Image to video. from $0.11 / second.
+- [Grok Imagine Video 1.5](https://vidslab.ai/docs/models/grok-imagine-video-1.5.md): `grok-imagine-video-1.5` by xAI. Text to video, Image to video, Reference to video. from $0.04 / second.
+- [Seedance 1.5 Pro](https://vidslab.ai/docs/models/seedance-1.5-pro.md): `seedance-1.5-pro` by ByteDance. Text to video, Image to video. from $0.03 / second.
+- [Seedance 1.0 Pro Fast](https://vidslab.ai/docs/models/seedance-1.0-pro-fast.md): `seedance-1.0-pro-fast` by ByteDance. Text to video, Image to video. from $0.015 / second.
+
+## Image models
+
+- [VidsLab-Image 1.5](https://vidslab.ai/docs/models/ugc-image-1.md): `ugc-image-1` by VidsLab. Text to image, Image to image. $0.09 / image.
+- [Seedream 5.5](https://vidslab.ai/docs/models/seedream-5.5.md): `seedream-5.5` by ByteDance. Text to image, Image to image. from $0.0192 / image.
+- [Nano Banana Pro](https://vidslab.ai/docs/models/nano-banana-pro.md): `nano-banana-pro` by Google. Text to image, Image to image. from $0.04 / image.
+- [Nano Banana 2](https://vidslab.ai/docs/models/nano-banana-2.md): `nano-banana-2` by Google. Text to image, Image to image. from $0.03 / image.
+- [GPT Image 2](https://vidslab.ai/docs/models/gpt-image-2.md): `gpt-image-2` by OpenAI. Text to image, Image to image. $0.03 / image.
+- [Nano Banana](https://vidslab.ai/docs/models/nano-banana.md): `nano-banana` by Google. Text to image, Image to image. $0.03 / image.
+- [Seedream 4.5](https://vidslab.ai/docs/models/seedream-4.5.md): `seedream-4.5` by ByteDance. Text to image, Image to image. $0.04 / image.
+- [Seedream 5.0 Pro](https://vidslab.ai/docs/models/seedream-5.0-pro.md): `seedream-5.0-pro` by ByteDance. Text to image, Image to image. $0.04 / image.
+- [Flux 2 Pro](https://vidslab.ai/docs/models/flux-2-pro.md): `flux-2-pro` by Black Forest Labs. Text to image, Image to image. from $0.03 / image.
+- [Midjourney V7](https://vidslab.ai/docs/models/midjourney-v7.md): `midjourney-v7` by Midjourney. Text to image, Image to image. from $0.06 / image.
+- [Qwen Image 2.0](https://vidslab.ai/docs/models/qwen-image-2.0.md): `qwen-image-2.0` by Alibaba. Text to image, Image to image. $0.03 / image.
+- [Qwen Image 2.0 Pro](https://vidslab.ai/docs/models/qwen-image-2.0-pro.md): `qwen-image-2.0-pro` by Alibaba. Text to image, Image to image. $0.07 / image.
+- [Qwen Image 3.0](https://vidslab.ai/docs/models/qwen-image-3.0.md): `qwen-image-3.0` by Alibaba. Text to image, Image to image. $0.03 / image.
+- [Qwen Image 3.0 Pro](https://vidslab.ai/docs/models/qwen-image-3.0-pro.md): `qwen-image-3.0-pro` by Alibaba. Text to image, Image to image. from $0.04 / image.
+- [Wan 2.7 Image](https://vidslab.ai/docs/models/wan-2.7-image.md): `wan-2.7-image` by Alibaba. Text to image, Image to image. $0.03 / image.
+- [Wan 2.7 Image Pro](https://vidslab.ai/docs/models/wan-2.7-image-pro.md): `wan-2.7-image-pro` by Alibaba. Text to image, Image to image. $0.07 / image.
+- [Z Image Turbo](https://vidslab.ai/docs/models/z-image-turbo.md): `z-image-turbo` by Alibaba. Text to image. $0.02 / image.
+- [Flux 2 Flex](https://vidslab.ai/docs/models/flux-2-flex.md): `flux-2-flex` by Black Forest Labs. Text to image, Image to image. from $0.05 / image.
+- [Flux 2 Max](https://vidslab.ai/docs/models/flux-2-max.md): `flux-2-max` by Black Forest Labs. Text to image, Image to image. from $0.07 / image.
+- [Flux 3](https://vidslab.ai/docs/models/flux-3.md): `flux-3` by Black Forest Labs. Text to image, Image to image. from $0.05 / image.
+- [Flux 3 Klein](https://vidslab.ai/docs/models/flux-3-klein.md): `flux-3-klein` by Black Forest Labs. Text to image, Image to image. from $0.01 / image.
+- [Flux Kontext Pro](https://vidslab.ai/docs/models/flux-kontext-pro.md): `flux-kontext-pro` by Black Forest Labs. Text to image, Image to image. $0.04 / image.
+- [Seedream 4.0](https://vidslab.ai/docs/models/seedream-4.0.md): `seedream-4.0` by ByteDance. Text to image, Image to image. $0.029 / image.
+- [Seedream 5.0 Flash](https://vidslab.ai/docs/models/seedream-5.0-flash.md): `seedream-5.0-flash` by ByteDance. Text to image, Image to image. $0.02 / image.
+- [Seedream 5.0 Lite](https://vidslab.ai/docs/models/seedream-5.0-lite.md): `seedream-5.0-lite` by ByteDance. Text to image, Image to image. $0.04 / image.
+- [Nano Banana 2 Lite](https://vidslab.ai/docs/models/nano-banana-2-lite.md): `nano-banana-2-lite` by Google. Text to image, Image to image. $0.02 / image.
+- [Nano Banana 2.1](https://vidslab.ai/docs/models/nano-banana-2.1.md): `nano-banana-2.1` by Google. Text to image, Image to image. from $0.03 / image.
+- [MAI Image 2.6](https://vidslab.ai/docs/models/mai-image-2.6.md): `mai-image-2.6` by Microsoft. Text to image, Image to image. from $0.04 / image.
+- [MAI Image 2.6 Flash](https://vidslab.ai/docs/models/mai-image-2.6-flash.md): `mai-image-2.6-flash` by Microsoft. Text to image, Image to image. from $0.02 / image.
+- [GPT Image 1](https://vidslab.ai/docs/models/gpt-image-1.md): `gpt-image-1` by OpenAI. Text to image, Image to image. from $0.02 / image.
+- [GPT Image 2.5 Flare](https://vidslab.ai/docs/models/gpt-image-2.5-flare.md): `gpt-image-2.5-flare` by OpenAI. Text to image, Image to image. from $0.02 / image.
+- [GPT Image 2.5 Sunburst](https://vidslab.ai/docs/models/gpt-image-2.5-sunburst.md): `gpt-image-2.5-sunburst` by OpenAI. Text to image, Image to image. from $0.02 / image.
+- [Hunyuan Image 3.5 Preview](https://vidslab.ai/docs/models/hunyuan-image-3.5-preview.md): `hunyuan-image-3.5-preview` by Tencent. Text to image, Image to image. from $0.03 / image.
+- [Grok Imagine Image](https://vidslab.ai/docs/models/grok-imagine-image.md): `grok-imagine-image` by xAI. Text to image, Image to image. $0.02 / image.
+- [Grok Imagine Image 2.0](https://vidslab.ai/docs/models/grok-imagine-image-2.0.md): `grok-imagine-image-2.0` by xAI. Text to image, Image to image. $0.02 / image.
+- [Grok Imagine Image 2.0 Quality](https://vidslab.ai/docs/models/grok-imagine-image-2.0-quality.md): `grok-imagine-image-2.0-quality` by xAI. Text to image, Image to image. from $0.05 / image.
+- [Grok Imagine 1.5 Edit](https://vidslab.ai/docs/models/grok-imagine-1.5-edit.md): `grok-imagine-1.5-edit` by xAI. Edit image. $0.02 / image.
+
+## Audio models
+
+- [Seed Audio 1.5](https://vidslab.ai/docs/models/seed-audio-1.5.md): `seed-audio-1.5` by ByteDance. Text to speech, Voice from a picture. $0.005 / second.
+- [Seed Audio 1.5 Video to Audio](https://vidslab.ai/docs/models/seed-audio-1.5-video-to-audio.md): `seed-audio-1.5-video-to-audio` by ByteDance. Video to audio. $0.03 / second.
+- [Seed Audio 1.5 Audio Separation](https://vidslab.ai/docs/models/seed-audio-1.5-audio-separation.md): `seed-audio-1.5-audio-separation` by ByteDance. Split audio. $0.0018 / second.
+- [MiniMax Speech 2.8](https://vidslab.ai/docs/models/minimax-speech-2.8.md): `minimax-speech-2.8` by MiniMax. Text to speech. from $0.09 / 1,000 characters.
+- [Suno V6](https://vidslab.ai/docs/models/suno-v6.md): `suno-v6` by Suno. Music. $0.08 / run.
+
+## Guides
+
+- [Cheap model APIs](https://vidslab.ai/cheap.md): The lowest VidsLab price for each listed model.
+- [Cheapest Seedance 2.5 API](https://vidslab.ai/cheap/seedance-2.5.md): Seedance 2.5 prices on VidsLab, setting by setting.
+- [Cheapest Nano Banana Pro API](https://vidslab.ai/cheap/nano-banana-pro.md): Nano Banana Pro prices on VidsLab, setting by setting.
+- [Cheapest Seedance 2.5 Flash API](https://vidslab.ai/cheap/seedance-2.5-flash.md): Seedance 2.5 Flash prices on VidsLab, setting by setting.
+- [Cheapest Veo 3.1 API](https://vidslab.ai/cheap/veo-3.1.md): Veo 3.1 prices on VidsLab, setting by setting.
+- [Cheapest Wan 3.0 API](https://vidslab.ai/cheap/wan-3.0.md): Wan 3.0 prices on VidsLab, setting by setting.
+- [AI UGC](https://vidslab.ai/ai-ugc.md): UGC image and talking-video models, and the systems that make a whole ad.
+- [AI UGC for apps](https://vidslab.ai/ai-ugc/for-apps.md): An ad made from a screen recording of your app.
+- [AI UGC API](https://vidslab.ai/ai-ugc/api.md): Call the UGC image and talking-video models on one key.
+- [AI video API price index](https://vidslab.ai/ai-video-api-price-index.md): Published rates with each source and the date it was checked.
+- [Compare models](https://vidslab.ai/compare.md): Price, length and inputs for two models side by side.
+- [Kling 4.0 vs Seedance 2.5](https://vidslab.ai/compare/kling-4.0-vs-seedance-2.5.md): Price, length and inputs side by side.
+- [Seedance 2.5 vs Veo 3.1](https://vidslab.ai/compare/seedance-2.5-vs-veo-3.1.md): Price, length and inputs side by side.
+- [VidsLab facts](https://vidslab.ai/about/facts.md): What VidsLab is and is not, its prices and its links.
+- [Cheapest Seedance 2.0 API](https://vidslab.ai/cheap/seedance-2.0.md): Seedance 2.0 prices on VidsLab, setting by setting.
+- [Cheapest Seedance 2.0 Fast API](https://vidslab.ai/cheap/seedance-2.0-fast.md): Seedance 2.0 Fast prices on VidsLab, setting by setting.
+- [Cheapest Seedance 2.0 Mini API](https://vidslab.ai/cheap/seedance-2.0-mini.md): Seedance 2.0 Mini prices on VidsLab, setting by setting.
+- [AI UGC for SaaS](https://vidslab.ai/ai-ugc/for-saas.md): A creator video and a product demo, as two system runs.
+
+## Machine-readable
+
+- [AGENTS.md](https://vidslab.ai/docs/AGENTS.md): quick-start instructions and live discovery endpoints for coding agents.
+- [Pricing (Markdown)](https://vidslab.ai/docs/pricing.md): every served model's live prices in one Markdown table.
+- [Price comparisons (JSON)](https://vidslab.ai/v1/compare): live side-by-side platform pricing in one JSON file.
+- [OpenAPI 3.1](https://vidslab.ai/docs/openapi.json): the /v1 API as JSON.
+- [llms-full.txt](https://vidslab.ai/docs/llms-full.txt): every guide and every model as one Markdown file.

@@ -171,7 +171,7 @@ export default function AlternativesFalPage() {
         {", or add "}
         <code>?wait=60</code>
         {" to hold the call until the job finishes. Only the base URL, the key and the model id change. The "}
-        <a href="https://docs.vidslab.ai/quickstart">quickstart</a>
+        <a href="/docs/quickstart">quickstart</a>
         {" shows the whole flow, and "}
         <code>GET /v1/models</code>
         {" returns the current catalogue without a key."}

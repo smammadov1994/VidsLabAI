@@ -238,7 +238,7 @@ export function makerSrc(company: Company | string | undefined): string {
   return ext ? `/open/companies/${slug}.${ext}` : "";
 }
 
-export const DOCS_SITE = "https://docs.vidslab.ai";
+export const DOCS_SITE = "/docs";
 const PUBLIC_ORIGIN = "https://vidslab.ai";
 
 /** A model's public page; a text model has none, so its link is the docs' text-models guide. */

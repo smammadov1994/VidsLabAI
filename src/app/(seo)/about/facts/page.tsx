@@ -32,7 +32,7 @@ export default function AboutFactsPage() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="/docs/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -230,7 +230,7 @@ export default function AboutFactsPage() {
                 <tr>
                   <th scope="row">Docs</th>
                   <td data-label="Where">
-                    <a href="https://docs.vidslab.ai" rel="noopener">https://docs.vidslab.ai</a>
+                    <a href="/docs/" rel="noopener">https://vidslab.ai/docs</a>
                   </td>
                 </tr>
                 <tr>
@@ -248,7 +248,7 @@ export default function AboutFactsPage() {
                 <tr>
                   <th scope="row">CLI docs</th>
                   <td data-label="Where">
-                    <a href="https://docs.vidslab.ai/cli" rel="noopener">https://docs.vidslab.ai/cli</a>
+                    <a href="/docs/cli" rel="noopener">https://vidslab.ai/docs/cli</a>
                   </td>
                 </tr>
                 <tr>
@@ -260,7 +260,7 @@ export default function AboutFactsPage() {
                 <tr>
                   <th scope="row">Agent Skill guide</th>
                   <td data-label="Where">
-                    <a href="https://docs.vidslab.ai/agent-skill" rel="noopener">https://docs.vidslab.ai/agent-skill</a>
+                    <a href="/docs/agent-skill" rel="noopener">https://vidslab.ai/docs/agent-skill</a>
                   </td>
                 </tr>
                 <tr>

@@ -89,7 +89,7 @@ export default function CreateTextToSpeechPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Seed Audio 1.5 at $0.005 per second, Seed Audio 1.5 Video to Audio at $0.03 per second, MiniMax Speech 2.8 at $0.09 per 1,000 characters. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
+        <a href="/docs/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>

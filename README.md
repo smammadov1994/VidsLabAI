@@ -42,12 +42,13 @@ Every page also works on phones:
 
 ## What's here
 
-About 200 routes are pre-rendered:
+About 200 site routes are pre-rendered, plus the docs:
 
 - `/`: the landing page (hero, model strip, routing diagram, build tabs, FAQ)
 - `/models` and `/models/[vendor]/[model]`: the catalog and one page per model
 - `/pricing`, `/status`, `/systems`, `/sign-in`
 - `/compare/*`, `/cheap/*`, `/alternatives/*`, `/ai-ugc/*`, `/ai-video-api-price-index`: comparison and SEO pages
+- `/docs/*`: the API docs, 235 pages with search, code tabs and copy-as-Markdown (static pages in `public/docs/`)
 - `/about`, `/faq`, `/terms`, `/privacy`, `/security`, `/dpa`, `/refunds` and the other legal pages
 - `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` and Markdown versions of the main pages
 
@@ -132,5 +133,5 @@ Every page was checked against the reference design with a Playwright harness at
 
 - Add the photos and videos (search for `data-media-slot`).
 - Connect auth in `src/components/auth/auth-handlers.ts`.
-- Point `docs.vidslab.ai` and `support@vidslab.ai` at real destinations.
+- Point `support@vidslab.ai` at a real inbox.
 - Replace the static JSON in `src/data/` with live data if the prices should update themselves.

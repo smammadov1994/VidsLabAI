@@ -103,7 +103,7 @@ export default function FaqPage() {
             <div className="lg-q__a">
               <p>
                 {"Limits apply to requests that start work, per key and per account. Checking a result never counts. The numbers are in the "}
-                <a href="https://docs.vidslab.ai/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
+                <a href="/docs/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
                 .
               </p>
             </div>

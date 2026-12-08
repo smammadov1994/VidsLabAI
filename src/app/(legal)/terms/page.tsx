@@ -25,7 +25,7 @@ export default function TermsPage() {
           <h2 id="the-service">The Service</h2>
           <p>
             {"VidsLab gives you one API and one account for many third-party image, video and audio models. You send a request, we run it on a model provider and return the result. Prices, models, limits and features are shown in the Service and in the "}
-            <a href="https://docs.vidslab.ai" rel="noopener noreferrer" target="_blank">docs</a>
+            <a href="/docs/" rel="noopener noreferrer" target="_blank">docs</a>
             , and they change over time.
           </p>
           <h2 id="your-account">Your account</h2>
@@ -93,7 +93,7 @@ export default function TermsPage() {
           <h2 id="rate-limits-and-fair-use">Rate limits and fair use</h2>
           <p>
             {"Requests that start work are limited per key and per account, as shown in the "}
-            <a href="https://docs.vidslab.ai/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
+            <a href="/docs/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
             . Do not try to avoid a limit, flood the Service or use it in a way that harms other customers. We may slow or block traffic that threatens the Service.
           </p>
           <h2 id="your-content-inputs-and-results">Your content, inputs and results</h2>

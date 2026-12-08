@@ -156,7 +156,7 @@ export function BuildTabs() {
             </ul>
           </div>
           <div className="lp-build__acts">
-            <a className="lp-btn lp-btn--primary" href="https://docs.vidslab.ai/agent-skill" target="_blank" rel="noopener" data-docs-site="">
+            <a className="lp-btn lp-btn--primary" href="/docs/agent-skill" target="_blank" rel="noopener" data-docs-site="">
               Read the agent docs
             </a>
           </div>

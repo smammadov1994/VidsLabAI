@@ -45,7 +45,7 @@ export function Hero() {
             <a className="lp-btn lp-btn--primary" href="/sign-in?mode=up&next=%2Fapi-keys">
               Get an API key
             </a>
-            <a className="lp-btn lp-vh__alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener" data-docs-site="">
+            <a className="lp-btn lp-vh__alt" href="/docs/" target="_blank" rel="noopener" data-docs-site="">
               View docs
             </a>
           </div>

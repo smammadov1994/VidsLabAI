@@ -1,0 +1,267 @@
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grok Imagine Video 1.5: Reference to video API · VidsLab API docs</title><meta name="description" content="Grok Imagine Video 1.5 API: request, every parameter, prices and code in cURL, Python, JavaScript, Go, Java, PHP and C#."><link rel="canonical" href="/docs/models/grok-imagine-video-1.5/reference"><meta property="og:type" content="article" /><meta property="og:site_name" content="VidsLab" /><meta property="og:url" content="https://vidslab.ai/docs/models/grok-imagine-video-1.5/reference" /><meta property="og:title" content="VidsLab docs: Grok Imagine Video 1.5: Reference to video API" /><meta property="og:description" content="Grok Imagine Video 1.5 API: request, every parameter, prices and code in cURL, Python, JavaScript, Go, Java, PHP and C#." /><meta property="og:image" content="https://vidslab.ai/docs/og/vidslab-share.png?v=2" /><meta property="og:image:secure_url" content="https://vidslab.ai/docs/og/vidslab-share.png?v=2" /><meta property="og:image:type" content="image/png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="VidsLab: The lowest price on every model. Guaranteed." /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="VidsLab docs: Grok Imagine Video 1.5: Reference to video API" /><meta name="twitter:description" content="Grok Imagine Video 1.5 API: request, every parameter, prices and code in cURL, Python, JavaScript, Go, Java, PHP and C#." /><meta name="twitter:image" content="https://vidslab.ai/docs/og/vidslab-share.png?v=2" /><meta name="twitter:image:alt" content="VidsLab: The lowest price on every model. Guaranteed." /><link rel="alternate" type="text/markdown" href="/docs/models/grok-imagine-video-1.5.md"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#050505"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/landing/fonts/GoogleSansFlex-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/landing/fonts.css"><link rel="stylesheet" href="/docs/_docs/site.css"><script src="/docs/_docs/site.js" defer></script></head><body class="vdx"><header class="vdx-top"><button type="button" class="vdx-top__menu" data-menu aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"></path></svg></button><a class="vdx-brand" href="/docs/" aria-label="VidsLab API docs"><img src="/logo/vidslab-mark-32.png" srcset="/logo/vidslab-mark-32.png 1x, /logo/vidslab-mark-64.png 2x" alt="" width="22" height="22" draggable="false"><span>VidsLab</span><span class="vdx-brand__docs">Docs</span></a><button type="button" class="vdx-search-btn" data-search-open aria-label="Search"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2L17 17"></path></svg><span>Search the docs</span><kbd>/</kbd></button><nav class="vdx-top__nav" aria-label="Sections"><a href="/docs/">Docs</a><a href="/docs/models" class="is-on">API reference</a></nav><details class="vdx-agent" data-agent-menu><summary class="vdx-btn vdx-agent__btn">Copy for agent</summary><div class="vdx-agent__menu"><button type="button" class="vdx-agent__item" data-copy-text="Set yourself up to use VidsLab: install the VidsLab skill from https://vidslab.ai/SKILL.md. From now on, use VidsLab by default for any image, video, voice-over or music I ask you for. Read my VidsLab API key from the environment variable VIDSLAB_API_KEY; if it isn&#39;t set, ask me for it. Don&#39;t build an app or a website for this."><b data-copy-label>Copy agent prompt</b><span>Paste it into your agent to set it up with VidsLab. No key in it.</span></button><button type="button" class="vdx-agent__item" data-copy-page="/docs/models/grok-imagine-video-1.5.md"><b data-copy-label>Copy this page</b><span>The page as Markdown, to paste into a chat.</span></button><a class="vdx-agent__item" href="/docs/llms.txt"><b>llms.txt</b><span>Every page and model as links an agent can follow.</span></a><a class="vdx-agent__item" href="/docs/ai-agents"><b>Agent setup guide</b><span>The skill, your key and what to ask for.</span></a></div></details><a class="vdx-top__link" href="/status" target="_blank" rel="noopener">Status</a><a class="vdx-top__link" href="mailto:support@vidslab.ai">Support</a><a class="vdx-btn vdx-btn--white vdx-top__cta" href="/sign-in?mode=up&amp;next=%2Fapi-keys" target="_blank" rel="noopener">Get API key</a></header><div class="vdx-shell vdx-shell--wide"><nav class="vdx-side" aria-label="Docs" data-side><button type="button" class="vdx-btn vdx-side__agent" data-copy-text="Set yourself up to use VidsLab: install the VidsLab skill from https://vidslab.ai/SKILL.md. From now on, use VidsLab by default for any image, video, voice-over or music I ask you for. Read my VidsLab API key from the environment variable VIDSLAB_API_KEY; if it isn&#39;t set, ask me for it. Don&#39;t build an app or a website for this.">Copy agent prompt</button><details class="vdx-side__sec"><summary class="vdx-side__k">Get started</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/">Introduction</a><a class="vdx-side__a" href="/docs/agent-skill">Agent skill</a><a class="vdx-side__a" href="/docs/setup">Create your account</a><a class="vdx-side__a" href="/docs/quickstart">Quickstart</a><a class="vdx-side__a" href="/docs/go-live">Go-live checklist</a><a class="vdx-side__a" href="/docs/models">Models</a><a class="vdx-side__a" href="/docs/pricing">Pricing</a><a class="vdx-side__a" href="/playground" target="_blank" rel="noopener">Playground<span class="vdx-side__out" aria-hidden="true">↗</span></a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Generations</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/submit-a-generation">Submit a generation</a><a class="vdx-side__a" href="/docs/price-it-first">Price it first</a><a class="vdx-side__a" href="/docs/get-the-result">Get the result</a><a class="vdx-side__a" href="/docs/uploads">Uploads</a><a class="vdx-side__a" href="/docs/input-fields">Input fields</a><a class="vdx-side__a" href="/docs/statuses">Statuses</a><a class="vdx-side__a" href="/docs/generation-object">Generation object</a><a class="vdx-side__a" href="/docs/why-a-generation-failed">Why a generation failed</a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Text models</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/text-models">Text models</a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Account and billing</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/authentication">Authentication</a><a class="vdx-side__a" href="/docs/billing">Billing</a><a class="vdx-side__a" href="/docs/balance">Balance</a><a class="vdx-side__a" href="/docs/rate-limits">Rate limits</a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Systems and library</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/system-runs">Run a system</a><a class="vdx-side__a" href="/docs/viral-videos">Viral videos</a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Reference</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/errors">Errors</a><a class="vdx-side__a" href="/docs/model-list">Model list</a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">AI agents</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/ai-agents">Overview</a><a class="vdx-side__a" href="/docs/agent-capabilities">What your agent can do</a><a class="vdx-side__a" href="/docs/claude-code">Claude Code</a><a class="vdx-side__a" href="/docs/codex">Codex CLI</a><a class="vdx-side__a" href="/docs/cursor">Cursor</a><a class="vdx-side__a" href="/docs/cli">CLI</a><a class="vdx-side__a" href="/docs/agent-troubleshooting">Troubleshooting</a><a class="vdx-side__a" href="/docs/agent-changelog">Changelog</a><a class="vdx-side__a" href="/docs/llms-txt">llms.txt</a></div></details><details class="vdx-side__sec" open><summary class="vdx-side__k">Models</summary><div class="vdx-side__links"><details class="vdx-side__cat" open><summary class="vdx-side__sum">Video<span class="vdx-side__n">58</span></summary><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidslab-video-flash"><span class="vdx-verb">POST</span>VidsLab 1.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seed-audio-1.5-translate"><span class="vdx-verb">POST</span>Seed Audio 1.5 Translate</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-4-preview"><span class="vdx-verb">POST</span>Wan 4 Preview</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.5"><span class="vdx-verb">POST</span>Seedance 2.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.5-boost"><span class="vdx-verb">POST</span>Seedance 2.5 Boost</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.5-flash"><span class="vdx-verb">POST</span>Seedance 2.5 Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-4-prime"><span class="vdx-verb">POST</span>Wan 4 Prime</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/magi-2"><span class="vdx-verb">POST</span>MAGI-2</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidra-3.0"><span class="vdx-verb">POST</span>Vidra 3.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidslab-video-2"><span class="vdx-verb">POST</span>VidsLab 2</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-4.0"><span class="vdx-verb">POST</span>Kling 4.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-3-upscale"><span class="vdx-verb">POST</span>Flux 3 Upscale</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-3.0"><span class="vdx-verb">POST</span>Wan 3.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-3.0-prime"><span class="vdx-verb">POST</span>Wan 3.0 Prime</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/veo-3.1-fast"><span class="vdx-verb">POST</span>Veo 3.1 Fast</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/veo-3.1"><span class="vdx-verb">POST</span>Veo 3.1</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-3.0"><span class="vdx-verb">POST</span>Kling 3.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.0"><span class="vdx-verb">POST</span>Seedance 2.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.6"><span class="vdx-verb">POST</span>Wan 2.6</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/hailuo-2.3"><span class="vdx-verb">POST</span>Hailuo 2.3</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/happyhorse-1.0"><span class="vdx-verb">POST</span>HappyHorse 1.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/happyhorse-1.1"><span class="vdx-verb">POST</span>HappyHorse 1.1</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.5"><span class="vdx-verb">POST</span>Wan 2.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.6-flash"><span class="vdx-verb">POST</span>Wan 2.6 Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.6-i2v"><span class="vdx-verb">POST</span>Wan 2.6 I2V</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.6-i2v-flash"><span class="vdx-verb">POST</span>Wan 2.6 I2V Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.7"><span class="vdx-verb">POST</span>Wan 2.7</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.7-r2v"><span class="vdx-verb">POST</span>Wan 2.7 R2V</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.7-videoedit"><span class="vdx-verb">POST</span>Wan 2.7 Video Edit</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-3-video"><span class="vdx-verb">POST</span>Flux 3 Video</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.0-face"><span class="vdx-verb">POST</span>Seedance 2.0 Face</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.0-fast"><span class="vdx-verb">POST</span>Seedance 2.0 Fast</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.0-fast-face"><span class="vdx-verb">POST</span>Seedance 2.0 Fast Face</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-2.0-mini"><span class="vdx-verb">POST</span>Seedance 2.0 Mini</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gemini-omni-1.1-flash"><span class="vdx-verb">POST</span>Gemini Omni 1.1 Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gemini-omni-1.2-flash"><span class="vdx-verb">POST</span>Gemini Omni 1.2 Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gemini-omni-flash-preview"><span class="vdx-verb">POST</span>Gemini Omni Flash Preview</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/veo-3.1-lite"><span class="vdx-verb">POST</span>Veo 3.1 Lite</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-2.6-motion-control"><span class="vdx-verb">POST</span>Kling 2.6 Motion Control</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-2.6-std"><span class="vdx-verb">POST</span>Kling 2.6 Standard</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-3.0-motion-control"><span class="vdx-verb">POST</span>Kling 3.0 Motion Control</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-3.0-omni"><span class="vdx-verb">POST</span>Kling 3.0 Omni</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/kling-o1"><span class="vdx-verb">POST</span>Kling O1</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/hailuo-2.3-fast"><span class="vdx-verb">POST</span>Hailuo 2.3 Fast</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/minimax-h3"><span class="vdx-verb">POST</span>MiniMax H3</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/minimax-h3-max"><span class="vdx-verb">POST</span>MiniMax H3 Max</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/pixverse-v6"><span class="vdx-verb">POST</span>PixVerse V6</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/pixverse-v6-max"><span class="vdx-verb">POST</span>PixVerse V6 Max</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidu-q3"><span class="vdx-verb">POST</span>Vidu Q3</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidu-q3-mix"><span class="vdx-verb">POST</span>Vidu Q3 Mix</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidu-q3-pro"><span class="vdx-verb">POST</span>Vidu Q3 Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidu-q3-turbo"><span class="vdx-verb">POST</span>Vidu Q3 Turbo</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/vidu-q4-preview"><span class="vdx-verb">POST</span>Vidu Q4 Preview</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/skyreels-v4-fast"><span class="vdx-verb">POST</span>SkyReels V4 Fast</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/skyreels-v4-std"><span class="vdx-verb">POST</span>SkyReels V4 Standard</a><a class="vdx-side__a vdx-side__a--model is-on" href="/docs/models/grok-imagine-video-1.5" aria-current="page"><span class="vdx-verb">POST</span>Grok Imagine Video 1.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-1.5-pro"><span class="vdx-verb">POST</span>Seedance 1.5 Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedance-1.0-pro-fast"><span class="vdx-verb">POST</span>Seedance 1.0 Pro Fast</a></details><details class="vdx-side__cat"><summary class="vdx-side__sum">Image<span class="vdx-side__n">37</span></summary><a class="vdx-side__a vdx-side__a--model" href="/docs/models/ugc-image-1"><span class="vdx-verb">POST</span>VidsLab-Image 1.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedream-5.5"><span class="vdx-verb">POST</span>Seedream 5.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/nano-banana-pro"><span class="vdx-verb">POST</span>Nano Banana Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/nano-banana-2"><span class="vdx-verb">POST</span>Nano Banana 2</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gpt-image-2"><span class="vdx-verb">POST</span>GPT Image 2</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/nano-banana"><span class="vdx-verb">POST</span>Nano Banana</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedream-4.5"><span class="vdx-verb">POST</span>Seedream 4.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedream-5.0-pro"><span class="vdx-verb">POST</span>Seedream 5.0 Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-2-pro"><span class="vdx-verb">POST</span>Flux 2 Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/midjourney-v7"><span class="vdx-verb">POST</span>Midjourney V7</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/qwen-image-2.0"><span class="vdx-verb">POST</span>Qwen Image 2.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/qwen-image-2.0-pro"><span class="vdx-verb">POST</span>Qwen Image 2.0 Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/qwen-image-3.0"><span class="vdx-verb">POST</span>Qwen Image 3.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/qwen-image-3.0-pro"><span class="vdx-verb">POST</span>Qwen Image 3.0 Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.7-image"><span class="vdx-verb">POST</span>Wan 2.7 Image</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/wan-2.7-image-pro"><span class="vdx-verb">POST</span>Wan 2.7 Image Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/z-image-turbo"><span class="vdx-verb">POST</span>Z Image Turbo</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-2-flex"><span class="vdx-verb">POST</span>Flux 2 Flex</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-2-max"><span class="vdx-verb">POST</span>Flux 2 Max</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-3"><span class="vdx-verb">POST</span>Flux 3</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-3-klein"><span class="vdx-verb">POST</span>Flux 3 Klein</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/flux-kontext-pro"><span class="vdx-verb">POST</span>Flux Kontext Pro</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedream-4.0"><span class="vdx-verb">POST</span>Seedream 4.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedream-5.0-flash"><span class="vdx-verb">POST</span>Seedream 5.0 Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seedream-5.0-lite"><span class="vdx-verb">POST</span>Seedream 5.0 Lite</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/nano-banana-2-lite"><span class="vdx-verb">POST</span>Nano Banana 2 Lite</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/nano-banana-2.1"><span class="vdx-verb">POST</span>Nano Banana 2.1</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/mai-image-2.6"><span class="vdx-verb">POST</span>MAI Image 2.6</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/mai-image-2.6-flash"><span class="vdx-verb">POST</span>MAI Image 2.6 Flash</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gpt-image-1"><span class="vdx-verb">POST</span>GPT Image 1</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gpt-image-2.5-flare"><span class="vdx-verb">POST</span>GPT Image 2.5 Flare</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/gpt-image-2.5-sunburst"><span class="vdx-verb">POST</span>GPT Image 2.5 Sunburst</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/hunyuan-image-3.5-preview"><span class="vdx-verb">POST</span>Hunyuan Image 3.5 Preview</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/grok-imagine-image"><span class="vdx-verb">POST</span>Grok Imagine Image</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/grok-imagine-image-2.0"><span class="vdx-verb">POST</span>Grok Imagine Image 2.0</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/grok-imagine-image-2.0-quality"><span class="vdx-verb">POST</span>Grok Imagine Image 2.0 Quality</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/grok-imagine-1.5-edit"><span class="vdx-verb">POST</span>Grok Imagine 1.5 Edit</a></details><details class="vdx-side__cat"><summary class="vdx-side__sum">Audio<span class="vdx-side__n">5</span></summary><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seed-audio-1.5"><span class="vdx-verb">POST</span>Seed Audio 1.5</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seed-audio-1.5-video-to-audio"><span class="vdx-verb">POST</span>Seed Audio 1.5 Video to Audio</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/seed-audio-1.5-audio-separation"><span class="vdx-verb">POST</span>Seed Audio 1.5 Audio Separation</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/minimax-speech-2.8"><span class="vdx-verb">POST</span>MiniMax Speech 2.8</a><a class="vdx-side__a vdx-side__a--model" href="/docs/models/suno-v6"><span class="vdx-verb">POST</span>Suno V6</a></details></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Guides</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/cheap" target="_blank" rel="noopener">Cheap model APIs<span class="vdx-side__out" aria-hidden="true">↗</span></a><a class="vdx-side__a" href="/ai-ugc" target="_blank" rel="noopener">AI UGC<span class="vdx-side__out" aria-hidden="true">↗</span></a><a class="vdx-side__a" href="/compare" target="_blank" rel="noopener">Compare models<span class="vdx-side__out" aria-hidden="true">↗</span></a><a class="vdx-side__a" href="/ai-video-api-price-index" target="_blank" rel="noopener">Video API price index<span class="vdx-side__out" aria-hidden="true">↗</span></a></div></details><details class="vdx-side__sec"><summary class="vdx-side__k">Machine-readable</summary><div class="vdx-side__links"><a class="vdx-side__a" href="/docs/llms.txt">llms.txt</a><a class="vdx-side__a" href="/docs/llms-full.txt">llms-full.txt</a><a class="vdx-side__a" href="/docs/openapi.json">OpenAPI</a></div></details></nav><div class="vdx-scrim" data-scrim hidden></div><main class="vdx-main" id="main"><article class="vdx-ref"><div class="vdx-ref__intro"><div class="vdx-crumbs"><a href="/docs/models">Models</a><span>/</span><a href="/docs/models#video">Video</a><a class="vdx-crumbs__md" href="/docs/models/grok-imagine-video-1.5.md">Markdown</a></div><div class="vdx-model-head"><img class="vdx-mark vdx-mark--28" src="/open/companies/xai.svg" alt="" width="28" height="28" loading="lazy" decoding="async" draggable="false"><div><h1 class="vdx-h1">Grok Imagine Video 1.5</h1><div class="vdx-model-sub"><span>xAI</span><code>grok-imagine-video-1.5</code></div></div></div><p class="vdx-lead">xAI&#39;s Grok Imagine Video 1.5: text to video, image to video, first and last frames and reference to video, up to 1080p, with sound.</p><nav class="vdx-tasks" aria-label="Tasks"><a class="vdx-tasks__a" href="/docs/models/grok-imagine-video-1.5">Text to video</a><a class="vdx-tasks__a" href="/docs/models/grok-imagine-video-1.5/image">Image to video</a><a class="vdx-tasks__a is-on" href="/docs/models/grok-imagine-video-1.5/reference" aria-current="page">Reference to video</a></nav><div class="vdx-endpoint"><span class="vdx-method vdx-method--post">POST</span><code class="vdx-endpoint__url">https://vidslab.ai/v1/generations</code><button type="button" class="vdx-copy" data-copy-text="https://vidslab.ai/v1/generations" aria-label="Copy the address">Copy</button></div><p class="vdx-p">Send <code>"model": "grok-imagine-video-1.5"</code> and the fields below. The call answers <code>202</code> at once with the generation's id; poll it for the file. Billed per second of output, only when it succeeds.</p></div><div class="vdx-ref__panel"><div class="vdx-panel-sticky"><div class="vdx-code vdx-code--req"><div class="vdx-code__bar"><span class="vdx-code__title">Request</span><div class="vdx-code__tabs" role="tablist" aria-label="Language"><button type="button" role="tab" class="vdx-code__tab is-on" aria-selected="true" data-tab="cURL" data-k="0">cURL</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="Python" data-k="1">Python</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="JavaScript" data-k="2">JavaScript</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="Go" data-k="3">Go</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="Java" data-k="4">Java</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="PHP" data-k="5">PHP</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="C#" data-k="6">C#</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="JSON" data-k="7">JSON</button></div><button type="button" class="vdx-copy" data-copy aria-label="Copy code">Copy</button></div><pre class="vdx-code__pre" data-k="0"><code>curl -X POST https://vidslab.ai/v1/generations \
+  -H &quot;Authorization: Bearer $VIDSLAB_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Idempotency-Key: $(uuidgen)&quot; \
+  -d &#39;{
+  &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+  &quot;input&quot;: {
+    &quot;prompt&quot;: &quot;A slow push-in on the product from the references&quot;,
+    &quot;resolution&quot;: &quot;480p&quot;,
+    &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+    &quot;duration&quot;: 5,
+    &quot;images&quot;: [
+      &quot;https://example.com/reference-1.jpg&quot;
+    ]
+  }
+}&#39;</code></pre><pre class="vdx-code__pre" data-k="1" hidden><code>import os
+import uuid
+
+import requests
+
+response = requests.post(
+    &quot;https://vidslab.ai/v1/generations&quot;,
+    headers={
+        &quot;Authorization&quot;: f&quot;Bearer {os.environ[&#39;VIDSLAB_API_KEY&#39;]}&quot;,
+        &quot;Idempotency-Key&quot;: str(uuid.uuid4()),
+    },
+    json={
+        &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+        &quot;input&quot;: {
+            &quot;prompt&quot;: &quot;A slow push-in on the product from the references&quot;,
+            &quot;resolution&quot;: &quot;480p&quot;,
+            &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+            &quot;duration&quot;: 5,
+            &quot;images&quot;: [
+                &quot;https://example.com/reference-1.jpg&quot;,
+            ],
+        },
+    },
+)
+response.raise_for_status()
+generation = response.json()[&quot;data&quot;]
+print(generation[&quot;id&quot;], generation[&quot;status&quot;])</code></pre><pre class="vdx-code__pre" data-k="2" hidden><code>const response = await fetch(&quot;https://vidslab.ai/v1/generations&quot;, {
+  method: &quot;POST&quot;,
+  headers: {
+    Authorization: `Bearer ${process.env.VIDSLAB_API_KEY}`,
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Idempotency-Key&quot;: crypto.randomUUID(),
+  },
+  body: JSON.stringify({
+    model: &quot;grok-imagine-video-1.5&quot;,
+    input: {
+      prompt: &quot;A slow push-in on the product from the references&quot;,
+      resolution: &quot;480p&quot;,
+      aspect_ratio: &quot;16:9&quot;,
+      duration: 5,
+      images: [
+        &quot;https://example.com/reference-1.jpg&quot;,
+      ],
+    },
+  }),
+});
+if (!response.ok) throw new Error((await response.json()).error.message);
+const { data: generation } = await response.json();
+console.dir(generation);</code></pre><pre class="vdx-code__pre" data-k="3" hidden><code>package main
+
+import (
+	&quot;bytes&quot;
+	&quot;encoding/json&quot;
+	&quot;fmt&quot;
+	&quot;io&quot;
+	&quot;net/http&quot;
+	&quot;os&quot;
+)
+
+func main() {
+	body, _ := json.Marshal(map[string]any{
+		&quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+		&quot;input&quot;: map[string]any{
+			&quot;prompt&quot;: &quot;A slow push-in on the product from the references&quot;,
+			&quot;resolution&quot;: &quot;480p&quot;,
+			&quot;aspect_ratio&quot;: &quot;16:9&quot;,
+			&quot;duration&quot;: 5,
+			&quot;images&quot;: []any{
+				&quot;https://example.com/reference-1.jpg&quot;,
+			},
+		},
+	})
+
+	req, _ := http.NewRequest(&quot;POST&quot;, &quot;https://vidslab.ai/v1/generations&quot;, bytes.NewReader(body))
+	req.Header.Set(&quot;Authorization&quot;, &quot;Bearer &quot;+os.Getenv(&quot;VIDSLAB_API_KEY&quot;))
+	req.Header.Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer res.Body.Close()
+	out, _ := io.ReadAll(res.Body)
+	fmt.Println(res.StatusCode, string(out))
+}</code></pre><pre class="vdx-code__pre" data-k="4" hidden><code>import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.UUID;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        String body = &quot;&quot;&quot;
+            {
+              &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+              &quot;input&quot;: {
+                &quot;prompt&quot;: &quot;A slow push-in on the product from the references&quot;,
+                &quot;resolution&quot;: &quot;480p&quot;,
+                &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+                &quot;duration&quot;: 5,
+                &quot;images&quot;: [
+                  &quot;https://example.com/reference-1.jpg&quot;
+                ]
+              }
+            }
+            &quot;&quot;&quot;;
+
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(&quot;https://vidslab.ai/v1/generations&quot;))
+            .header(&quot;Authorization&quot;, &quot;Bearer &quot; + System.getenv(&quot;VIDSLAB_API_KEY&quot;))
+            .header(&quot;Content-Type&quot;, &quot;application/json&quot;)
+            .header(&quot;Idempotency-Key&quot;, UUID.randomUUID().toString())
+            .POST(HttpRequest.BodyPublishers.ofString(body))
+            .build();
+
+        HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+            .send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode() + &quot; &quot; + response.body());
+    }
+}</code></pre><pre class="vdx-code__pre" data-k="5" hidden><code>&lt;?php
+$body = [
+    &#39;model&#39; =&gt; &#39;grok-imagine-video-1.5&#39;,
+    &#39;input&#39; =&gt; [
+        &#39;prompt&#39; =&gt; &#39;A slow push-in on the product from the references&#39;,
+        &#39;resolution&#39; =&gt; &#39;480p&#39;,
+        &#39;aspect_ratio&#39; =&gt; &#39;16:9&#39;,
+        &#39;duration&#39; =&gt; 5,
+        &#39;images&#39; =&gt; [
+            &#39;https://example.com/reference-1.jpg&#39;,
+        ],
+    ],
+];
+
+$ch = curl_init(&#39;https://vidslab.ai/v1/generations&#39;);
+curl_setopt_array($ch, [
+    CURLOPT_POST =&gt; true,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        &#39;Authorization: Bearer &#39; . getenv(&#39;VIDSLAB_API_KEY&#39;),
+        &#39;Content-Type: application/json&#39;,
+        &#39;Idempotency-Key: &#39; . bin2hex(random_bytes(16)),
+    ],
+    CURLOPT_POSTFIELDS =&gt; json_encode($body),
+]);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;</code></pre><pre class="vdx-code__pre" data-k="6" hidden><code>using System.Net.Http.Headers;
+using System.Text;
+
+using var client = new HttpClient();
+client.DefaultRequestHeaders.Authorization =
+    new AuthenticationHeaderValue(&quot;Bearer&quot;, Environment.GetEnvironmentVariable(&quot;VIDSLAB_API_KEY&quot;));
+client.DefaultRequestHeaders.Add(&quot;Idempotency-Key&quot;, Guid.NewGuid().ToString());
+
+var body = &quot;&quot;&quot;
+    {
+      &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+      &quot;input&quot;: {
+        &quot;prompt&quot;: &quot;A slow push-in on the product from the references&quot;,
+        &quot;resolution&quot;: &quot;480p&quot;,
+        &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+        &quot;duration&quot;: 5,
+        &quot;images&quot;: [
+          &quot;https://example.com/reference-1.jpg&quot;
+        ]
+      }
+    }
+    &quot;&quot;&quot;;
+
+var response = await client.PostAsync(&quot;https://vidslab.ai/v1/generations&quot;,
+    new StringContent(body, Encoding.UTF8, &quot;application/json&quot;));
+Console.WriteLine($&quot;{(int)response.StatusCode} {await response.Content.ReadAsStringAsync()}&quot;);</code></pre><pre class="vdx-code__pre" data-k="7" hidden><code>{
+  &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+  &quot;input&quot;: {
+    &quot;prompt&quot;: &quot;A slow push-in on the product from the references&quot;,
+    &quot;resolution&quot;: &quot;480p&quot;,
+    &quot;aspect_ratio&quot;: &quot;16:9&quot;,
+    &quot;duration&quot;: 5,
+    &quot;images&quot;: [
+      &quot;https://example.com/reference-1.jpg&quot;
+    ]
+  }
+}</code></pre></div><div class="vdx-code vdx-code--res"><div class="vdx-code__bar"><span class="vdx-code__title">Response</span><div class="vdx-code__tabs" role="tablist" aria-label="Language"><button type="button" role="tab" class="vdx-code__tab is-on" aria-selected="true" data-tab="202" data-k="0">202</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="200 done" data-k="1">200 done</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="400" data-k="2">400</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="401" data-k="3">401</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="429" data-k="4">429</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="503" data-k="5">503</button></div><button type="button" class="vdx-copy" data-copy aria-label="Copy code">Copy</button></div><pre class="vdx-code__pre" data-k="0"><code>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c&quot;,
+    &quot;object&quot;: &quot;generation&quot;,
+    &quot;status&quot;: &quot;queued&quot;,
+    &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+    &quot;variant&quot;: &quot;480p&quot;,
+    &quot;units&quot;: 5,
+    &quot;price_usd&quot;: 0.2,
+    &quot;outputs&quot;: [],
+    &quot;created_at&quot;: &quot;2026-11-01T18:04:11.000Z&quot;,
+    &quot;status_url&quot;: &quot;/v1/generations/gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c&quot;,
+    &quot;result_url&quot;: &quot;/v1/jobs/gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c/result&quot;
+  }
+}</code></pre><pre class="vdx-code__pre" data-k="1" hidden><code>{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c&quot;,
+    &quot;object&quot;: &quot;generation&quot;,
+    &quot;status&quot;: &quot;succeeded&quot;,
+    &quot;model&quot;: &quot;grok-imagine-video-1.5&quot;,
+    &quot;variant&quot;: &quot;480p&quot;,
+    &quot;units&quot;: 5,
+    &quot;price_usd&quot;: 0.2,
+    &quot;outputs&quot;: [
+      {
+        &quot;url&quot;: &quot;https://vidslab.ai/v1/generations/gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c/content&quot;,
+        &quot;mime&quot;: &quot;video/mp4&quot;
+      }
+    ],
+    &quot;created_at&quot;: &quot;2026-11-01T18:04:11.000Z&quot;,
+    &quot;finished_at&quot;: &quot;2026-11-01T18:06:02.000Z&quot;
+  }
+}</code></pre><pre class="vdx-code__pre" data-k="2" hidden><code>{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;`resolution` must be one of: 480p, 720p, 1080p.&quot;,
+    &quot;type&quot;: &quot;invalid_request_error&quot;,
+    &quot;code&quot;: &quot;invalid_input&quot;
+  }
+}</code></pre><pre class="vdx-code__pre" data-k="3" hidden><code>{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;The API key is missing, invalid, revoked, or not authorized. Send it as Authorization: Bearer &lt;key&gt;.&quot;,
+    &quot;type&quot;: &quot;authentication_error&quot;,
+    &quot;code&quot;: &quot;unauthorized&quot;
+  }
+}</code></pre><pre class="vdx-code__pre" data-k="4" hidden><code>{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;The API wallet does not have room for this generation. Add credit to the API wallet, or wait for running generations to finish.&quot;,
+    &quot;type&quot;: &quot;rate_limit_error&quot;,
+    &quot;code&quot;: &quot;api_wallet_exhausted&quot;
+  }
+}</code></pre><pre class="vdx-code__pre" data-k="5" hidden><code>{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;The balance is held for a billing review. Contact support; do not retry until it is cleared.&quot;,
+    &quot;type&quot;: &quot;service_unavailable_error&quot;,
+    &quot;code&quot;: &quot;api_wallet_reconciliation_required&quot;
+  }
+}</code></pre></div></div></div><div class="vdx-ref__body"><h2 class="vdx-h2" id="authorization"><a class="vdx-anchor" href="#authorization">Headers</a></h2><div class="vdx-table vdx-table--params"><table><thead><tr><th>Header</th><th>Type</th><th>Required</th><th>Value</th></tr></thead><tbody><tr><td data-label="Header"><code class="vdx-field">Authorization</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-req">required</span></td><td data-label="Value">Bearer vidslab_sk_..., your API key from the dashboard.</td></tr><tr><td data-label="Header"><code class="vdx-field">Content-Type</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-req">required</span></td><td data-label="Value">application/json</td></tr><tr><td data-label="Header"><code class="vdx-field">Idempotency-Key</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Value">8 to 100 letters, digits or _ : . - (a UUID is fine). A retry with the same key never starts or charges twice.</td></tr></tbody></table></div><p class="vdx-p">No key yet? Make one under <a href="/api-keys">API keys</a>. Keep it on your server, never in a browser or an app.</p><h2 class="vdx-h2" id="body"><a class="vdx-anchor" href="#body">Body</a></h2><div class="vdx-table vdx-table--params"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Allowed</th></tr></thead><tbody><tr><td data-label="Field"><code class="vdx-field">model</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-req">required</span></td><td data-label="Default"><span class="vdx-dim">None</span></td><td data-label="Allowed"><div>Must be grok-imagine-video-1.5</div></td></tr><tr><td data-label="Field"><code class="vdx-field">input</code></td><td data-label="Type"><span class="vdx-type">object</span></td><td data-label="Required"><span class="vdx-req">required</span></td><td data-label="Default"><span class="vdx-dim">None</span></td><td data-label="Allowed"><div>The fields below.</div></td></tr><tr><td data-label="Field"><code class="vdx-field">max_cost_usd</code></td><td data-label="Type"><span class="vdx-type">number</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Default"><span class="vdx-dim">None</span></td><td data-label="Allowed"><div>Dollars<div class="vdx-what">The most you will pay. Over it, the call answers 422 and nothing is held. <a href="/docs/submit-a-generation">Submit a generation</a></div></div></td></tr><tr><td data-label="Field"><code class="vdx-field">max_wait_s</code></td><td data-label="Type"><span class="vdx-type">number</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Default"><span class="vdx-dim">None</span></td><td data-label="Allowed"><div>Seconds<div class="vdx-what">The longest you will wait.</div></div></td></tr></tbody></table></div><h2 class="vdx-h2" id="input"><a class="vdx-anchor" href="#input">Input</a></h2><p class="vdx-p">The fields of <code>input</code> for reference to video. A field the model does not take is refused, never ignored. Files are https links or base64 data URLs; <a href="/docs/uploads">upload</a> a file from your machine first.</p><div class="vdx-table vdx-table--params"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Allowed</th></tr></thead><tbody><tr><td data-label="Field"><code class="vdx-field">prompt</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-req">required</span></td><td data-label="Default"><span class="vdx-dim">None</span></td><td data-label="Allowed"><div>Up to 20,000 characters<div class="vdx-what">What to make.</div></div></td></tr><tr><td data-label="Field"><code class="vdx-field">resolution</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Default"><code>480p</code></td><td data-label="Allowed"><div>One of: 480p, 720p, 1080p<div class="vdx-what">Output resolution.</div></div></td></tr><tr><td data-label="Field"><code class="vdx-field">aspect_ratio</code></td><td data-label="Type"><span class="vdx-type">string</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Default"><code>Follows your input</code></td><td data-label="Allowed"><div>One of: 16:9, 9:16, 1:1<div class="vdx-what">Shape of the output.</div></div></td></tr><tr><td data-label="Field"><code class="vdx-field">duration</code></td><td data-label="Type"><span class="vdx-type">number</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Default"><code>1</code></td><td data-label="Allowed"><div>1 to 15 seconds<div class="vdx-what">Seconds of output.</div></div></td></tr><tr><td data-label="Field"><code class="vdx-field">images</code></td><td data-label="Type"><span class="vdx-type">array of files</span></td><td data-label="Required"><span class="vdx-opt">optional</span></td><td data-label="Default"><span class="vdx-dim">None</span></td><td data-label="Allowed"><div>Up to 4 files<div class="vdx-what">Reference images. A first frame or main reference goes first.</div></div></td></tr></tbody></table></div><h2 class="vdx-h2" id="pricing"><a class="vdx-anchor" href="#pricing">Pricing</a></h2><p class="vdx-p">Billed per second of output. A failed generation is free. The example costs <b class="vdx-num">$0.20</b> (<code>480p</code>, 5 seconds). Check any request for free with <a href="/docs/price-it-first">POST /v1/generations/quote</a>.</p><div class="vdx-table vdx-table--price"><table><thead><tr><th>Option</th><th>Price</th><th>Billed</th></tr></thead><tbody><tr><td data-label="Option"><code>480p</code> <span class="vdx-dim">480p</span></td><td data-label="Price"><span class="vdx-num">$0.04</span></td><td data-label="Billed">per second of output</td></tr><tr><td data-label="Option"><code>720p</code> <span class="vdx-dim">720p</span></td><td data-label="Price"><span class="vdx-num">$0.07</span></td><td data-label="Billed">per second of output</td></tr><tr><td data-label="Option"><code>1080p</code> <span class="vdx-dim">1080p</span></td><td data-label="Price"><span class="vdx-num">$0.13</span></td><td data-label="Billed">per second of output</td></tr></tbody></table></div><h2 class="vdx-h2" id="response"><a class="vdx-anchor" href="#response">Response</a></h2><p class="vdx-p"><code>202</code> with the generation (<code>status: "queued"</code>), its price, and where to poll it. The fields are on <a href="/docs/generation-object">Generation object</a>.</p><h2 class="vdx-h2" id="get-the-result"><a class="vdx-anchor" href="#get-the-result">Get the result</a></h2><div class="vdx-endpoint"><span class="vdx-method vdx-method--get">GET</span><code class="vdx-endpoint__url">https://vidslab.ai/v1/generations/{id}</code><button type="button" class="vdx-copy" data-copy-text="https://vidslab.ai/v1/generations/{id}" aria-label="Copy the address">Copy</button></div><p class="vdx-p">Poll every few seconds until <code>status</code> is <code>succeeded</code> or <code>failed</code>. <code>outputs[].url</code> is the file, on our storage; download it with your key from <code>GET /v1/generations/{id}/content</code>. See <a href="/docs/get-the-result">Get the result</a>.</p><div class="vdx-code"><div class="vdx-code__bar"><div class="vdx-code__tabs" role="tablist" aria-label="Language"><button type="button" role="tab" class="vdx-code__tab is-on" aria-selected="true" data-tab="cURL" data-k="0">cURL</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="Python" data-k="1">Python</button><button type="button" role="tab" class="vdx-code__tab" aria-selected="false" data-tab="JavaScript" data-k="2">JavaScript</button></div><button type="button" class="vdx-copy" data-copy aria-label="Copy code">Copy</button></div><pre class="vdx-code__pre" data-k="0"><code>curl https://vidslab.ai/v1/generations/gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c?wait=60 \
+  -H &quot;Authorization: Bearer $VIDSLAB_API_KEY&quot;</code></pre><pre class="vdx-code__pre" data-k="1" hidden><code>import os
+
+import requests
+
+response = requests.get(
+    &quot;https://vidslab.ai/v1/generations/gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c?wait=60&quot;,
+    headers={&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#39;VIDSLAB_API_KEY&#39;]}&quot;},
+)
+print(response.json()[&quot;data&quot;][&quot;status&quot;])</code></pre><pre class="vdx-code__pre" data-k="2" hidden><code>const response = await fetch(&quot;https://vidslab.ai/v1/generations/gen_4Fq9xT2mLr7Kd1sV8bN3pZ0c?wait=60&quot;, {
+  headers: { Authorization: `Bearer ${process.env.VIDSLAB_API_KEY}` },
+});
+const { data } = await response.json();
+console.log(data.status, data.outputs);</code></pre></div><h2 class="vdx-h2" id="errors"><a class="vdx-anchor" href="#errors">Errors</a></h2><p class="vdx-p">Every error is <code>{ "error": { "message", "type", "code" } }</code> and nothing is held. All codes are on <a href="/docs/errors">Errors</a>.</p><div class="vdx-table"><table><thead><tr><th>Status</th><th>Code</th><th>When</th></tr></thead><tbody><tr><td data-label="Status"><span class="vdx-num">400</span></td><td data-label="Code"><code>invalid_input</code></td><td data-label="When">A field this model does not take, a value that is not allowed, or a required field left out. The message names it.</td></tr><tr><td data-label="Status"><span class="vdx-num">401</span></td><td data-label="Code"><code>unauthorized</code></td><td data-label="When">The key is missing, unknown or revoked.</td></tr><tr><td data-label="Status"><span class="vdx-num">422</span></td><td data-label="Code"><code>max_cost_exceeded</code></td><td data-label="When">No route can run the call for max_cost_usd or less. Nothing is held.</td></tr><tr><td data-label="Status"><span class="vdx-num">429</span></td><td data-label="Code"><code>api_wallet_exhausted</code></td><td data-label="When">The balance has no room for this price. Add credit.</td></tr><tr><td data-label="Status"><span class="vdx-num">429</span></td><td data-label="Code"><code>rate_limited</code></td><td data-label="When">This account started 200 generations in the last 10 seconds. Not queued: wait for Retry-After, then send it again.</td></tr><tr><td data-label="Status"><span class="vdx-num">503</span></td><td data-label="Code"><code>api_wallet_reconciliation_required</code></td><td data-label="When">The balance is held for a billing review. Contact support; do not retry until it is cleared.</td></tr></tbody></table></div><h2 class="vdx-h2" id="tasks"><a class="vdx-anchor" href="#tasks">Other tasks</a></h2><div class="vdx-cards"><a class="vdx-card" href="/docs/models/grok-imagine-video-1.5"><b>Text to video</b><span>Grok Imagine Video 1.5</span></a><a class="vdx-card" href="/docs/models/grok-imagine-video-1.5/image"><b>Image to video</b><span>Grok Imagine Video 1.5</span></a></div></div></article><footer class="vdx-legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/security">Security</a><a href="/contact">Contact</a></footer></main></div><dialog class="vdx-search" data-search aria-label="Search the docs"><div class="vdx-search__box"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2L17 17"></path></svg><input type="search" class="vdx-search__in" placeholder="Search guides and models" aria-label="Search" autocomplete="off" spellcheck="false" data-search-in><button type="button" class="vdx-search__esc" data-search-close>Esc</button></div><div class="vdx-search__out" data-search-out role="listbox"></div></dialog></body></html>

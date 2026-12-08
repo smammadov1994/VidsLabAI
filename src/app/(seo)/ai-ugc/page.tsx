@@ -30,7 +30,7 @@ export default function AiUgcPage() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="/docs/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -166,7 +166,7 @@ export default function AiUgcPage() {
             <a href="/ai-ugc/alternatives/arcads">Arcads alternative</a>
             <a href="/ai-ugc/alternatives/creatify">Creatify alternative</a>
             <a href="/systems">Systems</a>
-            <a href="https://docs.vidslab.ai/viral-videos">Viral videos</a>
+            <a href="/docs/viral-videos">Viral videos</a>
           </nav>
         </section>
         <section className="vls-sec vls-faq">

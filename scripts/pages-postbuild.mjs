@@ -29,7 +29,7 @@ function withBase(url) {
   return BASE + url;
 }
 
-const ATTRS = "href|src|action|poster|xlink:href|formaction";
+const ATTRS = "href|src|action|poster|xlink:href|formaction|data-copy-page";
 const rewrite = {
   html(s) {
     return (
@@ -106,7 +106,7 @@ if (BASE) {
 }
 
 // 2. redirects (keep in step with redirects() in next.config.ts)
-const APP_ROUTES = ["home", "api-keys", "credits", "support", "logs", "usage", "account", "team", "billing", "welcome"];
+const APP_ROUTES = ["playground", "research", "home", "api-keys", "credits", "support", "logs", "usage", "account", "team", "billing", "welcome"];
 const catalog = JSON.parse(fs.readFileSync("src/data/public-catalog.json", "utf8"));
 const redirects = [
   ...catalog.data.models

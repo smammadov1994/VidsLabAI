@@ -48,7 +48,7 @@ OpenAPI: https://vidslab.ai/v1/openapi.json
 
 ---
 
-<!-- https://docs.vidslab.ai/setup.md -->
+<!-- https://vidslab.ai/docs/setup.md -->
 
 # Create your account
 
@@ -64,7 +64,7 @@ Open [API keys](/api-keys) in the dashboard, accept the Developer API terms and 
 
 The full key is shown once, when you create it. Copy it somewhere safe straight away, such as a password manager or your platform's secret store. VidsLab stores only a hash, so a lost key cannot be shown again: delete it and make a new one.
 
-A new key can do everything. To narrow one, give it an expiry date, an IP allowlist, a list of allowed models or a spend limit from its menu. See [Key controls](https://docs.vidslab.ai/authentication#key-controls).
+A new key can do everything. To narrow one, give it an expiry date, an IP allowlist, a list of allowed models or a spend limit from its menu. See [Key controls](https://vidslab.ai/docs/authentication#key-controls).
 
 ## Add credit
 
@@ -74,7 +74,7 @@ The API is prepaid. Open [Billing](/credits), choose an amount and pay by card. 
 - The dashboard shows credits, 100 credits to the dollar. The API speaks dollars.
 - To keep long jobs from stopping on an empty balance, turn on auto-reload.
 
-The amounts you can add, auto-reload and refunds are on [Billing](https://docs.vidslab.ai/billing).
+The amounts you can add, auto-reload and refunds are on [Billing](https://vidslab.ai/docs/billing).
 
 ## Use your key
 
@@ -112,17 +112,17 @@ Keep the key on your server. Never put it in a browser, a mobile app, a committe
 
 ## Next step
 
-You have an account, a key and credit. Now make your [first generation](https://docs.vidslab.ai/quickstart).
+You have an account, a key and credit. Now make your [first generation](https://vidslab.ai/docs/quickstart).
 
 ---
 
-<!-- https://docs.vidslab.ai/quickstart.md -->
+<!-- https://vidslab.ai/docs/quickstart.md -->
 
 # Quickstart
 
 One key, one request shape, every image, video and audio model. This page makes your first generation in three steps: submit it, wait for it, download the file.
 
-Before you start, [create your account](https://docs.vidslab.ai/setup). You need an API key in `VIDSLAB_API_KEY` and some credit.
+Before you start, [create your account](https://vidslab.ai/docs/setup). You need an API key in `VIDSLAB_API_KEY` and some credit.
 
 ## 1. Submit a generation
 
@@ -190,7 +190,7 @@ let { data: job } = await res.json();
 console.log(job.id, job.status);
 ```
 
-The call answers `202` at once. The work runs in the background, so the answer is the queued generation: its `id`, and its price in `price_usd`, held from your balance while it runs. The sample below is shortened: every field is on [The generation object](https://docs.vidslab.ai/generation-object). Keep the `id`.
+The call answers `202` at once. The work runs in the background, so the answer is the queued generation: its `id`, and its price in `price_usd`, held from your balance while it runs. The sample below is shortened: every field is on [The generation object](https://vidslab.ai/docs/generation-object). Keep the `id`.
 
 ```json
 {
@@ -207,7 +207,7 @@ The call answers `202` at once. The work runs in the background, so the answer i
 }
 ```
 
-The `Idempotency-Key` makes a retry safe: the same key returns the same generation and never charges twice. Every field of the request is on [Submit a generation](https://docs.vidslab.ai/submit-a-generation).
+The `Idempotency-Key` makes a retry safe: the same key returns the same generation and never charges twice. Every field of the request is on [Submit a generation](https://vidslab.ai/docs/submit-a-generation).
 
 ## 2. Wait for it
 
@@ -242,7 +242,7 @@ while (job.status === "queued" || job.status === "running") {
 console.log(job.status);
 ```
 
-Can your server receive a POST from the web? Send `webhook_url` with the generation and we call you when it ends. See [Get the result](https://docs.vidslab.ai/get-the-result).
+Can your server receive a POST from the web? Send `webhook_url` with the generation and we call you when it ends. See [Get the result](https://vidslab.ai/docs/get-the-result).
 
 ## 3. Download the file
 
@@ -270,7 +270,7 @@ if (job.status === "succeeded") {
 } else console.error(job.error.code, job.error.message);
 ```
 
-Downloading costs nothing. The generation was charged once, when it succeeded; a failed one is free, and its `error` says why: see [Why a generation failed](https://docs.vidslab.ai/why-a-generation-failed).
+Downloading costs nothing. The generation was charged once, when it succeeded; a failed one is free, and its `error` says why: see [Why a generation failed](https://vidslab.ai/docs/why-a-generation-failed).
 
 ## Text models
 
@@ -287,14 +287,14 @@ curl https://vidslab.ai/v1/chat/completions \
   }'
 ```
 
-Streaming, tools, images and what a call costs: [Text models](https://docs.vidslab.ai/text-models).
+Streaming, tools, images and what a call costs: [Text models](https://vidslab.ai/docs/text-models).
 
 ## Where to go next
 
 - [Models](/models): every model with its inputs, limits, prices and request code.
-- [Price it first](https://docs.vidslab.ai/price-it-first): a free quote for the exact request, and `max_cost_usd` to cap it.
-- [Uploads](https://docs.vidslab.ai/uploads): send a picture, a clip or a sound from your machine.
-- [Go-live checklist](https://docs.vidslab.ai/go-live): what to check before you send real traffic.
+- [Price it first](https://vidslab.ai/docs/price-it-first): a free quote for the exact request, and `max_cost_usd` to cap it.
+- [Uploads](https://vidslab.ai/docs/uploads): send a picture, a clip or a sound from your machine.
+- [Go-live checklist](https://vidslab.ai/docs/go-live): what to check before you send real traffic.
 
 ## Endpoints at a glance
 
@@ -313,11 +313,11 @@ Streaming, tools, images and what a call costs: [Text models](https://docs.vidsl
 | Format | JSON in, JSON out. Prices are US dollars; the dashboard shows credits, 100 credits = $1. |
 | Machine-readable | [`/v1/openapi.json`](https://vidslab.ai/v1/openapi.json), [`/llms.txt`](https://vidslab.ai/llms.txt), [`/llms-full.txt`](https://vidslab.ai/llms-full.txt), [`/SKILL.md`](https://vidslab.ai/SKILL.md) |
 
-Every page of these docs is also Markdown: add `.md` to its URL, for example [https://docs.vidslab.ai/quickstart.md](https://docs.vidslab.ai/quickstart.md).
+Every page of these docs is also Markdown: add `.md` to its URL, for example [https://vidslab.ai/docs/quickstart.md](https://vidslab.ai/docs/quickstart.md).
 
 ---
 
-<!-- https://docs.vidslab.ai/go-live.md -->
+<!-- https://vidslab.ai/docs/go-live.md -->
 
 # Go-live checklist
 
@@ -328,41 +328,41 @@ A short list to run through before you send real traffic. Each item is one line,
 - Call the API from your server only. A key in a browser or a mobile app can be read by anyone.
 - Keep each key in an environment variable or a secret store, never in source code or a committed file.
 - Use one key per app or environment, so you can revoke one without touching the rest.
-- Narrow each production key: an IP allowlist, the models it may use and a spend limit. See [Key controls](https://docs.vidslab.ai/authentication#key-controls).
+- Narrow each production key: an IP allowlist, the models it may use and a spend limit. See [Key controls](https://vidslab.ai/docs/authentication#key-controls).
 
 ## Requests
 
-- Send an `Idempotency-Key` with every submit. A retry with the same key returns the same generation and never charges twice. See [Idempotency](https://docs.vidslab.ai/rate-limits#idempotency).
+- Send an `Idempotency-Key` with every submit. A retry with the same key returns the same generation and never charges twice. See [Idempotency](https://vidslab.ai/docs/rate-limits#idempotency).
 - Treat a failed generation as final. To try again, send the request with a new key.
-- Quote the request first and pass the quote as `max_cost_usd`, so a call never costs more than the listed price. See [Price it first](https://docs.vidslab.ai/price-it-first).
-- Send only the fields the model lists. A field the model does not take is refused, never ignored. See [Input fields](https://docs.vidslab.ai/input-fields).
+- Quote the request first and pass the quote as `max_cost_usd`, so a call never costs more than the listed price. See [Price it first](https://vidslab.ai/docs/price-it-first).
+- Send only the fields the model lists. A field the model does not take is refused, never ignored. See [Input fields](https://vidslab.ai/docs/input-fields).
 
 ## Results
 
 - Wait with `GET /v1/generations/{id}?wait=60` in a loop, or send `webhook_url`. Reading a generation is free and never rate limited.
 - A webhook carries the id and the status only. Read the generation with your key before you act on it.
 - Never start a second generation while the first is `queued` or `running`. A second one is a second charge.
-- Download the files as soon as a job succeeds, and copy the ones you want to keep to your own storage. The links in `outputs[].url` last 6 hours and the files are kept for 30 days. See [Get the result](https://docs.vidslab.ai/get-the-result).
+- Download the files as soon as a job succeeds, and copy the ones you want to keep to your own storage. The links in `outputs[].url` last 6 hours and the files are kept for 30 days. See [Get the result](https://vidslab.ai/docs/get-the-result).
 
 ## Errors and limits
 
-- On `429 rate_limited`, wait for the `Retry-After` and send the request again. Excess requests are not queued. See [Rate limits](https://docs.vidslab.ai/rate-limits).
+- On `429 rate_limited`, wait for the `Retry-After` and send the request again. Excess requests are not queued. See [Rate limits](https://vidslab.ai/docs/rate-limits).
 - On `429 api_wallet_exhausted`, the balance has no room for the request: add credit, or wait for running generations to finish.
-- When a generation fails, read its `error`. It is never charged. See [Why a generation failed](https://docs.vidslab.ai/why-a-generation-failed) and [Errors](https://docs.vidslab.ai/errors).
+- When a generation fails, read its `error`. It is never charged. See [Why a generation failed](https://vidslab.ai/docs/why-a-generation-failed) and [Errors](https://vidslab.ai/docs/errors).
 
 ## Billing
 
-- Turn on auto-reload so long jobs never stop for an empty balance (a monthly cap is optional). See [Billing](https://docs.vidslab.ai/billing#auto-reload).
-- Watch what you can spend with [`GET /v1/balance`](https://docs.vidslab.ai/balance), or read `x-wallet-remaining-cents` on any generation answer.
+- Turn on auto-reload so long jobs never stop for an empty balance (a monthly cap is optional). See [Billing](https://vidslab.ai/docs/billing#auto-reload).
+- Watch what you can spend with [`GET /v1/balance`](https://vidslab.ai/docs/balance), or read `x-wallet-remaining-cents` on any generation answer.
 
 ## Status
 
-- Each model carries its status in `GET /v1/models`. See [Model list](https://docs.vidslab.ai/model-list).
+- Each model carries its status in `GET /v1/models`. See [Model list](https://vidslab.ai/docs/model-list).
 - Check the [status page](/status) when something looks wrong.
 
 ---
 
-<!-- https://docs.vidslab.ai/submit-a-generation.md -->
+<!-- https://vidslab.ai/docs/submit-a-generation.md -->
 
 # Submit a generation
 
@@ -489,16 +489,16 @@ The answer is `202` with the queued generation:
 | Field | Type | Required | What it is |
 | - | - | - | - |
 | `model` | string | Yes | A model id from `GET /v1/models`. |
-| `input` | object | Yes | The model's inputs, see [Input fields](https://docs.vidslab.ai/input-fields). A field the model does not list is refused, never ignored, except one it has stopped taking: that is ignored and named in `warnings`. |
+| `input` | object | Yes | The model's inputs, see [Input fields](https://vidslab.ai/docs/input-fields). A field the model does not list is refused, never ignored, except one it has stopped taking: that is ignored and named in `warnings`. |
 | `max_cost_usd` | number | No | The most you will pay: a backup route dearer than this is never used, and set to the quote the call never costs more than the listed price. If nothing fits, the call answers `422 max_cost_exceeded` and nothing is held. Quote the exact request first and pass the quote. |
-| `webhook_url` | string | No | An `https` URL (up to 2,000 characters) we POST to once the job succeeds or fails: `{"event": "generation.succeeded" | "generation.failed", "generation": {"id": "gen_...", "object": "generation", "status": "succeeded"}}`, the id and the status only. Use it when your app can receive a POST from the web; otherwise wait with `GET /v1/generations/{id}?wait=60`. A webhook is a nudge, not a signed message: read the generation with your key for its outputs. See [Get the result](https://docs.vidslab.ai/get-the-result). |
-| `max_wait_s` | number | No | The longest you will wait, in seconds. A route expected to take longer is skipped, and no new route is tried once the time has passed. If no route fits, the call answers `422 max_wait_exceeded` and nothing is held. On a wholesale account it keeps working after you submit, as the latest moment the generation may start: one still waiting in our line then is tried on every route that can start it, each at its own price and never above what was reserved, and once started it runs to its end. If none can, it ends `failed` with `max_wait_exceeded` and nothing is charged. Our line has its own limit (10 minutes today): a longer `max_wait_s` gets its last try at that limit and then ends `failed` with `model_busy` or `all_routes_failed`, free. See [Statuses](https://docs.vidslab.ai/statuses#wholesale-accounts-your-place-in-the-line). |
+| `webhook_url` | string | No | An `https` URL (up to 2,000 characters) we POST to once the job succeeds or fails: `{"event": "generation.succeeded" | "generation.failed", "generation": {"id": "gen_...", "object": "generation", "status": "succeeded"}}`, the id and the status only. Use it when your app can receive a POST from the web; otherwise wait with `GET /v1/generations/{id}?wait=60`. A webhook is a nudge, not a signed message: read the generation with your key for its outputs. See [Get the result](https://vidslab.ai/docs/get-the-result). |
+| `max_wait_s` | number | No | The longest you will wait, in seconds. A route expected to take longer is skipped, and no new route is tried once the time has passed. If no route fits, the call answers `422 max_wait_exceeded` and nothing is held. On a wholesale account it keeps working after you submit, as the latest moment the generation may start: one still waiting in our line then is tried on every route that can start it, each at its own price and never above what was reserved, and once started it runs to its end. If none can, it ends `failed` with `max_wait_exceeded` and nothing is charged. Our line has its own limit (10 minutes today): a longer `max_wait_s` gets its last try at that limit and then ends `failed` with `model_busy` or `all_routes_failed`, free. See [Statuses](https://vidslab.ai/docs/statuses#wholesale-accounts-your-place-in-the-line). |
 | `route` | string | No | `auto` (default) picks the cheapest healthy route and fails over on its own. `route-1`, `route-2` or `route-3` starts from that place in the ranking. |
 
 | Header | Required | What it is |
 | - | - | - |
 | `Authorization` | Yes | `Bearer vidslab_sk_...` |
-| `Idempotency-Key` | Recommended | 8 to 100 characters of letters, digits and `_ : . -`; a UUID works. The same key returns the same generation and never holds or charges twice. A failed generation is final: to retry, send a new key. See [Rate limits](https://docs.vidslab.ai/rate-limits#idempotency). |
+| `Idempotency-Key` | Recommended | 8 to 100 characters of letters, digits and `_ : . -`; a UUID works. The same key returns the same generation and never holds or charges twice. A failed generation is final: to retry, send a new key. See [Rate limits](https://vidslab.ai/docs/rate-limits#idempotency). |
 
 ## What happens when you submit
 
@@ -510,13 +510,13 @@ The answer carries `x-wallet-remaining-cents` (what you can still spend after th
 
 ---
 
-<!-- https://docs.vidslab.ai/price-it-first.md -->
+<!-- https://vidslab.ai/docs/price-it-first.md -->
 
 # Price it first
 
 `POST /v1/generations/quote` takes the same body as a submit and answers with what it would cost. It is free: nothing is created and nothing is held. Quote the exact request, then pass the quote as `max_cost_usd`.
 
-A text model has no quote: `POST /v1/chat/completions` is paid by the token, at the prices on `GET /v1/models?kind=text`. `max_tokens` is its cap, and a lower one holds less. See [Text models](https://docs.vidslab.ai/text-models#what-a-call-costs).
+A text model has no quote: `POST /v1/chat/completions` is paid by the token, at the prices on `GET /v1/models?kind=text`. `max_tokens` is its cap, and a lower one holds less. See [Text models](https://vidslab.ai/docs/text-models#what-a-call-costs).
 
 ```bash cURL
 curl -s -X POST https://vidslab.ai/v1/generations/quote \
@@ -585,7 +585,7 @@ console.log(quote.quoted_usd, quote.enough_credit);
 | `estimated_seconds` | number | How long this call is expected to take: about the 90th percentile of recent finished jobs of the model at the same resolution, scaled to the call's length (a 30-second clip is estimated as one, not as a typical call). Compare it with `max_wait_s`. It is an estimate, never a limit: a job that runs longer keeps running. |
 | `available_usd` | number | What your balance can spend now. |
 | `enough_credit` | boolean | Whether `available_usd` covers `quoted_usd`, so the call can start. |
-| `variant`, `unit`, `units` | | The priced option, what one unit is, and how many units the request counts. See [Model list](https://docs.vidslab.ai/model-list#units). |
+| `variant`, `unit`, `units` | | The priced option, what one unit is, and how many units the request counts. See [Model list](https://vidslab.ai/docs/model-list#units). |
 | `assumed_video_seconds` | number | Only on `+video_input` quotes when `extra.video_seconds` was omitted: how many reference video seconds the quote assumed. Send `extra.video_seconds` for the clip's real length. |
 | `note` | string | Plain-English billing note when applicable (for example, how reference video seconds or `duration_must_cover` are counted). |
 
@@ -593,7 +593,7 @@ Content fields (`prompt`, `audio`) may be left out when they do not affect the p
 
 ## Wholesale accounts
 
-On an account with wholesale switched on, the quote (and `POST /v1/estimate` sent with a key) carries the same `wholesale` block as a [generation](https://docs.vidslab.ai/generation-object#wholesale-accounts), next to `price_usd`, at your rate now:
+On an account with wholesale switched on, the quote (and `POST /v1/estimate` sent with a key) carries the same `wholesale` block as a [generation](https://vidslab.ai/docs/generation-object#wholesale-accounts), next to `price_usd`, at your rate now:
 
 ```json
 { "price_usd": 0.9975, "wholesale": { "list_price_usd": 1.05, "discount_pct": 5, "saved_usd": 0.0525 } }
@@ -617,7 +617,7 @@ curl -s -X POST https://vidslab.ai/v1/estimate \
 
 ---
 
-<!-- https://docs.vidslab.ai/get-the-result.md -->
+<!-- https://vidslab.ai/docs/get-the-result.md -->
 
 # Get the result
 
@@ -733,7 +733,7 @@ The answer is `{ "object": "list", "data": [generation, ...], "has_more": false 
 
 ---
 
-<!-- https://docs.vidslab.ai/uploads.md -->
+<!-- https://vidslab.ai/docs/uploads.md -->
 
 # Uploads
 
@@ -846,7 +846,7 @@ While the generation is `queued`, VidsLab reads each file once, checks its type 
 
 ---
 
-<!-- https://docs.vidslab.ai/input-fields.md -->
+<!-- https://vidslab.ai/docs/input-fields.md -->
 
 # Input fields
 
@@ -859,10 +859,10 @@ Every model reads the same field names, so a request keeps its shape when you ch
 | `images` | array of files | The model's `max` (16 when it lists none; 30 on `seedance-2.5`) | Reference images. A first frame or main reference goes first. |
 | `image_mode` | string | `first_frame` or `reference` | How images are read: as a first frame or as references. Left out, one image alone is the first frame and two or more are references. The model page always sends `reference`. |
 | `end_image` | file | | The last frame, for models that take one. Sent with one image as the first frame. |
-| `video` | file | | A reference or source clip. Its seconds are billed too, see [Billing](https://docs.vidslab.ai/billing#reference-video). |
+| `video` | file | | A reference or source clip. Its seconds are billed too, see [Billing](https://vidslab.ai/docs/billing#reference-video). |
 | `videos` | array of files | The model's `max`, counted with `video` (10 on `seedance-2.5`) | More reference clips, after video. Every clip's seconds are billed. On `seedance-2.5`: MP4 or MOV, 480p to 1080p, up to 100 MB, up to 30 s in total (each clip at least 2 s); a reference video bills at least 5/3 of the output's length. |
 | `audio` | file | | A source sound (lip sync, speech to video). On `seedance-2.5`, a reference sound. On `vidslab-video-flash`, the voice reference for Talking Video (any playable audio or video file up to 200 MB, converted on our backend). Optional there: if you leave it out, the model speaks in its own voice. |
-| `audios` | array of files | The model's `max`, counted with `audio` (10 on `seedance-2.5`) | More reference sounds, after audio. On `seedance-2.5`: MP3 or WAV, up to 15 MB, up to 30 s in total (each clip at least 2 s). On `seed-audio-1.5` and `seed-audio-1.5-video-to-audio`: 1 to 6 recordings of the voices to speak in, named `@Audio1` to `@Audio6` in the prompt ([how](https://docs.vidslab.ai/model-list)). |
+| `audios` | array of files | The model's `max`, counted with `audio` (10 on `seedance-2.5`) | More reference sounds, after audio. On `seedance-2.5`: MP3 or WAV, up to 15 MB, up to 30 s in total (each clip at least 2 s). On `seed-audio-1.5` and `seed-audio-1.5-video-to-audio`: 1 to 6 recordings of the voices to speak in, named `@Audio1` to `@Audio6` in the prompt ([how](https://vidslab.ai/docs/model-list)). |
 | `duration` | number | The model's `min` and `max`, or its `values` | Seconds of output. For lip sync and similar models, see [Length from a file](#length-from-a-file). |
 | `resolution` | string | The model's `values` | For example `720p` or `2k`. |
 | `aspect_ratio` | string | The model's `values` | For example `9:16`, `1:1`, `16:9`. |
@@ -879,7 +879,7 @@ Every model's page has an API reference for each task it does: the endpoint, a r
 
 Options differ by model. Read a model's `params` (`GET /v1/models/{id}`) or open it on the [models page](/models): `seedance-2.5`, for example, lists `resolution`, `duration` with its `min` and `max`, `aspect_ratio`, up to 30 `images`, 10 reference videos (`video` and `videos`) and 10 reference sounds (`audio` and `audios`).
 
-A **file** is a public https link, a link from [Uploads](https://docs.vidslab.ai/uploads), or a small base64 data URL. Values are matched without regard to letter case (`720P` reads as `720p`). A field that changes the price and is left out gets the model's first allowed value, so the quote and the run always agree.
+A **file** is a public https link, a link from [Uploads](https://vidslab.ai/docs/uploads), or a small base64 data URL. Values are matched without regard to letter case (`720P` reads as `720p`). A field that changes the price and is left out gets the model's first allowed value, so the quote and the run always agree.
 
 ## What a bad input answers
 
@@ -1038,7 +1038,7 @@ curl -s -X POST https://vidslab.ai/v1/generations \
 
 ---
 
-<!-- https://docs.vidslab.ai/statuses.md -->
+<!-- https://vidslab.ai/docs/statuses.md -->
 
 # Statuses
 
@@ -1054,17 +1054,17 @@ A generation moves forward only: `queued`, then `running`, then `succeeded` or `
 - `succeeded` and `failed` are final. A generation that is still running after 6 hours fails with `timeout`.
 - A failed generation is free. To try again, submit a new one with a new `Idempotency-Key`.
 - There is no cancel: a started generation runs to the end, and you are charged only if it succeeds.
-- Wait for the end with one call, `GET /v1/generations/{id}?wait=60`, in a loop ([Get the result](https://docs.vidslab.ai/get-the-result)), or send `webhook_url` with the generation and we POST to it when it succeeds or fails.
+- Wait for the end with one call, `GET /v1/generations/{id}?wait=60`, in a loop ([Get the result](https://vidslab.ai/docs/get-the-result)), or send `webhook_url` with the generation and we POST to it when it succeeds or fails.
 
 ## Wholesale accounts: your place in the line
 
-On a wholesale account, a `queued` generation also says where it stands in our line, in `queue`: how many generations of the same model are ahead of it, how long it has waited, and when it should start and finish. Once it has been sent to a route, `queue` is `null`: from then on there is no place in a line we can see. See [Generation object](https://docs.vidslab.ai/generation-object#queue). Other accounts never get the field.
+On a wholesale account, a `queued` generation also says where it stands in our line, in `queue`: how many generations of the same model are ahead of it, how long it has waited, and when it should start and finish. Once it has been sent to a route, `queue` is `null`: from then on there is no place in a line we can see. See [Generation object](https://vidslab.ai/docs/generation-object#queue). Other accounts never get the field.
 
-On a wholesale account, `max_wait_s` is the latest moment a generation may start. One still waiting in our line then is tried on every route that can start it; once started, it runs to its end. If none can, it ends `failed` with `max_wait_exceeded`, and nothing is charged. Our line's own limit (10 minutes today) comes first when it is shorter: the last try is then at that limit. See [Submit a generation](https://docs.vidslab.ai/submit-a-generation).
+On a wholesale account, `max_wait_s` is the latest moment a generation may start. One still waiting in our line then is tried on every route that can start it; once started, it runs to its end. If none can, it ends `failed` with `max_wait_exceeded`, and nothing is charged. Our line's own limit (10 minutes today) comes first when it is shorter: the last try is then at that limit. See [Submit a generation](https://vidslab.ai/docs/submit-a-generation).
 
 ---
 
-<!-- https://docs.vidslab.ai/generation-object.md -->
+<!-- https://vidslab.ai/docs/generation-object.md -->
 
 # Generation object
 
@@ -1090,17 +1090,17 @@ What `POST /v1/generations`, `GET /v1/generations/{id}` and each row of `GET /v1
 | - | - | - |
 | `id` | string | `gen_` and 24 letters and digits. |
 | `object` | string | Always `generation`. |
-| `status` | string | `queued`, `running`, `succeeded` or `failed`. See [Statuses](https://docs.vidslab.ai/statuses). |
+| `status` | string | `queued`, `running`, `succeeded` or `failed`. See [Statuses](https://vidslab.ai/docs/statuses). |
 | `model` | string | The model id. |
 | `variant` | string | The priced option used, for example `720p` or `720p+audio`. |
 | `units` | number | How many units the price counts (seconds, images, characters ...). |
 | `price_usd` | number | The price: reserved while it runs, charged only on success. A failed generation is charged nothing, and `price_usd` still shows what it would have cost. |
-| `route`, `listed_price_usd` | string, number | Only when a backup route finished the generation at its own price: the route's place in the ranking (`route-2` is the second route) and the listed price of the same call. `price_usd` is then that route's price, above `listed_price_usd`. See [the price rule](https://docs.vidslab.ai/billing). |
+| `route`, `listed_price_usd` | string, number | Only when a backup route finished the generation at its own price: the route's place in the ranking (`route-2` is the second route) and the listed price of the same call. `price_usd` is then that route's price, above `listed_price_usd`. See [the price rule](https://vidslab.ai/docs/billing). |
 | `wholesale` | object | Only on a wholesale account: `{ list_price_usd, discount_pct, saved_usd }` behind `price_usd`. See [Wholesale accounts](#wholesale-accounts). |
 | `queue` | object or null | Only on a wholesale account: where the generation stands in our line while it is `queued`, and `null` once it has been sent to a route. See [Queue](#queue). |
-| `outputs` | array | `{ url, mime }` for each file. Empty until `succeeded`. Download them with [`/content`](https://docs.vidslab.ai/get-the-result#download-the-file). |
-| `error` | object | Only when `failed`: `{ code, message, retryable }`, and `reason` for a `content_policy` block. See [Why a generation failed](https://docs.vidslab.ai/why-a-generation-failed). |
-| `warnings` | array | Only when there is something to tell: `{ code, message }` for each. On the submit answer, a field the model no longer takes was ignored (see [Warnings](https://docs.vidslab.ai/input-fields#warnings)); on a job, something about how it ran. Read on `GET` (the webhook carries the id and the status only). Pass the `message` on to whoever asked for the job. |
+| `outputs` | array | `{ url, mime }` for each file. Empty until `succeeded`. Download them with [`/content`](https://vidslab.ai/docs/get-the-result#download-the-file). |
+| `error` | object | Only when `failed`: `{ code, message, retryable }`, and `reason` for a `content_policy` block. See [Why a generation failed](https://vidslab.ai/docs/why-a-generation-failed). |
+| `warnings` | array | Only when there is something to tell: `{ code, message }` for each. On the submit answer, a field the model no longer takes was ignored (see [Warnings](https://vidslab.ai/docs/input-fields#warnings)); on a job, something about how it ran. Read on `GET` (the webhook carries the id and the status only). Pass the `message` on to whoever asked for the job. |
 | `created_at` | string | ISO 8601 time. |
 | `finished_at` | string | ISO 8601 time, once final. |
 | `outputs_kept_until` | string | Only when `succeeded`: we keep the files until then, 30 days after the generation finished. Every read gives fresh links. |
@@ -1155,11 +1155,11 @@ On a wholesale account, every generation answer also carries `queue`, next to `s
 
 Every figure is rounded, and the two `estimated_` figures are estimates, not promises: a generation can start or finish sooner or later than they say, and nothing is cancelled for running past them. `queue` is in the `POST /v1/generations` answer, `GET /v1/generations/{id}` (with or without `?wait`) and the `/v1/jobs` aliases, each row of `GET /v1/generations`. The webhook, the Playground and the dashboard logs do not show it.
 
-What happens to a wholesale generation still waiting when its `max_wait_s` passes: see [Submit a generation](https://docs.vidslab.ai/submit-a-generation).
+What happens to a wholesale generation still waiting when its `max_wait_s` passes: see [Submit a generation](https://vidslab.ai/docs/submit-a-generation).
 
 ---
 
-<!-- https://docs.vidslab.ai/why-a-generation-failed.md -->
+<!-- https://vidslab.ai/docs/why-a-generation-failed.md -->
 
 # Why a generation failed
 
@@ -1195,7 +1195,7 @@ A generation that ends with `status: "failed"` carries an `error`. A failed gene
 | Code | Retryable | Why | Fix |
 | - | - | - | - |
 | `content_policy` | No | The prompt or a file was blocked by a content policy. `reason` says which kind. | Change the prompt or the input. |
-| `invalid_input` | No | A file or an option cannot be used: the wrong type, a link that did not open, too large, too long, longer than `duration`, or a value the model does not take with these options. The message names the field when it can, and points to the model's `params`. | Check the file and the model's `params`, or [upload the file](https://docs.vidslab.ai/uploads). |
+| `invalid_input` | No | A file or an option cannot be used: the wrong type, a link that did not open, too large, too long, longer than `duration`, or a value the model does not take with these options. The message names the field when it can, and points to the model's `params`. | Check the file and the model's `params`, or [upload the file](https://vidslab.ai/docs/uploads). |
 | `model_declined` | No | The model is not offered with these options right now. | Try other options, such as another resolution or duration. |
 | `reference_changed` | No | The reference clip is longer than the request was priced for. | Send the `extra.video_seconds` the message gives. |
 | `max_cost_exceeded` | No | The measured price is over your `max_cost_usd`. | Raise `max_cost_usd`, or lower the resolution or duration. |
@@ -1207,11 +1207,11 @@ A generation that ends with `status: "failed"` carries an `error`. A failed gene
 | `processing_failed` | Yes | The route could not make it, or the result could not be delivered. | Try again, or change the prompt. |
 | `cancelled` | No | The generation was cancelled before it started. | Start a new generation if needed. |
 
-Failures that happen before a generation exists (a bad body, no credit) are request errors, see [Errors](https://docs.vidslab.ai/errors).
+Failures that happen before a generation exists (a bad body, no credit) are request errors, see [Errors](https://vidslab.ai/docs/errors).
 
 ---
 
-<!-- https://docs.vidslab.ai/text-models.md -->
+<!-- https://vidslab.ai/docs/text-models.md -->
 
 # Text models
 
@@ -1396,7 +1396,7 @@ Every call is in your [logs](/logs) with its tokens and cost. Prompts and answer
 
 ## Errors
 
-The shape is the same as [everywhere](https://docs.vidslab.ai/errors). The ones of this endpoint:
+The shape is the same as [everywhere](https://vidslab.ai/docs/errors). The ones of this endpoint:
 
 | Status | Code | When |
 | - | - | - |
@@ -1418,7 +1418,7 @@ The shape is the same as [everywhere](https://docs.vidslab.ai/errors). The ones 
 
 ---
 
-<!-- https://docs.vidslab.ai/authentication.md -->
+<!-- https://vidslab.ai/docs/authentication.md -->
 
 # Authentication
 
@@ -1475,7 +1475,7 @@ A new key may do everything above. Each key's menu on [API keys](/api-keys) narr
 - **The address is the one that reached us.** Behind our own edge it is the address our proxy saw, never an `X-Forwarded-For` you send yourself. A key with an allowlist is refused when the address cannot be told.
 - **We keep a log of where each key is used from.** Every request to the API is recorded with the address it came from (by the same rule), the key, and the request and generation ids, for 90 days. A key's menu on [API keys](/api-keys) shows its recent addresses under Recent IPs, with how many requests each made and how many the allowlist refused.
 - **Spend counts as soon as it is reserved.** A generation reserves its price when it starts; that reservation counts against the key's limits until it settles, and a failed generation gives its room back at once. Two requests at the same moment can never both pass on the same room.
-- **Windows are UTC.** The hourly limit resets on the hour, the daily limit at midnight UTC; the total never resets. The refusal says which limit was hit and when it resets (see [Rate limits](https://docs.vidslab.ai/rate-limits#safe-spend-limits-per-key)).
+- **Windows are UTC.** The hourly limit resets on the hour, the daily limit at midnight UTC; the total never resets. The refusal says which limit was hit and when it resets (see [Rate limits](https://vidslab.ai/docs/rate-limits#safe-spend-limits-per-key)).
 
 ## Keep it safe
 
@@ -1498,7 +1498,7 @@ A new key may do everything above. Each key's menu on [API keys](/api-keys) narr
 
 ---
 
-<!-- https://docs.vidslab.ai/billing.md -->
+<!-- https://vidslab.ai/docs/billing.md -->
 
 # Billing
 
@@ -1511,7 +1511,7 @@ The API is prepaid. You add credit, each generation reserves its price while it 
 | Charged | Only on `succeeded`, once: the quoted price, or a backup route's price (below), never more than `reserved_usd`. |
 | Failed | Never charged. The reservation is released at once. |
 
-**Text models are different.** The rows above are for generations. A call to `POST /v1/chat/completions` is paid by the token: the most it can cost is held before it is sent, and it is charged once for the tokens it used, never more than was held. **A text call that fails after the model has run is charged for what it used**, and its error carries `price_usd`. One that is refused, or that ends before the model gave anything, is free. See [Text models](https://docs.vidslab.ai/text-models#what-a-call-costs).
+**Text models are different.** The rows above are for generations. A call to `POST /v1/chat/completions` is paid by the token: the most it can cost is held before it is sent, and it is charged once for the tokens it used, never more than was held. **A text call that fails after the model has run is charged for what it used**, and its error carries `price_usd`. One that is refused, or that ends before the model gave anything, is free. See [Text models](https://vidslab.ai/docs/text-models#what-a-call-costs).
 
 **The price rule.** You pay the listed price, the one the quote gives. If no route can run a call at the listed price, a backup route may finish it at its own, higher price. You are charged once, for the run that finishes, and never more than `reserved_usd` (what was held on your balance when it started), or `max_cost_usd` if you set one. Set `max_cost_usd` to the quote to never pay more than the listed price. A failed generation costs nothing.
 
@@ -1536,7 +1536,7 @@ What you can spend now is your **available** balance:
 available = balance you added + included monthly credit left - reserved by running generations
 ```
 
-A submit whose price is more than your available balance answers `429 api_wallet_exhausted` and nothing starts. Read it any time with [`GET /v1/balance`](https://docs.vidslab.ai/balance); every generation answer also carries `x-wallet-remaining-cents`. Your balance and spend are on [Billing](/credits) in the dashboard.
+A submit whose price is more than your available balance answers `429 api_wallet_exhausted` and nothing starts. Read it any time with [`GET /v1/balance`](https://vidslab.ai/docs/balance); every generation answer also carries `x-wallet-remaining-cents`. Your balance and spend are on [Billing](/credits) in the dashboard.
 
 ## Add credit
 
@@ -1546,7 +1546,7 @@ On [Billing](/credits), choose an amount and pay by card through a secure checko
 - Or any amount from $10 to $2,000.
 - Credit is added at face value: $50 paid is $50 to spend.
 
-Now and then adding credit is paused for a short time, for example while we fix an issue with payments. While it is paused, Billing says so, buying credit answers `503 deposits_paused` with nothing charged, and [`GET /v1/balance`](https://docs.vidslab.ai/balance) says `deposits_paused: true`. Your balance, your generations and payments already made are not affected. Try again later.
+Now and then adding credit is paused for a short time, for example while we fix an issue with payments. While it is paused, Billing says so, buying credit answers `503 deposits_paused` with nothing charged, and [`GET /v1/balance`](https://vidslab.ai/docs/balance) says `deposits_paused: true`. Your balance, your generations and payments already made are not affected. Try again later.
 
 ## Auto-reload
 
@@ -1570,7 +1570,7 @@ Turn on auto-reload on [Billing](/credits) to top up by card when you run low, s
 
 ---
 
-<!-- https://docs.vidslab.ai/balance.md -->
+<!-- https://vidslab.ai/docs/balance.md -->
 
 # Balance
 
@@ -1626,7 +1626,7 @@ console.log((await res.json()).data.available_usd);
 
 ---
 
-<!-- https://docs.vidslab.ai/rate-limits.md -->
+<!-- https://vidslab.ai/docs/rate-limits.md -->
 
 # Rate limits
 
@@ -1641,7 +1641,7 @@ Each account is limited to **200 new generation requests per 10 seconds** (1,200
 - The 10 seconds are fixed windows.
 - A retry that returns an existing generation (same `Idempotency-Key`) does not count.
 
-Text calls (`POST /v1/chat/completions`) count in the same limit. An account also runs at most **100 text calls at once**: one more answers `429 too_many_running_calls`, and nothing is held. A text call's `Idempotency-Key` answers `409` on a repeat, never the first answer again ([Text models](https://docs.vidslab.ai/text-models)).
+Text calls (`POST /v1/chat/completions`) count in the same limit. An account also runs at most **100 text calls at once**: one more answers `429 too_many_running_calls`, and nothing is held. A text call's `Idempotency-Key` answers `409` on a repeat, never the first answer again ([Text models](https://vidslab.ai/docs/text-models)).
 
 This limit is enough for most users. If you consistently hit 429, write to support@vidslab.ai to ask for an increase.
 
@@ -1670,7 +1670,7 @@ Do not retry it in a loop: the wait can be up to an hour, or until midnight UTC.
 
 ## Viral video library
 
-Calls to the [viral video library](https://docs.vidslab.ai/viral-videos) also count against the library's own limits, per account per minute: 20 searches (the trending feed included), 40 full-video reads and 30 saves.
+Calls to the [viral video library](https://vidslab.ai/docs/viral-videos) also count against the library's own limits, per account per minute: 20 searches (the trending feed included), 40 full-video reads and 30 saves.
 
 ## What never counts
 
@@ -1782,7 +1782,7 @@ def start(body, tries=4):
 
 ---
 
-<!-- https://docs.vidslab.ai/system-runs.md -->
+<!-- https://vidslab.ai/docs/system-runs.md -->
 
 # Run a system
 
@@ -1950,7 +1950,7 @@ When a run stops or pauses on a problem, its `error` holds `{code, message}`:
 
 ---
 
-<!-- https://docs.vidslab.ai/viral-videos.md -->
+<!-- https://vidslab.ai/docs/viral-videos.md -->
 
 # Viral videos
 
@@ -2066,15 +2066,15 @@ Send only the filters you need, inside `library`:
 
 REST tool calls need credit in your API wallet: each call holds room in the wallet before it runs, so with an empty wallet it answers `429` with `api_wallet_exhausted`. Add credit on the [billing page](https://vidslab.ai/credits). Whatever a call costs is charged from the wallet and shows in your usage logs.
 
-On top of your plan's [rate limits](https://docs.vidslab.ai/rate-limits), the library allows per account per minute: 20 searches (the trending feed included), 40 full-video reads and 30 saves. Past that, the call answers `429`; wait a moment and try again.
+On top of your plan's [rate limits](https://vidslab.ai/docs/rate-limits), the library allows per account per minute: 20 searches (the trending feed included), 40 full-video reads and 30 saves. Past that, the call answers `429`; wait a moment and try again.
 
 ---
 
-<!-- https://docs.vidslab.ai/errors.md -->
+<!-- https://vidslab.ai/docs/errors.md -->
 
 # Errors
 
-A **request error** is an HTTP status of 400 or above: nothing was started and nothing is held. A generation that is accepted and then stops is not a request error: it ends `failed`, free, see [Why a generation failed](https://docs.vidslab.ai/why-a-generation-failed).
+A **request error** is an HTTP status of 400 or above: nothing was started and nothing is held. A generation that is accepted and then stops is not a request error: it ends `failed`, free, see [Why a generation failed](https://vidslab.ai/docs/why-a-generation-failed).
 
 Every request error has the same shape. Every answer carries an `X-Request-Id` header: quote it to support.
 
@@ -2091,7 +2091,7 @@ Every request error has the same shape. Every answer carries an `X-Request-Id` h
 - `code` is stable: branch on it. `message` is written for people and can change.
 - `type` groups codes: `invalid_request_error`, `authentication_error`, `permission_error`, `rate_limit_error`, `api_error`, `service_unavailable_error`.
 - Some errors add fields beside `error` (`price_usd`, `wallet`, `limits`, `observed`, `plan`, `reset_at`, `key_limit`, `request_id`).
-- `POST /v1/chat/completions` has a few codes of its own: [Text models](https://docs.vidslab.ai/text-models#errors).
+- `POST /v1/chat/completions` has a few codes of its own: [Text models](https://vidslab.ai/docs/text-models#errors).
 - `429` and `503` answers carry a `Retry-After` header in seconds when there is a known wait.
 
 | Status | Code | When | Fix |
@@ -2100,7 +2100,7 @@ Every request error has the same shape. Every answer carries an `X-Request-Id` h
 | 400 | `invalid_request` | A field has the wrong type, is too long, or is not an input field at all. The message names the field. | Fix or remove that field. |
 | 400 | `invalid_input` | The model does not take this input: a field it does not list, a value not in `values`, out of range, too many images, a missing required field. The message names the field and the allowed values. | Read `GET /v1/models/{id}` and send only its `params`. |
 | 400 | `variant_unavailable` | This model is not offered with these options right now. The message lists the priced options. | Pick one of the listed options. |
-| 400 | `invalid_limit`, `invalid_status`, `invalid_model`, `invalid_starting_after` | A query value of `GET /v1/generations` is not valid. | See [List generations](https://docs.vidslab.ai/get-the-result#list-generations). |
+| 400 | `invalid_limit`, `invalid_status`, `invalid_model`, `invalid_starting_after` | A query value of `GET /v1/generations` is not valid. | See [List generations](https://vidslab.ai/docs/get-the-result#list-generations). |
 | 400 | `max_price_exceeded` | The price is over `max_price_usd`, the older name of the cap. `price_usd` has the price. | Use `max_cost_usd`. |
 | 400 | `free_app_only` | The call asked for the free VidsLab 1.5 videos (`funding`). Free videos are for the VidsLab app; API and agent calls are paid. Nothing was held. | Leave out `funding` to run it as a paid generation. |
 | 400 | `invalid_idempotency_key` | The `Idempotency-Key` is not 8 to 100 of `A-Z a-z 0-9 _ : . -`. | Send a valid key, such as a UUID. |
@@ -2119,10 +2119,10 @@ Every request error has the same shape. Every answer carries an `X-Request-Id` h
 | 404 | `output_not_found` | `/content/{n}` is past the files the generation made. | Use a smaller number. |
 | 404 | `not_found` | No such endpoint. | Check the method and path. |
 | 410 | `model_retired` | The model was taken out of the catalogue and can no longer be run. Generations you already made with it stay readable. | Use the model the message names, or pick one from `GET /v1/models`. |
-| 405 | `method_not_allowed` | Wrong method for this path. | Use the method in the [Quickstart](https://docs.vidslab.ai/quickstart). |
+| 405 | `method_not_allowed` | Wrong method for this path. | Use the method in the [Quickstart](https://vidslab.ai/docs/quickstart). |
 | 409 | `not_ready` | `/content` was asked for before the generation succeeded. | Poll until `succeeded`, then retry after `Retry-After`. |
 | 409 | `generation_failed` | `/content` was asked for a failed generation. | Read its `error`. |
-| 413 | `request_too_large` | The JSON body is over 1 MB. | Send files as links or [uploads](https://docs.vidslab.ai/uploads), not inline. |
+| 413 | `request_too_large` | The JSON body is over 1 MB. | Send files as links or [uploads](https://vidslab.ai/docs/uploads), not inline. |
 | 413 | `file_too_large` | An upload is over the limit for its kind. | Send a smaller file. |
 | 415 | `unsupported_media_type` | An upload is not a picture, video or sound we take, or is not what its `Content-Type` says. | Send a supported type. |
 | 422 | `max_cost_exceeded` | The call cannot run for `max_cost_usd` or less. `price_usd` has the price. | Raise `max_cost_usd`, or lower the resolution or duration. |
@@ -2142,9 +2142,9 @@ Every request error has the same shape. Every answer carries an `X-Request-Id` h
 | 500 | `api_error` | Something went wrong on our side. | Retry with the same `Idempotency-Key` after a short wait. |
 | 502 | `internal_error`, `unavailable` | The API could not be reached, or could not complete the answer. For a `POST` the message says when it may have started anyway. | Retry with the same `Idempotency-Key` after a short wait: the same key never starts a second job. Without one, check `GET /v1/generations` first. |
 
-A model that is busy, or whose routes all turn a call away, is not a request error: the generation is accepted and ends `failed` with `model_busy` or `all_routes_failed` (`retryable: true`), free. See [Why a generation failed](https://docs.vidslab.ai/why-a-generation-failed).
+A model that is busy, or whose routes all turn a call away, is not a request error: the generation is accepted and ends `failed` with `model_busy` or `all_routes_failed` (`retryable: true`), free. See [Why a generation failed](https://vidslab.ai/docs/why-a-generation-failed).
 
-On a wholesale account, a generation that was accepted and was still waiting in our line when its `max_wait_s` passed, with no route able to start it then, ends `failed` with `max_wait_exceeded` and the message "No route could start this call in time". It is free. See [Submit a generation](https://docs.vidslab.ai/submit-a-generation).
+On a wholesale account, a generation that was accepted and was still waiting in our line when its `max_wait_s` passed, with no route able to start it then, ends `failed` with `max_wait_exceeded` and the message "No route could start this call in time". It is free. See [Submit a generation](https://vidslab.ai/docs/submit-a-generation).
 
 
 ## Retrying safely
@@ -2155,11 +2155,11 @@ On a wholesale account, a generation that was accepted and was still waiting in 
 
 ---
 
-<!-- https://docs.vidslab.ai/model-list.md -->
+<!-- https://vidslab.ai/docs/model-list.md -->
 
 # Model list
 
-Every model, its options and its prices, as JSON. `GET /v1/models` needs no key. The price you see is the listed price. You pay the listed price; if a backup route has to finish a call it can cost more, but never more than was held on your balance when it started, and a failed run costs nothing. See [Billing](https://docs.vidslab.ai/billing).
+Every model, its options and its prices, as JSON. `GET /v1/models` needs no key. The price you see is the listed price. You pay the listed price; if a backup route has to finish a call it can cost more, but never more than was held on your balance when it started, and a failed run costs nothing. See [Billing](https://vidslab.ai/docs/billing).
 
 ```bash cURL
 curl -s "https://vidslab.ai/v1/models?kind=video"
@@ -2231,11 +2231,11 @@ A model's starting rate is the lowest value in `prices`, including options with 
 | - | - | - |
 | `id` | string | The id you send as `model`. |
 | `name`, `maker` | string | Display name and the company that made the model. |
-| `kind` | string | `video`, `image`, `audio`, `lipsync` or `upscale`, or `text` (called with `POST /v1/chat/completions`, see [Text models](https://docs.vidslab.ai/text-models)). |
+| `kind` | string | `video`, `image`, `audio`, `lipsync` or `upscale`, or `text` (called with `POST /v1/chat/completions`, see [Text models](https://vidslab.ai/docs/text-models)). |
 | `unit` | string | What one unit of the price is (see [Units](#units)). |
 | `description` | string | Optional. A one-line summary. |
 | `prices` | object | USD per unit for each priced option (see [Variants](#variants)). |
-| `reference_billing` | object | Optional. How a call with a reference video is counted: at least `min_output_ratio` × the output's seconds (rounded up), and the clips' seconds with `rounding` (`floor`: any part of a second dropped). See [Billing](https://docs.vidslab.ai/billing#reference-video). |
+| `reference_billing` | object | Optional. How a call with a reference video is counted: at least `min_output_ratio` × the output's seconds (rounded up), and the clips' seconds with `rounding` (`floor`: any part of a second dropped). See [Billing](https://vidslab.ai/docs/billing#reference-video). |
 | `params` | object | The input fields this model takes (see [The params object](#the-params-object)). |
 | `media` | object | Optional. Example `still` and `video` paths. |
 | `featured` | boolean | Shown first on the models page. |
@@ -2284,7 +2284,7 @@ VidsLab picks the variant from your input: the exact key first, then the key wit
 
 ## The params object
 
-`params` lists every input field the model accepts. A field that is not listed is refused, never ignored (except one the model has stopped taking: see [Warnings](https://docs.vidslab.ai/input-fields#warnings)). Each entry has up to five keys:
+`params` lists every input field the model accepts. A field that is not listed is refused, never ignored (except one the model has stopped taking: see [Warnings](https://vidslab.ai/docs/input-fields#warnings)). Each entry has up to five keys:
 
 | Key | Meaning |
 | - | - |
@@ -2295,7 +2295,7 @@ VidsLab picks the variant from your input: the exact key first, then the key wit
 | `max_bytes` | On a text field: the longest value in UTF-8 bytes. |
 | `file` | What each file of a list must be, where the model sets it: `types` (MIME types), `mb` (the largest file; `max_bytes` when it is set exactly), `convert` (a type that is stored as another, e.g. WEBP as PNG), `seconds` (`min` and `max` for each clip or sound, `total` for all of them together) and `pixels` (width x height of each clip). `videos` covers `video` too, `audios` covers `audio`. A file outside them fails the generation before anything is charged. |
 
-- `{}` means the field is accepted with no limit beyond [Input fields](https://docs.vidslab.ai/input-fields).
+- `{}` means the field is accepted with no limit beyond [Input fields](https://vidslab.ai/docs/input-fields).
 - A list of lengths (`"duration": { "values": [4, 6, 8] }`) means only those lengths run.
 - `params` only lists what the model can really do: an option that no route can carry is not listed. A reference `video` (and `videos`) or `generate_audio` is listed only while its price (`+video_input`, `+audio`) is.
 
@@ -2714,11 +2714,11 @@ You pay per second of the video you ask for, at the price of its `resolution` (`
 
 ---
 
-<!-- https://docs.vidslab.ai/ai-agents.md -->
+<!-- https://vidslab.ai/docs/ai-agents.md -->
 
 # Use VidsLab from your coding agent
 
-Give Claude Code, Codex, Cursor or any agent that runs commands the VidsLab skill and your API key, and it can find a model, read its options, price the job, upload your files, run it and save the result, all through the [VidsLab API](https://docs.vidslab.ai/quickstart). One command installs the skill:
+Give Claude Code, Codex, Cursor or any agent that runs commands the VidsLab skill and your API key, and it can find a model, read its options, price the job, upload your files, run it and save the result, all through the [VidsLab API](https://vidslab.ai/docs/quickstart). One command installs the skill:
 
 ```bash
 npx skills add https://vidslab.ai
@@ -2745,8 +2745,8 @@ It also walks an agent through adding VidsLab to your app: a small server-side c
 | Add VidsLab to your app, or move its generation calls over | The skill | "Add VidsLab to this app and switch our image generation to it." |
 | Get text from a model, in your app or now | The skill | "Use VidsLab's `gemini-4-neon` to write five hooks for this product." |
 | Run a ready-made ad format | The skill | "Make a 15 second talking head ad for my sleep gummies with VidsLab." |
-| Scripts and CI, no agent | The [CLI](https://docs.vidslab.ai/cli) | `vidslab run gpt-image-2 --prompt "a red sneaker" --wait --out sneaker.webp` |
-| Give an agent the whole reference | [llms.txt](https://docs.vidslab.ai/llms-txt) | "Read https://vidslab.ai/llms.txt, then call the VidsLab API for me." |
+| Scripts and CI, no agent | The [CLI](https://vidslab.ai/docs/cli) | `vidslab run gpt-image-2 --prompt "a red sneaker" --wait --out sneaker.webp` |
+| Give an agent the whole reference | [llms.txt](https://vidslab.ai/docs/llms-txt) | "Read https://vidslab.ai/llms.txt, then call the VidsLab API for me." |
 
 ## Quick start
 
@@ -2786,11 +2786,11 @@ npx skills add https://vidslab.ai
 - Your agent's jobs are billed exactly like your own API calls, from your prepaid balance and only when they succeed. They show in [Task logs](https://vidslab.ai/logs) and [Usage logs](https://vidslab.ai/usage).
 - Keep the key in the environment: never in the chat, a screenshot, a prompt or a repository. If it ever leaks, revoke it on [API keys](https://vidslab.ai/api-keys) and make a new one.
 
-Next: [Install the VidsLab skill](https://docs.vidslab.ai/agent-skill), [What your agent can do](https://docs.vidslab.ai/agent-capabilities), [Troubleshooting](https://docs.vidslab.ai/agent-troubleshooting).
+Next: [Install the VidsLab skill](https://vidslab.ai/docs/agent-skill), [What your agent can do](https://vidslab.ai/docs/agent-capabilities), [Troubleshooting](https://vidslab.ai/docs/agent-troubleshooting).
 
 ---
 
-<!-- https://docs.vidslab.ai/agent-skill.md -->
+<!-- https://vidslab.ai/docs/agent-skill.md -->
 
 # Install the VidsLab skill
 
@@ -2861,7 +2861,7 @@ Use the VidsLab skill to make one 1:1 image of a red sneaker on white with gpt-i
 
 ## What your agent sends
 
-Plain HTTPS with the key as a Bearer token: the same calls as the [Quickstart](https://docs.vidslab.ai/quickstart). Price first (free), then run with a cap and an idempotency key, then poll:
+Plain HTTPS with the key as a Bearer token: the same calls as the [Quickstart](https://vidslab.ai/docs/quickstart). Price first (free), then run with a cap and an idempotency key, then poll:
 
 ```bash
 curl -s -X POST https://vidslab.ai/v1/generations/quote \
@@ -2939,7 +2939,7 @@ curl -s -X POST https://vidslab.ai/v1/generations \
 | `GET /v1/compare` | Live side-by-side price comparisons across platforms in one JSON file. No key. |
 | `GET /v1/status` | Each model's status. |
 | `POST /v1/estimate` | Price one call. Free, no key. |
-| `POST /v1/chat/completions` | A text model's answer (`kind=text`), in the OpenAI chat shape, whole or streamed. `usage.price_usd` is what it cost. See https://docs.vidslab.ai/text-models.md. |
+| `POST /v1/chat/completions` | A text model's answer (`kind=text`), in the OpenAI chat shape, whole or streamed. `usage.price_usd` is what it cost. See https://vidslab.ai/docs/text-models.md. |
 | `POST /v1/generations/quote` | Quote the exact request with your key: `quoted_usd`, `reserved_usd`, `enough_credit`. Free, holds nothing. |
 | `POST /v1/generations` | Start a generation (`model`, `input`, `max_cost_usd`; header `Idempotency-Key`). Answers a `gen_...` id. |
 | `GET /v1/generations/{id}?wait=60` | Read a generation; waits up to 60 seconds for it to finish. |
@@ -2970,7 +2970,7 @@ curl -s -X POST https://vidslab.ai/v1/generations \
 
 When the catalog says `"coming_soon": true`, or a start answers `404 coming_soon`, Systems are coming soon: nothing can be started yet. Tell the user Systems are coming soon, and offer to make the video with the model endpoints instead.
 
-Full docs: https://docs.vidslab.ai (every page also as Markdown; live price table: `https://vidslab.ai/pricing.md`; everything in one file: `https://vidslab.ai/llms-full.txt`).
+Full docs: https://vidslab.ai/docs (every page also as Markdown; live price table: `https://vidslab.ai/pricing.md`; everything in one file: `https://vidslab.ai/llms-full.txt`).
 
 ## Which model to use
 
@@ -2996,7 +2996,7 @@ Never pick a model, an option or a price from memory: the catalogue changes. Rea
 
 Reading one model (`GET /v1/models/{id}`): `params` is every field `input` may carry, each with `required`, its allowed `values`, `min` / `max`, and for a file its `file.types` and size in `file.mb`. A field that is not in `params` is refused, never ignored. `prices` is USD per `unit`, keyed by setting (`*` is one price for every setting; a key such as a resolution is the price at that setting). `limits` lists combinations it refuses.
 
-Some models have notes of their own (how a voice is cloned from a recording, how reference files are named in the prompt, what each setting does, how the length is priced): read `https://docs.vidslab.ai/model-list.md` before the first call to a model you have not used, and `https://docs.vidslab.ai/input-fields.md` for every input field with an example per kind.
+Some models have notes of their own (how a voice is cloned from a recording, how reference files are named in the prompt, what each setting does, how the length is priced): read `https://vidslab.ai/docs/model-list.md` before the first call to a model you have not used, and `https://vidslab.ai/docs/input-fields.md` for every input field with an example per kind.
 
 ## Research: find videos that work
 
@@ -3080,11 +3080,11 @@ From a shell, the `vidslab` CLI (`npm install -g @vidslab/cli`; it reads `VIDSLA
 
 ---
 
-<!-- https://docs.vidslab.ai/agent-capabilities.md -->
+<!-- https://vidslab.ai/docs/agent-capabilities.md -->
 
 # What your agent can do
 
-With the [VidsLab skill](https://docs.vidslab.ai/agent-skill) and your key, your agent uses the same API you do. Each line below is one or two calls it makes for you; nothing here needs a dashboard.
+With the [VidsLab skill](https://vidslab.ai/docs/agent-skill) and your key, your agent uses the same API you do. Each line below is one or two calls it makes for you; nothing here needs a dashboard.
 
 | Ask for | What it does | Calls |
 | - | - | - |
@@ -3093,7 +3093,7 @@ With the [VidsLab skill](https://docs.vidslab.ai/agent-skill) and your key, your
 | Voice-overs and music | Text to speech, dialogue and songs on the audio models. | `POST /v1/generations` |
 | Text | Asks a text model for copy, an answer or JSON, in one call. | `POST /v1/chat/completions` |
 | Upscales | Sends your clip, priced on its real length. | `POST /v1/uploads`, `POST /v1/generations` |
-| A finished ad | [Runs a system](https://docs.vidslab.ai/system-runs): names one of the [systems](/systems) or just describes the video; the run plans and makes it, you approve its checkpoints. | `POST /v1/system-runs` |
+| A finished ad | [Runs a system](https://vidslab.ai/docs/system-runs): names one of the [systems](/systems) or just describes the video; the run plans and makes it, you approve its checkpoints. | `POST /v1/system-runs` |
 | Prices and options | Lists models for a task, reads their options, prices a request. Free. | `GET /v1/models`, `POST /v1/estimate` |
 | Your balance | Says what you can spend before a large job. Free. | `GET /v1/balance` |
 | Your history | Lists your recent generations and their results. Free. | `GET /v1/generations` |
@@ -3132,7 +3132,7 @@ Add VidsLab to this app. Move our current image generation over to it and run on
 
 ---
 
-<!-- https://docs.vidslab.ai/claude-code.md -->
+<!-- https://vidslab.ai/docs/claude-code.md -->
 
 # Claude Code
 
@@ -3140,7 +3140,7 @@ Claude Code reads skills from `~/.claude/skills` (every project) and `.claude/sk
 
 ## Set up
 
-1. Put your key in your environment ([how](https://docs.vidslab.ai/agent-skill#1-set-your-key)) and open a new terminal.
+1. Put your key in your environment ([how](https://vidslab.ai/docs/agent-skill#1-set-your-key)) and open a new terminal.
 2. Install the skill for every project:
 
 ```bash
@@ -3169,7 +3169,7 @@ Claude Code runs the calls with `curl` or with code in your project, and asks be
 
 ---
 
-<!-- https://docs.vidslab.ai/codex.md -->
+<!-- https://vidslab.ai/docs/codex.md -->
 
 # Codex CLI
 
@@ -3177,7 +3177,7 @@ Codex reads skills from `~/.agents/skills` (every project) and `.agents/skills` 
 
 ## Set up
 
-1. Put your key in your environment ([how](https://docs.vidslab.ai/agent-skill#1-set-your-key)) and open a new terminal.
+1. Put your key in your environment ([how](https://vidslab.ai/docs/agent-skill#1-set-your-key)) and open a new terminal.
 2. Install the skill for every project:
 
 ```bash
@@ -3207,7 +3207,7 @@ Codex runs commands in a sandbox. The skill calls `https://vidslab.ai/v1` over H
 
 ---
 
-<!-- https://docs.vidslab.ai/cursor.md -->
+<!-- https://vidslab.ai/docs/cursor.md -->
 
 # Cursor
 
@@ -3215,7 +3215,7 @@ Cursor's agent reads skills from `~/.agents/skills` or `~/.cursor/skills` (every
 
 ## Set up
 
-1. Put your key in your environment ([how](https://docs.vidslab.ai/agent-skill#1-set-your-key)) and open a new terminal.
+1. Put your key in your environment ([how](https://vidslab.ai/docs/agent-skill#1-set-your-key)) and open a new terminal.
 2. Install the skill for every project:
 
 ```bash
@@ -3232,12 +3232,12 @@ Use the VidsLab skill: list three video models and the price of a 5 second clip 
 
 ## Tips
 
-- Cursor started from the Dock or the Start menu does not see a variable set in your shell profile. Start it from a terminal, or set the variable for your whole user account (on Windows the PowerShell line on [Install the VidsLab skill](https://docs.vidslab.ai/agent-skill#1-set-your-key) does that).
+- Cursor started from the Dock or the Start menu does not see a variable set in your shell profile. Start it from a terminal, or set the variable for your whole user account (on Windows the PowerShell line on [Install the VidsLab skill](https://vidslab.ai/docs/agent-skill#1-set-your-key) does that).
 - Update the skill by running the install command again.
 
 ---
 
-<!-- https://docs.vidslab.ai/cli.md -->
+<!-- https://vidslab.ai/docs/cli.md -->
 
 # CLI
 
@@ -3282,7 +3282,7 @@ vidslab setup                                      # the VidsLab skill for Claud
 
 ## Run a system
 
-A [system](https://docs.vidslab.ai/system-runs) makes a whole video for you, and stops for your look at its checkpoints. It shows no price: a run is billed to your balance as it goes (see Credits and your logs), and waits if there is not enough credit.
+A [system](https://vidslab.ai/docs/system-runs) makes a whole video for you, and stops for your look at its checkpoints. It shows no price: a run is billed to your balance as it goes (see Credits and your logs), and waits if there is not enough credit.
 
 ```bash
 vidslab systems                                    # the systems (no key needed)
@@ -3306,16 +3306,16 @@ vidslab system cancel srun_...
 
 ---
 
-<!-- https://docs.vidslab.ai/agent-troubleshooting.md -->
+<!-- https://vidslab.ai/docs/agent-troubleshooting.md -->
 
 # Troubleshooting
 
-When your agent's call to VidsLab fails, the answer says why: every error has a `code` (see [Errors](https://docs.vidslab.ai/errors)). These are the ones agents meet most.
+When your agent's call to VidsLab fails, the answer says why: every error has a `code` (see [Errors](https://vidslab.ai/docs/errors)). These are the ones agents meet most.
 
 | What you see | Why | Fix |
 | - | - | - |
 | `401` `unauthorized` | The key is missing, mistyped or revoked, or the agent did not send it. | Check the key is set (below), then that the call sends `Authorization: Bearer $VIDSLAB_API_KEY`. Make a new key on [API keys](https://vidslab.ai/api-keys) if it was revoked. |
-| `404` `not_found` | Wrong base URL or path. | The base URL is `https://vidslab.ai/v1`, and paths are the ones in the [Quickstart](https://docs.vidslab.ai/quickstart). |
+| `404` `not_found` | Wrong base URL or path. | The base URL is `https://vidslab.ai/v1`, and paths are the ones in the [Quickstart](https://vidslab.ai/docs/quickstart). |
 | `404` `model_not_found` | The model id is not in the list (an invented or old name). | Ask the agent to list models (`GET /v1/models?search=...`) and use an id from there. |
 | `410` `model_retired` | The model was taken out of the catalogue. | Use the model the message names, or list models (`GET /v1/models?search=...`) and pick another. |
 | `400` `invalid_input` | A field or value the model does not take. The message names it and the allowed values. | Ask the agent to read the model (`GET /v1/models/{id}`) and send only its `params`. |
@@ -3337,14 +3337,14 @@ test -n "$VIDSLAB_API_KEY" && echo set || echo missing
 if ($env:VIDSLAB_API_KEY) { "set" } else { "missing" }
 ```
 
-2. If it says `missing`, set it again ([how](https://docs.vidslab.ai/agent-skill#1-set-your-key)) and **open a new terminal**: a terminal that was already open does not see the change.
+2. If it says `missing`, set it again ([how](https://vidslab.ai/docs/agent-skill#1-set-your-key)) and **open a new terminal**: a terminal that was already open does not see the change.
 3. Start the agent from that terminal. An app started from the Dock or the Start menu may not see a variable set in your shell profile.
 
 ## The skill does not install
 
 - `npx skills add https://vidslab.ai` needs Node.js 18 or newer (`node --version`) and the exact address `https://vidslab.ai`.
 - "No skills found at this URL": check the address, then that https://vidslab.ai/.well-known/agent-skills/index.json opens in your browser.
-- Install by hand instead: [Install the VidsLab skill](https://docs.vidslab.ai/agent-skill#or-by-hand).
+- Install by hand instead: [Install the VidsLab skill](https://vidslab.ai/docs/agent-skill#or-by-hand).
 
 ## The agent does not use the skill
 
@@ -3356,7 +3356,7 @@ Every answer carries an `X-Request-Id` header. Send it with what you asked to su
 
 ---
 
-<!-- https://docs.vidslab.ai/agent-changelog.md -->
+<!-- https://vidslab.ai/docs/agent-changelog.md -->
 
 # Changelog
 
@@ -3364,15 +3364,15 @@ What changed for agents using VidsLab, newest first. The API's own changes are i
 
 ## 2026-11-30
 
-- Three more text models on `POST /v1/chat/completions`: `kimi-k3.1-pro-uncensored`, `deepseek-v4.1-flash-uncensored` and `inkling-2-mini-uncensored`, uncensored reasoning models. Text in (and images on the DeepSeek one), text out; tools, streaming and `reasoning_effort` (`none` turns reasoning off). Prices are on `GET /v1/models?kind=text`. See [Text models](https://docs.vidslab.ai/text-models).
+- Three more text models on `POST /v1/chat/completions`: `kimi-k3.1-pro-uncensored`, `deepseek-v4.1-flash-uncensored` and `inkling-2-mini-uncensored`, uncensored reasoning models. Text in (and images on the DeepSeek one), text out; tools, streaming and `reasoning_effort` (`none` turns reasoning off). Prices are on `GET /v1/models?kind=text`. See [Text models](https://vidslab.ai/docs/text-models).
 
 ## 2026-11-24
 
-- Text models: `claude-opus-5.5`, `claude-fable-5.2` and `gemini-4-neon`, on `POST /v1/chat/completions` in the OpenAI chat shape, with the same key and balance. Streaming, tools, images and JSON. Paid by the token; a call that fails after the model has run is charged for what it used. They are `kind=text` in `GET /v1/models`. See [Text models](https://docs.vidslab.ai/text-models).
+- Text models: `claude-opus-5.5`, `claude-fable-5.2` and `gemini-4-neon`, on `POST /v1/chat/completions` in the OpenAI chat shape, with the same key and balance. Streaming, tools, images and JSON. Paid by the token; a call that fails after the model has run is charged for what it used. They are `kind=text` in `GET /v1/models`. See [Text models](https://vidslab.ai/docs/text-models).
 
 ## 2026-11-14
 
-- A system run no longer stops to ask for a yes to a price, and its answer names none: it makes what you asked for and bills your balance as it goes (what it cost shows in Credits and your logs). `quote_usd`, `price` and `output.media_cost_usd` stay in the answer for older clients, always empty; `approval` is still accepted and has no effect; `max_price_usd` is an optional limit. A run that runs short of credit waits (`needs_input`, `error.code` `insufficient_credit`): add credit, then approve, and it goes on from where it stopped. "Approve and run all" is `{"run_rest": true}` alone. See [Run a system](https://docs.vidslab.ai/system-runs).
+- A system run no longer stops to ask for a yes to a price, and its answer names none: it makes what you asked for and bills your balance as it goes (what it cost shows in Credits and your logs). `quote_usd`, `price` and `output.media_cost_usd` stay in the answer for older clients, always empty; `approval` is still accepted and has no effect; `max_price_usd` is an optional limit. A run that runs short of credit waits (`needs_input`, `error.code` `insufficient_credit`): add credit, then approve, and it goes on from where it stopped. "Approve and run all" is `{"run_rest": true}` alone. See [Run a system](https://vidslab.ai/docs/system-runs).
 
 ## 2026-11-06
 
@@ -3380,7 +3380,7 @@ What changed for agents using VidsLab, newest first. The API's own changes are i
 
 ## 2026-11-03
 
-- The `vidslab` CLI is on npm: `npx @vidslab/cli models --kind video`, or `npm install -g @vidslab/cli` once. See [CLI](https://docs.vidslab.ai/cli).
+- The `vidslab` CLI is on npm: `npx @vidslab/cli models --kind video`, or `npm install -g @vidslab/cli` once. See [CLI](https://vidslab.ai/docs/cli).
 - `npx skills add https://vidslab.ai` installs the VidsLab skill for Claude Code, Codex, Cursor and the other agents the open skills tool supports, from this site (`/.well-known/agent-skills/index.json`).
 - New AI agents docs: this section, with a page for each agent and a troubleshooting page.
 - The skill now gives agents the REST calls step by step (find, read, upload, run, save) with a `curl` example.
@@ -3389,7 +3389,7 @@ What changed for agents using VidsLab, newest first. The API's own changes are i
 
 ---
 
-<!-- https://docs.vidslab.ai/llms-txt.md -->
+<!-- https://vidslab.ai/docs/llms-txt.md -->
 
 # llms.txt
 
@@ -3400,13 +3400,13 @@ Machine-readable versions of these docs, for coding agents and AI tools. Reading
 | [https://vidslab.ai/llms.txt](https://vidslab.ai/llms.txt) | The index: every page's Markdown link with one line each. Also at `/.well-known/llms.txt`. |
 | [https://vidslab.ai/llms-full.txt](https://vidslab.ai/llms-full.txt) | Every page of these docs as one Markdown file. |
 | [https://vidslab.ai/v1/openapi.json](https://vidslab.ai/v1/openapi.json) | OpenAPI 3.1 for the `/v1` API. Also at `/openapi.json`. |
-| [https://vidslab.ai/SKILL.md](https://vidslab.ai/SKILL.md) | The [Agent skill](https://docs.vidslab.ai/agent-skill). |
+| [https://vidslab.ai/SKILL.md](https://vidslab.ai/SKILL.md) | The [Agent skill](https://vidslab.ai/docs/agent-skill). |
 
 ## Markdown pages
 
 Every docs page has a Markdown twin:
 
-- Add `.md` to its URL: [https://docs.vidslab.ai/quickstart.md](https://docs.vidslab.ai/quickstart.md).
+- Add `.md` to its URL: [https://vidslab.ai/docs/quickstart.md](https://vidslab.ai/docs/quickstart.md).
 - At the top of each page, **Copy page** puts its Markdown on your clipboard and **Markdown** opens the twin.
 
 ## Give your agent the docs
