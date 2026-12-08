@@ -1,0 +1,143 @@
+/*
+ * The price comparison chart (compare.js): a card per task, providers as rows, one column per resolution.
+ * Works on the API platform pages (--vla-* tokens) and on the front page (--lp-* tokens): every colour and font comes
+ * through the --vlc-* names below, which take the platform's token first and the front page's second.
+ * Owner rules: pure black calm panels, hairlines, mono numbers, VidLab's own row lifted by a white accent (border and
+ * numbers; owner 2026-11-03: a selection is white, never orange), grey hover tile, no inline styles.
+ */
+.vlc {
+  --vlc-ink: var(--vla-ink, var(--lp-ink, #fafafa));
+  --vlc-ink-2: var(--vla-ink-2, var(--lp-ink-muted, #a3a3a3));
+  --vlc-ink-3: var(--vla-ink-3, var(--lp-ink-3, #737373));
+  --vlc-card: var(--vla-panel, var(--lp-surface, #121212));
+  --vlc-line: var(--vla-line, var(--lp-hair, rgba(255, 255, 255, 0.08)));
+  --vlc-line-2: var(--vla-line-2, var(--lp-line-2, rgba(255, 255, 255, 0.13)));
+  --vlc-hover: var(--vla-hover, var(--lp-hover, #1a1a1a));
+  /* Our row is outlined in white (owner 2026-11-03: selection is white, never orange). */
+  --vlc-accent: #fff;
+  --vlc-mono: var(--vla-mono, var(--lp-font-mono, "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace));
+  --vlc-font: var(--vla-font, var(--lp-font-body, "Geist", ui-sans-serif, system-ui, sans-serif));
+  --vlc-display: var(--vla-font-display, var(--lp-font-display, "Google Sans Flex", "Google Sans", ui-sans-serif, system-ui, sans-serif));
+  --vlc-us-tint: var(--vla-us-tint, rgba(255, 255, 255, .06));
+  --vlc-us-solid: var(--vla-us-solid, #1f130b);
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: var(--vlc-ink);
+  font-family: var(--vlc-font);
+}
+.vlc *,
+.vlc *::before,
+.vlc *::after { box-sizing: border-box; }
+
+.vlc-card { min-width: 0; border: 1px solid var(--vlc-line); border-radius: 16px; background: var(--vlc-card); overflow: hidden; }
+.vlc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 24px 16px; border-bottom: 1px solid var(--vlc-line); }
+.vlc-title { margin: 0; font: 500 18px/1.3 var(--vlc-display); letter-spacing: -0.01em; color: var(--vlc-ink); }
+.vlc-per { font: 400 12px/1.3 var(--vlc-mono); color: var(--vlc-ink-3); white-space: nowrap; }
+
+.vlc-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.vlc-table { width: 100%; min-width: 440px; border-collapse: separate; border-spacing: 0; }
+.vlc-th { padding: 14px 24px 12px; font: 500 11px/1 var(--vlc-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--vlc-ink-3); text-align: right; white-space: nowrap; }
+.vlc-th--name { text-align: left; }
+
+.vlc-name,
+.vlc-num { padding: 0 24px; height: 58px; border-top: 1px solid var(--vlc-line); background: var(--vlc-card); transition: background-color 150ms; }
+.vlc-name { position: sticky; left: 0; z-index: 1; text-align: left; font-weight: 500; }
+.vlc-th--name { position: sticky; left: 0; z-index: 1; background: var(--vlc-card); }
+.vlc-num { text-align: right; font: 400 16px/1 var(--vlc-mono); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--vlc-ink); }
+.vlc-num--none { color: var(--vlc-ink-3); }
+.vlc-row:not(.vlc-row--us):hover > .vlc-name,
+.vlc-row:not(.vlc-row--us):hover > .vlc-num { background: var(--vlc-hover); }
+
+.vlc-who { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.vlc-label { font: 500 15px/1.2 var(--vlc-font); color: var(--vlc-ink); white-space: nowrap; }
+.vlc-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.09); color: var(--vlc-ink-2); font: 600 11px/1 var(--vlc-font); }
+.vlc-logo--mark,
+.vlc-logo--brand { border-radius: 6px; background: none; object-fit: contain; }
+/* A platform we hold no mark for: the neutral model glyph, never a letter. */
+.vlc-logo--generic svg { display: block; width: 16px; height: 16px; }
+
+/* VidLab's row: accent border all round, a warm tint, accent numbers. */
+.vlc-row--us > .vlc-name,
+.vlc-row--us > .vlc-num {
+  background-color: var(--vlc-us-solid);
+  background-image: linear-gradient(var(--vlc-us-tint), var(--vlc-us-tint));
+  border-top: 1px solid var(--vlc-accent);
+  border-bottom: 1px solid var(--vlc-accent);
+}
+.vlc-row--us > .vlc-name { border-left: 1px solid var(--vlc-accent); border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.vlc-row--us > .vlc-num:last-child { border-right: 1px solid var(--vlc-accent); border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.vlc-row--us .vlc-v { color: var(--vlc-accent); font-weight: 500; }
+.vlc-row--us + .vlc-row > .vlc-name,
+.vlc-row--us + .vlc-row > .vlc-num { border-top-color: transparent; }
+/* "52% less" under our price when a model of ours is set against the one it is built on (compare.js versusCard). */
+.vlc-less { display: block; margin-top: 6px; font: 500 11px/1 var(--vlc-mono); letter-spacing: 0.04em; color: var(--vlc-ink-2); }
+
+/* How routing works (compare.js routingHtml): N routes, the order a request tries them in, price by route. */
+.vlr { --vlr-ok: #34d399; min-width: 0; color: var(--vla-ink, var(--lp-ink, #fafafa)); font-family: var(--vla-font, var(--lp-font-body, "Geist", ui-sans-serif, system-ui, sans-serif)); }
+.vlr-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 28px; align-items: start; margin: 4px 0 18px; }
+.vlr-count { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.vlr-count strong { font: 500 26px/1 var(--vla-font-display, var(--lp-font-display, inherit)); letter-spacing: -0.02em; }
+.vlr-count span { font: 500 11px/1.2 var(--vla-mono, var(--lp-font-mono, ui-monospace, Menlo, monospace)); letter-spacing: .1em; text-transform: uppercase; color: var(--vla-ink-3, var(--lp-ink-3, #737373)); }
+.vlr-lede { max-width: 640px; margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--vla-ink-2, var(--lp-ink-muted, #a3a3a3)); }
+.vlr-path { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.vlr-node { position: relative; flex: 1 1 0; min-width: 132px; padding: 16px 18px 18px; border: 1px solid var(--vla-line, var(--lp-hair, rgba(255, 255, 255, .08))); background: var(--vla-panel, var(--lp-surface, #121212)); }
+.vlr-node + .vlr-node { border-left: 0; }
+.vlr-node:first-child { border-radius: 14px 0 0 14px; }
+.vlr-node:last-child { border-radius: 0 14px 14px 0; }
+.vlr-node:only-child { border-radius: 14px; }
+.vlr-node + .vlr-node::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; border-top: 1px solid var(--vla-line-2, rgba(255, 255, 255, .14)); border-right: 1px solid var(--vla-line-2, rgba(255, 255, 255, .14)); background: var(--vla-panel, #121212); transform: translateY(-50%) rotate(45deg); }
+.vlr-node.is-first { background: linear-gradient(180deg, rgba(52, 211, 153, .09), rgba(52, 211, 153, .02)); border-color: rgba(52, 211, 153, .28); }
+.vlr-node.is-first + .vlr-node::before { background: #101512; border-color: rgba(52, 211, 153, .28); }
+.vlr-dot { display: block; width: 8px; height: 8px; margin-bottom: 14px; border-radius: 50%; background: var(--vlr-ok); box-shadow: 0 0 0 3px rgba(52, 211, 153, .16); }
+.vlr-node__k { display: block; font: 500 14px/1.2 var(--vla-mono, var(--lp-font-mono, ui-monospace, Menlo, monospace)); }
+.vlr-node__r { display: block; margin-top: 6px; font-size: 13px; color: var(--vla-ink-2, var(--lp-ink-muted, #a3a3a3)); }
+.vlr-node.is-first .vlr-node__r { color: var(--vlr-ok); }
+.vlr-prices { margin-top: 18px; border: 1px solid var(--vla-line, var(--lp-hair, rgba(255, 255, 255, .08))); border-radius: 14px; background: var(--vla-panel, var(--lp-surface, #121212)); overflow: hidden; }
+.vlr-prices__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 20px 12px; }
+.vlr-prices__h { margin: 0; font: 500 16px/1.3 var(--vla-font-display, inherit); }
+.vlr-prices__per { font-size: 12.5px; color: var(--vla-ink-3, var(--lp-ink-3, #737373)); }
+.vlr-scroll { overflow-x: auto; }
+.vlr-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.vlr-table th, .vlr-table td { padding: 12px 20px; border-top: 1px solid var(--vla-line, rgba(255, 255, 255, .08)); text-align: right; white-space: nowrap; }
+.vlr-table thead th { font: 500 11px/1 var(--vla-mono, ui-monospace, Menlo, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--vla-ink-3, #737373); }
+.vlr-table th:first-child { text-align: left; }
+.vlr-table tbody th { font-weight: 500; color: var(--vla-ink, #fafafa); }
+.vlr-table td { font-family: var(--vla-mono, ui-monospace, Menlo, monospace); color: var(--vla-ink-2, #a3a3a3); }
+.vlr-table .is-first { background: rgba(52, 211, 153, .05); }
+.vlr-table td.is-first { color: var(--vlr-ok); font-weight: 500; }
+.vlr-table thead th.is-first { color: var(--vlr-ok); }
+.vlr-table td.is-none { color: var(--vla-ink-3, #737373); }
+
+@media (max-width: 640px) {
+  .vlr-top { grid-template-columns: minmax(0, 1fr); }
+  .vlr-path { flex-direction: column; }
+  .vlr-node { min-width: 0; }
+  .vlr-node + .vlr-node { border-left: 1px solid var(--vla-line, rgba(255, 255, 255, .08)); border-top: 0; }
+  .vlr-node:first-child { border-radius: 14px 14px 0 0; }
+  .vlr-node:last-child { border-radius: 0 0 14px 14px; }
+  .vlr-node + .vlr-node::before { left: 24px; top: -7px; transform: rotate(135deg); }
+  .vlr-table th, .vlr-table td { padding: 11px 14px; }
+  .vlc-head { padding: 16px 16px 14px; flex-wrap: wrap; row-gap: 4px; }
+  .vlc-title { font-size: 17px; }
+  .vlc-th { padding: 12px 14px 10px; }
+  .vlc-name,
+  .vlc-num { padding: 0 14px; height: 54px; }
+  .vlc-num { font-size: 15px; }
+  .vlc-th--name,
+  .vlc-name { min-width: 138px; }
+  .vlc-label { font-size: 14px; }
+}
+/* A phone: three columns fit the card without scrolling; more scroll inside the card with the first column fixed. */
+@media (max-width: 480px) {
+  .vlc-th { padding: 12px 10px 10px; font-size: 10px; letter-spacing: 0.06em; }
+  .vlc-name,
+  .vlc-num { padding: 0 10px; }
+  .vlc-num { font-size: 14px; }
+  .vlc-th--name,
+  .vlc-name { min-width: 124px; }
+  .vlc-who { gap: 9px; }
+  .vlc-logo { width: 22px; height: 22px; }
+  .vlc-label { font-size: 13.5px; }
+  .vlc-table { min-width: 0; }
+}

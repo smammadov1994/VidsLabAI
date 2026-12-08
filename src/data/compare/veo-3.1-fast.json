@@ -1,0 +1,1 @@
+{"object":"compare","model":{"id":"veo-3.1-fast","name":"Veo 3.1 Fast","unit":"per_second"},"currency":"USD","checked":"","cards":[],"routes":[{"variant":"720p","prices":[0.08]},{"variant":"720p+audio","prices":[0.1]},{"variant":"1080p","prices":[0.1]},{"variant":"1080p+audio","prices":[0.11]},{"variant":"4k","prices":[0.25]},{"variant":"4k+audio","prices":[0.29]}]}

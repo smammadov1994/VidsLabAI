@@ -1,0 +1,6 @@
+/* landing-1101: self-hosted fonts (SPEC §1). OFL 1.1; licences in fonts/OFL-*.txt. To use Figtree instead of Google
+ * Sans Flex, swap the first src line. */
+@font-face { font-family: "Google Sans Flex"; src: url("/landing/fonts/GoogleSansFlex-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("/landing/fonts/InstrumentSerif-Italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/landing/fonts/Geist-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/landing/fonts/GeistMono-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }

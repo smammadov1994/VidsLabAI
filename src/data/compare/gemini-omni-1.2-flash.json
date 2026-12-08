@@ -1,0 +1,1 @@
+{"object":"compare","model":{"id":"gemini-omni-1.2-flash","name":"Gemini Omni 1.2 Flash","unit":"per_second"},"currency":"USD","checked":"","cards":[],"routes":[{"variant":"360p","prices":[0.019,0.023]},{"variant":"720p","prices":[0.044,0.044,0.07]},{"variant":"1080p","prices":[0.049,0.08]},{"variant":"4k","prices":[0.1,0.16]}]}

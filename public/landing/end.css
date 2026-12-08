@@ -1,0 +1,550 @@
+/* landing-1101: the end of the front page: S8 Made with VidLab, S9 plans teaser, the "at scale" section, S10 FAQ, S11
+ * the closing card, S12 the footer. Builds on the lower-page helpers in base.css (.lp-sec, .lp-wrap, .lp-intro, .lp-panel, .lp-cap, .lp-seg) and
+ * the --lp-* tokens; nothing here redefines them. No icons: checks, dots and the plus/minus are drawn in CSS. Primary
+ * buttons stay pure white. */
+
+/* ------------------------------------------------------------------ S8 Made with VidLab */
+.lp-made__tabs { margin-top: 16px; }
+.lp-bento__set {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 300px 300px;
+  gap: 16px;
+}
+.lp-bento__set[hidden] { display: none; }
+.lp-bento__set:not([hidden]) { animation: lp-bento-in 420ms var(--lp-ease); }
+@keyframes lp-bento-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* A tall on the left, B large in the middle, C and D stacked on the right. Every cell is filled. */
+.lp-bento__card--a { grid-column: 1; grid-row: 1 / span 2; }
+.lp-bento__card--b { grid-column: 2 / span 2; grid-row: 1 / span 2; }
+.lp-bento__card--c { grid-column: 4; grid-row: 1; }
+.lp-bento__card--d { grid-column: 4; grid-row: 2; }
+.lp-bento__card {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0d0d0d;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px var(--lp-hair);
+  transition: box-shadow 240ms var(--lp-ease);
+}
+.lp-bento__card img,
+.lp-bento__card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--lp-ease);
+}
+.lp-bento__card--b img, .lp-bento__card--b video { object-position: 50% 30%; }
+.lp-bento__card--c img, .lp-bento__card--c video,
+.lp-bento__card--d img, .lp-bento__card--d video { object-position: 50% 30%; }
+.lp-bento__card video { opacity: 0; transition: opacity 400ms var(--lp-ease), transform 700ms var(--lp-ease); }
+.lp-bento__card video.is-on { opacity: 1; }
+/* A soft shade under the caption so it reads on any frame. */
+.lp-bento__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+.lp-bento__label {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--lp-font-body);
+}
+.lp-bento__label b { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: .01em; color: #fff; }
+.lp-bento__label span { font-size: 14px; line-height: 20px; font-weight: 400; color: rgba(255, 255, 255, 0.68); }
+.lp-bento__card--c .lp-bento__label, .lp-bento__card--d .lp-bento__label { left: 18px; right: 18px; bottom: 16px; }
+.lp-bento__card--c .lp-bento__label b, .lp-bento__card--d .lp-bento__label b { font-size: 15px; line-height: 21px; }
+@media (hover: hover) {
+  .lp-bento__card:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }
+  .lp-bento__card:hover img, .lp-bento__card:hover video { transform: scale(1.02); }
+}
+
+/* ------------------------------------------------------------------ S9 plans teaser */
+.lp-plans__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lp-plans__col { padding: 28px 28px 32px; }
+.lp-plans__head { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--lp-hair); }
+.lp-plans__head .lp-cap__k { color: var(--lp-ink-muted); }
+.lp-plans__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 20px;
+}
+.lp-plans__items li { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-family: var(--lp-font-body); }
+.lp-plans__items b { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--lp-ink); }
+.lp-plans__items span { font-size: 14px; line-height: 20px; color: var(--lp-ink-muted); }
+
+/* ------------------------------------------------------------------ S10 FAQ */
+.lp-faq__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; padding: 0 0 0 32px; }
+.lp-faq__intro { display: flex; flex-direction: column; gap: 20px; align-self: start; position: sticky; top: 112px; }
+.lp-faq__intro .lp-intro__p { max-width: 24rem; color: var(--lp-ink-muted); }
+.lp-faq__intro a { color: var(--lp-ink); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 3px; border-radius: 4px; }
+.lp-faq__intro a:hover { text-decoration-color: #fff; background: var(--lp-hover); }
+.lp-faq__list { border-top: 1px solid var(--lp-hair); }
+.lp-faq__item { border-bottom: 1px solid var(--lp-hair); }
+.lp-faq__item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -14px;
+  padding: 22px 14px;
+  border-radius: 12px;
+  list-style: none;
+  font-family: var(--lp-font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--lp-ink);
+  cursor: pointer;
+  transition: background-color 160ms var(--lp-ease);
+}
+.lp-faq__item summary::-webkit-details-marker { display: none; }
+.lp-faq__item summary::marker { content: ""; }
+.lp-faq__item summary:hover { background: var(--lp-hover); }
+.lp-faq__item summary:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
+/* plus / minus: two hairlines; the upright one turns flat when open */
+.lp-faq__item summary::before,
+.lp-faq__item summary::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  border-radius: 1px;
+  background: var(--lp-ink-2);
+  transition: transform 220ms var(--lp-ease), background-color 220ms var(--lp-ease);
+}
+.lp-faq__item summary::after { transform: rotate(90deg); }
+.lp-faq__item summary:hover::before, .lp-faq__item summary:hover::after { background: #fff; }
+.lp-faq__item[open] summary::after { transform: rotate(0deg); }
+.lp-faq__item summary { padding-right: 52px; }
+.lp-faq__a { padding: 0 52px 24px 0; }
+.lp-faq__a p { margin: 0; max-width: 560px; font-family: var(--lp-font-body); font-size: 15px; line-height: 24px; color: var(--lp-ink-muted); }
+.lp-faq__a a { color: var(--lp-ink); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 3px; border-radius: 4px; }
+.lp-faq__a a:hover { text-decoration-color: #fff; background: var(--lp-hover); }
+.lp-faq__item[open] .lp-faq__a { animation: lp-faq-in 260ms var(--lp-ease); }
+@keyframes lp-faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------------ at scale (partials/scale.html) */
+.lp-scale { overflow: hidden; }
+.lp-scale__intro { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; padding: 0 16px; }
+.lp-scale__title {
+  margin: 0;
+  max-width: 820px;
+  font: 500 56px / 1.04 var(--lp-font-body);
+  letter-spacing: -0.034em;
+  color: var(--lp-ink);
+  text-wrap: balance;
+}
+/* the serif accent: Instrument Serif italic, kept white and calm (no colour) so it sits with the rest of the page */
+.lp-scale__serif { font-style: normal; color: var(--lp-orange, #f97316); }
+.lp-scale__sub { margin: 0; max-width: 36rem; font: 400 17px/27px var(--lp-font-body); letter-spacing: .005em; color: var(--lp-ink-muted); text-wrap: pretty; }
+
+.lp-scale__stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: var(--lp-wrap);
+  margin: 64px auto 0;
+  padding: 0;
+}
+.lp-scale__stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 32px 30px 30px;
+  border-radius: 24px;
+  background: var(--lp-sheen), var(--lp-surface);
+  box-shadow: inset 0 0 0 1px var(--lp-hair), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.lp-scale__num {
+  font: 500 52px / 1 var(--lp-font-body);
+  letter-spacing: -0.04em;
+  color: var(--lp-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lp-scale__label { font: 400 15px/22px var(--lp-font-body); letter-spacing: .01em; color: var(--lp-ink-muted); text-wrap: pretty; }
+.lp-scale__acts { display: flex; justify-content: center; margin-top: 40px; }
+.lp-scale__btn { height: 48px; padding: 0 26px; }
+
+/* The reel: full-bleed, tall 9:16 cards drifting left forever. end.js copies the list once (so -50% is one full set)
+ * and sets --lp-reel-dur from the set's width; hovering anywhere on the reel pauses it. */
+.lp-reel {
+  --lp-reel-w: 230px;
+  --lp-reel-gap: 16px;
+  position: relative;
+  margin-top: 80px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.lp-reel__track {
+  list-style: none;
+  display: flex;
+  gap: var(--lp-reel-gap);
+  width: max-content;
+  margin: 0;
+  padding: 0 0 4px;
+}
+.lp-reel.is-moving .lp-reel__track { animation: lp-reel-run var(--lp-reel-dur, 90s) linear infinite; will-change: transform; }
+.lp-reel.is-moving:hover .lp-reel__track,
+.lp-reel.is-moving.is-held .lp-reel__track { animation-play-state: paused; }
+@keyframes lp-reel-run { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-50% - var(--lp-reel-gap) / 2), 0, 0); } }
+.lp-reel__card {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--lp-reel-w);
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #111;
+  box-shadow: 0 0 0 1px var(--lp-hair);
+  transition: box-shadow 240ms var(--lp-ease);
+}
+.lp-reel__card img,
+.lp-reel__card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lp-reel__card video { opacity: 0; transition: opacity 400ms var(--lp-ease); }
+.lp-reel__card video.is-on { opacity: 1; }
+/* a hairline drawn above the picture so the edge stays crisp on bright frames */
+.lp-reel__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .lp-reel__card:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+}
+/* Sound: a 44px button (the tap area) holding a 34px round glass disc, bottom right. The speaker is drawn in CSS: a
+ * body and a cone, then a small cross (muted) or two arcs (sound on). */
+.lp-reel__sound {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+}
+.lp-reel__sound:focus-visible { outline: none; }
+.lp-reel__disc {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, .5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 4px 14px rgba(0, 0, 0, .25);
+  transition: background-color 160ms var(--lp-ease), color 160ms var(--lp-ease), transform 120ms ease;
+}
+.lp-reel__sound:hover .lp-reel__disc { background: rgba(34, 34, 34, .85); }
+.lp-reel__sound:active .lp-reel__disc { transform: scale(.94); }
+.lp-reel__sound:focus-visible .lp-reel__disc { outline: 2px solid #fff; outline-offset: 2px; }
+.lp-reel__sound[aria-pressed="true"] { color: #0a0a0a; }
+.lp-reel__sound[aria-pressed="true"] .lp-reel__disc { background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.lp-reel__spk { position: absolute; left: 9px; top: 10px; width: 9px; height: 14px; }
+.lp-reel__spk::before { content: ""; position: absolute; left: 0; top: 4px; width: 4px; height: 6px; border-radius: 1px; background: currentColor; }
+.lp-reel__spk::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 7px solid currentColor;
+}
+.lp-reel__disc::before,
+.lp-reel__disc::after { content: ""; position: absolute; pointer-events: none; }
+/* muted: a small cross */
+.lp-reel__sound[aria-pressed="false"] .lp-reel__disc::before,
+.lp-reel__sound[aria-pressed="false"] .lp-reel__disc::after {
+  left: 19.5px;
+  top: 16.25px;
+  width: 7px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.lp-reel__sound[aria-pressed="false"] .lp-reel__disc::after { transform: rotate(-45deg); }
+/* sound on: two arcs (only the right edge of each ring shows) */
+.lp-reel__sound[aria-pressed="true"] .lp-reel__disc::before,
+.lp-reel__sound[aria-pressed="true"] .lp-reel__disc::after {
+  top: 50%;
+  border: 1.5px solid transparent;
+  border-right-color: currentColor;
+  border-radius: 50%;
+}
+.lp-reel__sound[aria-pressed="true"] .lp-reel__disc::before { left: 12px; width: 10px; height: 10px; margin-top: -5px; }
+.lp-reel__sound[aria-pressed="true"] .lp-reel__disc::after { left: 10px; width: 16px; height: 16px; margin-top: -8px; }
+/* reduced motion: no drift; the reel scrolls sideways by hand instead */
+.lp-reel.is-still { -webkit-mask-image: none; mask-image: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.lp-reel.is-still::-webkit-scrollbar { display: none; }
+.lp-reel.is-still .lp-reel__track { padding: 0 var(--lp-gutter) 4px; }
+
+/* ------------------------------------------------------------------ S11 the closing card */
+.lp-cta { position: relative; padding: var(--lp-lower-y) 0 64px; background: var(--lp-page-lower); }
+.lp-cta__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 560px;
+  padding: 72px 32px;
+  border-radius: 32px;
+  background: var(--lp-sheen), #070707;
+  border: 1px solid var(--lp-hair);
+  text-align: center;
+  box-shadow: var(--lp-edge-top);
+}
+/* 1. the light: a white halo rising from the bottom edge and a faint one at the top */
+.lp-cta__paint {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background: var(--lp-halo-low), var(--lp-halo-top);
+}
+/* hairline rings under the words, the same orbit as the API band, a little brighter at the base */
+.lp-cta__paint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lp-rings);
+  -webkit-mask-image: var(--lp-ring-fade);
+  mask-image: var(--lp-ring-fade);
+}
+/* 2. one quiet grain */
+.lp-cta__grain {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: var(--lp-grain-soft);
+  background-size: 240px 240px;
+  opacity: .1;
+  pointer-events: none;
+}
+/* 3. a soft shade behind the words so white type always reads, and a light line along the top edge */
+.lp-cta__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(52% 46% at 50% 46%, rgba(5, 5, 5, .55), rgba(5, 5, 5, 0) 72%);
+  pointer-events: none;
+}
+.lp-cta__card::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 1px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-cta__paint { animation: lp-cta-breathe 14s ease-in-out infinite alternate; }
+}
+@keyframes lp-cta-breathe {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+.lp-cta__body { display: flex; flex-direction: column; align-items: center; max-width: 760px; }
+.lp-cta__title {
+  margin: 0;
+  font: 500 60px / 1.04 var(--lp-font-body);
+  letter-spacing: -0.036em;
+  color: #fff;
+}
+.lp-cta__line { display: block; }
+/* V2: the guarantee's shield, its label and the serif second line */
+.lp-cta__shield { width: 28px; height: 28px; margin-bottom: 18px; color: #fff; opacity: .92; }
+.lp-cta__label { margin: 0 0 18px; font: 600 12px/16px var(--lp-font-body); letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .82); }
+.lp-cta__serif { color: var(--lp-orange, #f97316); }
+.lp-cta__sub { margin: 22px 0 0; max-width: 30rem; font: 400 18px/28px var(--lp-font-body); letter-spacing: .005em; color: rgba(255, 255, 255, .86); text-wrap: pretty; }
+.lp-cta__soft { margin: 8px 0 0; font: 400 15px/22px var(--lp-font-body); letter-spacing: .01em; color: rgba(255, 255, 255, .72); }
+.lp-cta__btn { height: 52px; margin-top: 36px; padding: 0 24px 0 28px; gap: 10px; font-size: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 14px 40px -12px rgba(255, 255, 255, .22); }
+/* the arrow, drawn in CSS: a short line with a chevron head; it nudges right on hover */
+.lp-cta__arrow { position: relative; width: 14px; height: 10px; transition: transform 200ms var(--lp-ease); }
+.lp-cta__arrow::before { content: ""; position: absolute; left: 0; top: 4.25px; width: 13px; height: 1.5px; border-radius: 1px; background: currentColor; }
+.lp-cta__arrow::after { content: ""; position: absolute; right: 1px; top: 1.5px; width: 6px; height: 6px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+.lp-cta__btn:hover .lp-cta__arrow { transform: translateX(3px); }
+
+/* ------------------------------------------------------------------ S12 footer */
+.lp-footer { background: var(--lp-page-lower); padding: 32px 0 48px; }
+.lp-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 4fr);
+  gap: 32px;
+  padding: 56px 0 0;
+  border-top: 1px solid var(--lp-hair);
+}
+.lp-footer__lead { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.lp-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: -8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  color: var(--lp-ink);
+  font-family: var(--lp-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background-color 160ms var(--lp-ease);
+}
+.lp-footer__brand img { display: block; width: 24px; height: 24px; }
+.lp-footer__brand:hover { background: var(--lp-hover); }
+.lp-footer__line { margin: 0; max-width: 220px; font: 400 14px/20px var(--lp-font-body); color: var(--lp-ink-3); }
+.lp-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.lp-footer__h { margin: 0 0 12px; font: 500 15px/24px var(--lp-font-body); color: var(--lp-ink-muted); }
+.lp-footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lp-footer__col a {
+  display: inline-flex;
+  align-items: center;
+  margin-left: -8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font: 400 15px/24px var(--lp-font-body);
+  color: rgba(250, 250, 250, 0.86);
+  transition: background-color 160ms var(--lp-ease), color 160ms var(--lp-ease);
+}
+.lp-footer__col a:hover { background: var(--lp-hover); color: #fff; }
+.lp-footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 88px; }
+.lp-footer__copy { margin: 0; font: 400 13px/20px var(--lp-font-body); color: var(--lp-ink-3); }
+.lp-footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--lp-r-pill);
+  border: 1px solid var(--lp-hair);
+  font: 400 13px/1 var(--lp-font-body);
+  color: var(--lp-ink-2);
+  transition: background-color 160ms var(--lp-ease), color 160ms var(--lp-ease);
+}
+.lp-footer__top-link:hover { background: var(--lp-hover); color: #fff; }
+
+/* ------------------------------------------------------------------ tablet (641-1023) */
+@media (max-width: 1023px) {
+  .lp-bento__set { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 280px 280px 260px; }
+  .lp-bento__card--a { grid-column: 1; grid-row: 1 / span 2; }
+  .lp-bento__card--b { grid-column: 2; grid-row: 1 / span 2; }
+  .lp-bento__card--c { grid-column: 1; grid-row: 3; }
+  .lp-bento__card--d { grid-column: 2; grid-row: 3; }
+  .lp-footer__top { grid-template-columns: 1fr; gap: 40px; }
+  .lp-scale__title { font-size: 48px; }
+  .lp-scale__num { font-size: 44px; }
+  .lp-scale__stat { padding: 26px 22px 24px; }
+  .lp-reel { --lp-reel-w: 200px; }
+  .lp-cta__title { font-size: 50px; }
+}
+@media (max-width: 860px) {
+  .lp-plans__grid { grid-template-columns: 1fr; }
+  .lp-faq__grid { grid-template-columns: 1fr; row-gap: 32px; padding: 0 4px; }
+  .lp-faq__intro { position: static; }
+  .lp-scale__stats { grid-template-columns: 1fr; max-width: 420px; gap: 10px; margin-top: 44px; }
+  .lp-scale__stat { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 16px; padding: 22px 24px; }
+  .lp-scale__num { font-size: 40px; }
+}
+
+/* ------------------------------------------------------------------ phone (<=640) */
+@media (max-width: 640px) {
+  .lp-bento__set { grid-template-rows: 170px 170px 200px; gap: 8px; }
+  .lp-bento__card { border-radius: 14px; }
+  .lp-bento__label { left: 14px; right: 14px; bottom: 12px; }
+  .lp-bento__card--c .lp-bento__label, .lp-bento__card--d .lp-bento__label { left: 14px; right: 14px; bottom: 12px; }
+  .lp-bento__label b, .lp-bento__card--c .lp-bento__label b, .lp-bento__card--d .lp-bento__label b { font-size: 14px; line-height: 20px; }
+  .lp-bento__label span { font-size: 12.5px; line-height: 17px; }
+  .lp-plans__col { padding: 24px 20px 26px; }
+  .lp-plans__items { column-gap: 16px; row-gap: 16px; }
+  .lp-plans__items b { font-size: 14px; line-height: 20px; }
+  .lp-plans__items span { font-size: 13px; line-height: 18px; }
+  .lp-faq__item summary { margin: 0 -8px; padding: 18px 48px 18px 8px; font-size: 15px; line-height: 22px; min-height: 44px; }
+  .lp-faq__item summary::before, .lp-faq__item summary::after { right: 14px; }
+  .lp-faq__a { padding-right: 8px; }
+  .lp-faq__a p { font-size: 14px; line-height: 22px; }
+  /* inline links in the answers: a 44px tap area without moving the text */
+  .lp-faq__a a, .lp-faq__intro a { display: inline-block; padding: 11px 4px; margin: -11px -4px; line-height: 22px; }
+  .lp-scale__intro { padding: 0 4px; gap: 14px; }
+  .lp-scale__title { font-size: 38px; line-height: 1.08; }
+  .lp-scale__sub { font-size: 16px; line-height: 25px; }
+  .lp-scale__stat { grid-template-columns: 92px minmax(0, 1fr); padding: 18px 20px; }
+  .lp-scale__num { font-size: 32px; }
+  .lp-scale__label { font-size: 14px; line-height: 20px; }
+  .lp-scale__acts { margin-top: 32px; }
+  .lp-scale__btn { width: 100%; max-width: 420px; height: 52px; }
+  .lp-reel { --lp-reel-w: 168px; --lp-reel-gap: 10px; margin-top: 56px; }
+  .lp-reel__card { border-radius: 14px; }
+  .lp-reel__sound { right: 2px; bottom: 2px; }
+  .lp-cta { padding-bottom: 40px; }
+  .lp-cta__card { min-height: 520px; padding: 56px 20px; border-radius: 26px; }
+  .lp-cta__title { font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; }
+  .lp-cta__line { text-wrap: balance; }
+  .lp-cta__sub { margin-top: 18px; font-size: 16px; line-height: 25px; }
+  .lp-cta__soft { font-size: 14px; line-height: 21px; }
+  .lp-cta__btn { margin-top: 30px; height: 52px; width: 100%; max-width: 320px; }
+  .lp-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .lp-footer__col ul { gap: 0; }
+  .lp-footer__col a { min-height: 44px; min-width: 44px; }
+  .lp-footer__brand { padding: 10px 8px; }
+  .lp-footer__bottom { margin-top: 56px; }
+  .lp-footer__top-link { height: 44px; }
+}
+
+/* ------------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .lp-bento__set:not([hidden]) { animation: none; }
+  .lp-faq__item[open] .lp-faq__a { animation: none; }
+  .lp-bento__card, .lp-bento__card img, .lp-bento__card video, .lp-faq__item summary::after, .lp-faq__item summary::before { transition: none; }
+  .lp-bento__card:hover img, .lp-bento__card:hover video { transform: none; }
+  .lp-reel__card, .lp-reel__card video, .lp-reel__disc, .lp-cta__arrow { transition: none; }
+  .lp-cta__btn:hover .lp-cta__arrow { transform: none; }
+}

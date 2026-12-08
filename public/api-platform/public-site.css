@@ -1,0 +1,34 @@
+/*
+ * The public site's own pages (owner 2026-11-03): /pricing, /agent-tools, /models[/<id>] in the front page's layout
+ * (api-platform/page.mjs publicSiteHtml). The announcement bar, nav and footer are the front page's own partials with its
+ * own stylesheets, loaded first; this sheet only keeps the platform's tokens from changing them and places the page
+ * between the nav and the footer. No app side menu, top bar or credit pill exists here (shell.js public mode).
+ */
+
+/* The front page's body type, so the nav and footer measure exactly as they do on the front page (nothing moves). */
+body.vla.vla-public {
+  background: var(--lp-page);
+  color: var(--lp-ink);
+  font-family: var(--lp-font-body);
+  font-size: var(--lp-body);
+  line-height: var(--lp-body-lh);
+}
+/* The page column: under the nav, as wide as the front page's lower sections, with room before the footer. */
+.vla-public #vla-root { min-height: 60vh; }
+.vla-public .vla-main { padding: 48px var(--lp-gutter) 104px; }
+.vla-public .vla-page { max-width: var(--lp-wrap, 1104px); margin: 0 auto; }
+/* The platform's headings keep their own type; its lists and paragraphs keep their own spacing (the front page's base
+   reset is for its own sections). */
+.vla-public .vla-page ul:not([class]),
+.vla-public .vla-page ol:not([class]) { padding-left: 1.25em; list-style: revert; }
+.vla-public .vla-page p:not([class]) { margin: 0 0 1em; }
+
+@media (max-width: 900px) {
+  .vla-public .vla-main { padding: 28px var(--lp-gutter) 72px; }
+}
+
+/* The server's catalogue article stays readable before the interactive page loads. */
+@media (max-width: 650px) {
+  [data-server-page] #vla-page > article { overflow-wrap: anywhere; }
+  [data-server-page] #vla-page > article .vla-table :is(th, td) { padding: 8px 6px; }
+}

@@ -1,0 +1,163 @@
+model,name,card,setting,provider,provider_name,usd,unit,source,checked
+seedance-2.5,Seedance 2.5,text-to-video,480p,vidlab,VidLab,0.09,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,480p,higgsfield,Higgsfield,0.147,per_second,https://higgsfield.ai/blog/seedance-2-5-pricing-2026,2026-11-01
+seedance-2.5,Seedance 2.5,text-to-video,480p,fal,Fal,0.2205,per_second,https://fal.ai/models/bytedance/seedance-2.5/image-to-video,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,480p,kie,Kie,0.14,per_second,https://kie.ai/blog/seedance-2-5-pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,480p,sunra,Sunra,0.1028,per_second,https://sunra.ai/api,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,480p,sume,Sume,0.1028,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,720p,vidlab,VidLab,0.21,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,720p,higgsfield,Higgsfield,0.343,per_second,https://higgsfield.ai/blog/seedance-2-5-pricing-2026,2026-11-01
+seedance-2.5,Seedance 2.5,text-to-video,720p,fal,Fal,0.473,per_second,https://fal.ai/models/bytedance/seedance-2.5/image-to-video,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,720p,kie,Kie,0.315,per_second,https://kie.ai/blog/seedance-2-5-pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,720p,sunra,Sunra,0.231,per_second,https://sunra.ai/api,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,720p,sume,Sume,0.2312,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,1080p,vidlab,VidLab,0.52,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,1080p,higgsfield,Higgsfield,0.784,per_second,https://higgsfield.ai/blog/seedance-2-5-pricing-2026,2026-11-01
+seedance-2.5,Seedance 2.5,text-to-video,1080p,fal,Fal,1.164,per_second,https://fal.ai/models/bytedance/seedance-2.5/image-to-video,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,1080p,kie,Kie,0.79,per_second,https://kie.ai/blog/seedance-2-5-pricing,2026-11-02
+seedance-2.5,Seedance 2.5,text-to-video,1080p,sume,Sume,0.5686,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,reference-video,480p,vidlab,VidLab,0.059,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,reference-video,480p,higgsfield,Higgsfield,0.147,per_second,https://higgsfield.ai/blog/seedance-2-5-pricing-2026,2026-11-01
+seedance-2.5,Seedance 2.5,reference-video,480p,kie,Kie,0.085,per_second,https://kie.ai/blog/seedance-2-5-pricing,2026-11-02
+seedance-2.5,Seedance 2.5,reference-video,720p,vidlab,VidLab,0.15,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,reference-video,720p,higgsfield,Higgsfield,0.343,per_second,https://higgsfield.ai/blog/seedance-2-5-pricing-2026,2026-11-01
+seedance-2.5,Seedance 2.5,reference-video,720p,kie,Kie,0.19,per_second,https://kie.ai/blog/seedance-2-5-pricing,2026-11-02
+seedance-2.5,Seedance 2.5,reference-video,1080p,vidlab,VidLab,0.34,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.5,Seedance 2.5,reference-video,1080p,higgsfield,Higgsfield,0.784,per_second,https://higgsfield.ai/blog/seedance-2-5-pricing-2026,2026-11-01
+seedance-2.5,Seedance 2.5,reference-video,1080p,kie,Kie,0.475,per_second,https://kie.ai/blog/seedance-2-5-pricing,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,480p,vidlab,VidLab,0.04,per_second,https://vidlab.ai/pricing,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,480p,higgsfield,Higgsfield,0.1225,per_second,https://higgsfield.ai/pricing,2026-11-01
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,480p,fal,Fal,0.08,per_second,https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,480p,sume,Sume,0.08,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,720p,vidlab,VidLab,0.07,per_second,https://vidlab.ai/pricing,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,720p,higgsfield,Higgsfield,0.2205,per_second,https://higgsfield.ai/pricing,2026-11-01
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,720p,fal,Fal,0.14,per_second,https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,720p,sume,Sume,0.14,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,1080p,vidlab,VidLab,0.13,per_second,https://vidlab.ai/pricing,2026-11-02
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,1080p,higgsfield,Higgsfield,0.392,per_second,https://higgsfield.ai/pricing,2026-11-01
+grok-imagine-video-1.5,Grok Imagine Video 1.5,text-to-video,1080p,fal,Fal,0.25,per_second,https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,480p,vidlab,VidLab,0.04,per_second,https://vidlab.ai/pricing,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,480p,fal,Fal,0.05,per_second,https://fal.ai/models/alibaba/wan-3.0/text-to-video,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,480p,sunra,Sunra,0.1,per_second,https://sunra.ai/api/models,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,480p,sume,Sume,0.05,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,720p,vidlab,VidLab,0.07,per_second,https://vidlab.ai/pricing,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,720p,higgsfield,Higgsfield,0.08575,per_second,https://higgsfield.ai/pricing,2026-11-01
+wan-3.0,Wan 3.0,text-to-video,720p,fal,Fal,0.1,per_second,https://fal.ai/models/alibaba/wan-3.0/text-to-video,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,720p,sunra,Sunra,0.1,per_second,https://sunra.ai/api/models,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,720p,sume,Sume,0.1,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,1080p,vidlab,VidLab,0.14,per_second,https://vidlab.ai/pricing,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,1080p,fal,Fal,0.2,per_second,https://fal.ai/models/alibaba/wan-3.0/text-to-video,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,1080p,sunra,Sunra,0.2,per_second,https://sunra.ai/api/models,2026-11-02
+wan-3.0,Wan 3.0,text-to-video,1080p,sume,Sume,0.2,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,1k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,1k,higgsfield,Higgsfield,0.098,per_image,https://higgsfield.ai/pricing,2026-11-01
+nano-banana-pro,Nano Banana Pro,text-to-image,1k,fal,Fal,0.15,per_image,https://fal.ai/models/fal-ai/nano-banana-pro,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,1k,kie,Kie,0.09,per_image,https://kie.ai/nano-banana-pro,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,1k,sunra,Sunra,0.1344,per_image,https://sunra.ai/blog/introducing-sunra-mcp,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,1k,sume,Sume,0.135,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,2k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,2k,higgsfield,Higgsfield,0.098,per_image,https://higgsfield.ai/pricing,2026-11-01
+nano-banana-pro,Nano Banana Pro,text-to-image,2k,fal,Fal,0.15,per_image,https://fal.ai/models/fal-ai/nano-banana-pro,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,2k,kie,Kie,0.09,per_image,https://kie.ai/nano-banana-pro,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,2k,sume,Sume,0.135,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,4k,vidlab,VidLab,0.08,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,4k,higgsfield,Higgsfield,0.196,per_image,https://higgsfield.ai/pricing,2026-11-01
+nano-banana-pro,Nano Banana Pro,text-to-image,4k,fal,Fal,0.3,per_image,https://fal.ai/models/fal-ai/nano-banana-pro,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,4k,kie,Kie,0.12,per_image,https://kie.ai/nano-banana-pro,2026-11-02
+nano-banana-pro,Nano Banana Pro,text-to-image,4k,sume,Sume,0.24,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,1k,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,1k,higgsfield,Higgsfield,0.0735,per_image,https://higgsfield.ai/pricing,2026-11-01
+nano-banana-2,Nano Banana 2,text-to-image,1k,fal,Fal,0.08,per_image,https://fal.ai/models/fal-ai/nano-banana-2,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,1k,kie,Kie,0.04,per_image,https://kie.ai/nano-banana-2,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,1k,sunra,Sunra,0.0672,per_image,https://sunra.ai/blog/introducing-sunra-mcp,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,2k,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,2k,higgsfield,Higgsfield,0.098,per_image,https://higgsfield.ai/pricing,2026-11-01
+nano-banana-2,Nano Banana 2,text-to-image,2k,fal,Fal,0.12,per_image,https://fal.ai/models/fal-ai/nano-banana-2,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,2k,kie,Kie,0.06,per_image,https://kie.ai/nano-banana-2,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,4k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,4k,higgsfield,Higgsfield,0.147,per_image,https://higgsfield.ai/pricing,2026-11-01
+nano-banana-2,Nano Banana 2,text-to-image,4k,fal,Fal,0.16,per_image,https://fal.ai/models/fal-ai/nano-banana-2,2026-11-02
+nano-banana-2,Nano Banana 2,text-to-image,4k,kie,Kie,0.09,per_image,https://kie.ai/nano-banana-2,2026-11-02
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,1k,vidlab,VidLab,0.02,per_image,https://vidlab.ai/pricing,2026-11-02
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,1k,higgsfield,Higgsfield,0.06125,per_image,https://higgsfield.ai/pricing,2026-11-01
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,1k,fal,Fal,0.06,per_image,https://fal.ai/models/xai/grok-imagine-image/v2.0/text-to-image,2026-11-02
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,1k,sunra,Sunra,0.06,per_image,https://sunra.ai/blog/introducing-sunra-mcp,2026-11-02
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,2k,vidlab,VidLab,0.02,per_image,https://vidlab.ai/pricing,2026-11-02
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,2k,higgsfield,Higgsfield,0.098,per_image,https://higgsfield.ai/pricing,2026-11-01
+grok-imagine-image-2.0,Grok Imagine Image 2.0,text-to-image,2k,fal,Fal,0.08,per_image,https://fal.ai/models/xai/grok-imagine-image/v2.0/text-to-image,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,480p,vidlab,VidLab,0.08,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,480p,kie,Kie,0.095,per_second,https://kie.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,720p,vidlab,VidLab,0.15,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,720p,higgsfield,Higgsfield,0.294,per_second,https://higgsfield.ai/blog/seedance-2-0-pricing-2026,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,720p,fal,Fal,0.3034,per_second,https://fal.ai/models/bytedance/seedance-2.0/text-to-video,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,720p,kie,Kie,0.205,per_second,https://kie.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,1080p,vidlab,VidLab,0.4,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,1080p,higgsfield,Higgsfield,0.588,per_second,https://higgsfield.ai/blog/seedance-2-0-pricing-2026,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,1080p,fal,Fal,0.682,per_second,https://fal.ai/models/bytedance/seedance-2.0/text-to-video,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,1080p,kie,Kie,0.51,per_second,https://kie.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,4k,vidlab,VidLab,0.83,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,4k,higgsfield,Higgsfield,1.274,per_second,https://higgsfield.ai/blog/seedance-2-0-pricing-2026,2026-11-02
+seedance-2.0,Seedance 2.0,text-to-video,4k,kie,Kie,1.04,per_second,https://kie.ai/pricing,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,480p,vidlab,VidLab,0.05,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,480p,kie,Kie,0.0585,per_second,https://kie.ai/pricing,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,480p,sume,Sume,0.0572,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,720p,vidlab,VidLab,0.11,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,720p,higgsfield,Higgsfield,0.1715,per_second,https://higgsfield.ai/blog/seedance-2-0-pricing-2026,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,720p,fal,Fal,0.2419,per_second,https://fal.ai/models/bytedance/seedance-2.0/fast/text-to-video,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,720p,kie,Kie,0.124,per_second,https://kie.ai/pricing,2026-11-02
+seedance-2.0-fast,Seedance 2.0 Fast,text-to-video,720p,sume,Sume,0.1231,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,480p,vidlab,VidLab,0.03,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,480p,higgsfield,Higgsfield,0.049,per_second,https://higgsfield.ai/blog/seedance-2-0-pricing-2026,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,480p,fal,Fal,0.0721,per_second,https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,480p,sume,Sume,0.04,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,720p,vidlab,VidLab,0.05,per_second,https://vidlab.ai/pricing,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,720p,higgsfield,Higgsfield,0.1225,per_second,https://higgsfield.ai/blog/seedance-2-0-pricing-2026,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,720p,fal,Fal,0.1547,per_second,https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video,2026-11-02
+seedance-2.0-mini,Seedance 2.0 Mini,text-to-video,720p,sume,Sume,0.08,per_second,https://www.sume.com/sume-api/pricing,2026-11-02
+minimax-h3,MiniMax H3,reference-video,768p,vidlab,VidLab,0.05,per_second,https://vidlab.ai/pricing,2026-11-02
+minimax-h3,MiniMax H3,reference-video,768p,fal,Fal,0.06,per_second,https://fal.ai/models/minimax/h3/reference-to-video,2026-11-02
+minimax-h3,MiniMax H3,reference-video,2k,vidlab,VidLab,0.08,per_second,https://vidlab.ai/pricing,2026-11-02
+minimax-h3,MiniMax H3,reference-video,2k,higgsfield,Higgsfield,0.196,per_second,https://higgsfield.ai/blog/minimax-h3-higgsfield,2026-11-02
+minimax-h3,MiniMax H3,reference-video,2k,fal,Fal,0.13,per_second,https://fal.ai/models/minimax/h3/reference-to-video,2026-11-02
+nano-banana,Nano Banana,text-to-image,image,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana,Nano Banana,text-to-image,image,fal,Fal,0.0398,per_image,https://fal.ai/models/fal-ai/nano-banana,2026-11-02
+nano-banana,Nano Banana,text-to-image,image,sunra,Sunra,0.04,per_image,https://sunra.ai/api/models,2026-11-02
+nano-banana,Nano Banana,text-to-image,image,sume,Sume,0.039,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,1k,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,1k,sunra,Sunra,0.04,per_image,https://sunra.ai/api/models,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,1k,sume,Sume,0.0336,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,2k,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,2k,sunra,Sunra,0.05,per_image,https://sunra.ai/api/models,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,2k,sume,Sume,0.0504,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,4k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,4k,sunra,Sunra,0.08,per_image,https://sunra.ai/api/models,2026-11-02
+nano-banana-2.1,Nano Banana 2.1,text-to-image,4k,sume,Sume,0.1134,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,1k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,1k,fal,Fal,0.0675,per_image,https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,1k,sunra,Sunra,0.045,per_image,https://sunra.ai/api/models,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,1k,sume,Sume,0.045,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,1.5k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,1.5k,fal,Fal,0.0675,per_image,https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,2k,vidlab,VidLab,0.04,per_image,https://vidlab.ai/pricing,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,2k,higgsfield,Higgsfield,0.147,per_image,https://higgsfield.ai/blog/photo-to-ai-video,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,2k,fal,Fal,0.135,per_image,https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,2k,sunra,Sunra,0.09,per_image,https://sunra.ai/api/models,2026-11-02
+seedream-5.0-pro,Seedream 5.0 Pro,text-to-image,2k,sume,Sume,0.09,per_image,https://www.sume.com/sume-api/pricing,2026-11-02
+gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,text-to-image,1k,vidlab,VidLab,0.02,per_image,https://vidlab.ai/pricing,2026-11-02
+gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,text-to-image,1k,fal,Fal,0.21072,per_image,https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image,2026-11-02
+gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,text-to-image,2k,vidlab,VidLab,0.02,per_image,https://vidlab.ai/pricing,2026-11-02
+gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,text-to-image,2k,fal,Fal,0.2211,per_image,https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image,2026-11-02
+gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,text-to-image,4k,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+gpt-image-2.5-sunburst,GPT Image 2.5 Sunburst,text-to-image,4k,fal,Fal,0.40026,per_image,https://fal.ai/models/openai/gpt-image-2.5/sunburst/text-to-image,2026-11-02
+gpt-image-2.5-flare,GPT Image 2.5 Flare,text-to-image,1k,vidlab,VidLab,0.02,per_image,https://vidlab.ai/pricing,2026-11-02
+gpt-image-2.5-flare,GPT Image 2.5 Flare,text-to-image,1k,fal,Fal,0.21072,per_image,https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image,2026-11-02
+gpt-image-2.5-flare,GPT Image 2.5 Flare,text-to-image,2k,vidlab,VidLab,0.02,per_image,https://vidlab.ai/pricing,2026-11-02
+gpt-image-2.5-flare,GPT Image 2.5 Flare,text-to-image,2k,fal,Fal,0.2211,per_image,https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image,2026-11-02
+gpt-image-2.5-flare,GPT Image 2.5 Flare,text-to-image,4k,vidlab,VidLab,0.03,per_image,https://vidlab.ai/pricing,2026-11-02
+gpt-image-2.5-flare,GPT Image 2.5 Flare,text-to-image,4k,fal,Fal,0.40026,per_image,https://fal.ai/models/openai/gpt-image-2.5/flare/text-to-image,2026-11-02
+gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,text-to-video,360p,vidlab,VidLab,0.043,per_second,https://vidlab.ai/pricing,2026-11-02
+gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,text-to-video,360p,higgsfield,Higgsfield,0.049,per_second,https://higgsfield.ai/pricing,2026-11-01
+gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,text-to-video,720p,vidlab,VidLab,0.071,per_second,https://vidlab.ai/pricing,2026-11-02
+gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,text-to-video,720p,higgsfield,Higgsfield,0.147,per_second,https://higgsfield.ai/pricing,2026-11-01
+gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,text-to-video,1080p,vidlab,VidLab,0.071,per_second,https://vidlab.ai/pricing,2026-11-02
+gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,text-to-video,1080p,higgsfield,Higgsfield,0.2205,per_second,https://higgsfield.ai/pricing,2026-11-01

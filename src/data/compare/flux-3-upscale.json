@@ -1,0 +1,1 @@
+{"object":"compare","model":{"id":"flux-3-upscale","name":"Flux 3 Upscale","unit":"per_second"},"currency":"USD","checked":"","cards":[],"routes":[{"variant":"1080p","prices":[0.08]},{"variant":"2k","prices":[0.14]},{"variant":"4k","prices":[0.32]},{"variant":"1080p+creative","prices":[0.12]},{"variant":"2k+creative","prices":[0.2]},{"variant":"4k+creative","prices":[0.45]}]}

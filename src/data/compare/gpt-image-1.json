@@ -1,0 +1,1 @@
+{"object":"compare","model":{"id":"gpt-image-1","name":"GPT Image 1","unit":"per_image"},"currency":"USD","checked":"","cards":[],"routes":[{"variant":"low","prices":[0.02]},{"variant":"medium","prices":[0.06]},{"variant":"high","prices":[0.2]}]}

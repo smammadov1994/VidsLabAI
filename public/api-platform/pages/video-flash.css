@@ -1,0 +1,65 @@
+.vlflash-offer {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 4vw, 36px);
+  margin-bottom: 18px;
+}
+.vlflash-offer :is(h1, h2) { margin: 0; font-size: clamp(23px, 4vw, 36px); line-height: 1.13; }
+.vlflash-offer p { margin: 8px 0 0; color: var(--vla-muted); }
+.vlflash-offer__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.vlflash-offer__status:empty { display: none; }
+.vlflash-funding { display: flex; align-items: center; gap: 9px; font-size: 13px; margin: 0 0 10px; cursor: pointer; }
+.vlflash-funding input { accent-color: white; cursor: pointer; }
+.vlflash-funding-note { margin: 0 0 8px; font-size: 12px; color: var(--vla-muted); }
+.vlflash-slow-note { line-height: 1.5; }
+.vlflash-unlocked-note { color: var(--vla-ink-2); }
+.vlflash-deposit-card {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--vla-line-2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .03);
+}
+.vlflash-deposit-card__h { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--vla-ink); }
+.vlflash-deposit-card__p { margin: 0; font-size: 12px; line-height: 1.48; color: var(--vla-ink-2); }
+.vlflash-deposit-card .vla-btn { justify-self: start; }
+.vlflash-cancel { position: absolute; right: 12px; bottom: 12px; z-index: 1; }
+.vlst-ph.is-flash-queued { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 20px 48px; text-align: center; box-sizing: border-box; }
+.vlflash-queue-cta { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 300px; padding: 12px 14px; border: 1px solid var(--vla-line-2); border-radius: 12px; background: rgba(15, 15, 15, .86); }
+.vlflash-queue-cta__t { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--vla-ink); }
+.vlflash-queue-cta__s { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--vla-ink-2); }
+
+/* The claim step on /welcome (pages/video-flash.js welcome()): the onboarding's own screen (agent-step.css .vlq), with the
+   clips as its largest thing, sized so the claim stays in view on a laptop screen and a phone. */
+.vlq--flash { padding-top: 32px; padding-bottom: 32px; }
+.vlq--flash .vlq__h { margin-bottom: 12px; font-size: clamp(32px, 4.4vw, 60px); }
+.vlq--flash .vlq__sub { margin: 0 0 22px; }
+.vlq__reel {
+  position: relative; display: grid; overflow: hidden; aspect-ratio: 16 / 9;
+  width: min(100%, 960px, max(340px, calc((100svh - var(--vla-top-h) - 370px) * 16 / 9)));
+  border: 1px solid var(--vla-line-2); border-radius: 20px; background: #111;
+}
+.vlq__reel :is(img, video) { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.vlq__reel video[hidden], .vlq__reel-toggle[hidden] { display: none; }
+.vlq__reel-toggle {
+  position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; background: rgba(10, 10, 10, .55); color: var(--vla-ink);
+  cursor: pointer; opacity: .75; transition: opacity 150ms ease, background-color 150ms ease;
+}
+.vlq__reel-toggle:hover, .vlq__reel-toggle:focus-visible { opacity: 1; background: rgba(10, 10, 10, .8); }
+.vlq__reel-toggle:focus-visible { outline: 2px solid rgba(255, 255, 255, .6); outline-offset: 2px; }
+.vlq--flash .vlq__foot--agent { margin-top: 24px; }
+.vlq--flash .vlq__hint { margin-top: 14px; text-align: center; }
+.vlq--flash .vlq__status { margin-top: 10px; text-align: center; }
+.vlq--flash .vlq__status:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .vlq__reel-toggle { transition: none; } }
+@media (max-width: 560px) {
+  .vlq--flash { padding-top: 20px; }
+  .vlq--flash .vlq__h { margin-bottom: 8px; font-size: 32px; }
+  .vlq--flash .vlq__sub { margin-bottom: 16px; font-size: 15px; }
+  .vlq__reel { width: 100%; border-radius: 14px; }
+  .vlq--flash .vlq__foot--agent { flex-direction: column-reverse; align-items: stretch; width: 100%; gap: 8px; margin-top: 18px; }
+  .vlq--flash .vlq__foot--agent .vla-btn { justify-content: center; width: 100%; }
+}

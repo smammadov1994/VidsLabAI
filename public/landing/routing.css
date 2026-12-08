@@ -1,0 +1,383 @@
+/*
+ * landing · the API pricing panel on the dark band (partials/demo.html, routing.js). Builds on tokens.css, base.css
+ * (.lp-btn) and the band itself in hero.css (.lp-show). Class prefix: .lp-route.
+ * One deep black panel on the band of rings and white light: the headline and buttons, the gateway diagram (.lp-flow:
+ * your app -> VidLab -> the model makers), then two deal cards. Quiet surfaces and hairlines; the accent is white and
+ * shows only on the deal tag, small dots and the light that travels through the diagram.
+ * No inline styles anywhere (CSP): routing.js sets geometry as SVG attributes.
+ */
+
+.lp-route :where(ul) { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- the panel ---------- */
+.lp-route__frame {
+  position: relative;
+  isolation: isolate;
+  padding: 48px;
+  border-radius: 32px;
+  background: rgba(7, 7, 7, .9);
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: var(--lp-shadow-modal);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  font-family: var(--lp-font-body);
+}
+/* A crisp top highlight along the edge, and a breath of white light inside. */
+.lp-route__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  background: radial-gradient(60% 50% at 50% 72%, rgba(255, 255, 255, .035), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- headline row: the heading alone (owner 2026-11-04: no subline or key button beside it) ---------- */
+.lp-route__head { display: block; }
+.lp-route__h {
+  margin: 0;
+  max-width: 560px;
+  font-family: var(--lp-font-display);
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--lp-ink);
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
+}
+.lp-route__ghost {
+  background: #111;
+  border-color: rgba(255, 255, 255, .09);
+  color: #fff;
+}
+.lp-route__ghost:hover { background: var(--lp-hover-2); }
+
+/* ---------- the two deal cards ---------- */
+.lp-route__deals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 44px;
+}
+.lp-route__deal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 14px 64px 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .025);
+  border: 1px solid rgba(255, 255, 255, .08);
+  color: var(--lp-ink);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.lp-route__deal:hover { background: rgba(255, 255, 255, .055); border-color: rgba(255, 255, 255, .14); }
+.lp-route__deal:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* The deal's label: the one filled accent on the panel, pure white. */
+.lp-route__tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: var(--lp-accent);
+  font: 700 10.5px/1 var(--lp-font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #050505;
+}
+.lp-route__tag--quiet {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .8);
+  font-weight: 600;
+}
+.lp-route__deal-t {
+  font: 500 17px/24px var(--lp-font-body);
+  letter-spacing: -0.012em;
+  color: var(--lp-ink);
+  text-wrap: balance;
+}
+/* A drawn arrow in a hairline circle, top right. */
+.lp-route__arrow {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .1);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 240ms var(--lp-ease);
+}
+.lp-route__arrow::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 17px;
+  width: 13px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, .86);
+}
+.lp-route__arrow::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 13.5px;
+  width: 6.5px;
+  height: 6.5px;
+  border: solid rgba(255, 255, 255, .86);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.lp-route__deal:hover .lp-route__arrow { background: #262626; border-color: rgba(255, 255, 255, .16); transform: translateX(2px); }
+
+/* ---------- the gateway diagram ---------- */
+.lp-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  align-items: stretch;
+  column-gap: 76px;
+  margin-top: 48px;
+  padding: 0;
+}
+.lp-flow :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.lp-flow__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+.lp-flow__wire {
+  fill: none;
+  stroke: rgba(255, 255, 255, .15);
+  stroke-width: 1.25;
+  transition: stroke 500ms ease;
+}
+.lp-flow__wire.is-lit { stroke: rgba(255, 255, 255, .8); transition-duration: 160ms; }
+.lp-flow__pulse {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, .8)) drop-shadow(0 0 9px rgba(255, 255, 255, .35));
+}
+/* The small rings where a wire meets a card, and the two meeting points either side of the gateway. */
+.lp-flow__port {
+  fill: #080808;
+  stroke: rgba(255, 255, 255, .42);
+  stroke-width: 1.5;
+  transition: stroke 500ms ease, fill 500ms ease;
+}
+.lp-flow__port.is-lit { stroke: #fff; fill: #1a1a1a; transition-duration: 160ms; }
+
+.lp-flow__col { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
+/* The cards in each side column are centred on the gateway. */
+.lp-flow__srcs,
+.lp-flow__groups { margin: auto 0; }
+
+/* Left: who calls. */
+.lp-flow__srcs { display: flex; flex-direction: column; gap: 10px; }
+.lp-flow__src {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 18px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  cursor: default;
+  transition: border-color 500ms ease, box-shadow 500ms ease;
+}
+.lp-flow__src.is-lit { border-color: rgba(255, 255, 255, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 10px 34px -16px rgba(255, 255, 255, .4); transition-duration: 160ms; }
+.lp-flow__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #1e1e1e, #121212);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: #fff;
+}
+.lp-flow__badge img { display: block; width: 18px; height: 18px; }
+.lp-flow__badge-logo { display: block; width: 18px; height: 18px; }
+.lp-flow__badge--code { font: 500 12px/1 var(--lp-font-code); letter-spacing: -.04em; color: rgba(255, 255, 255, .9); }
+.lp-flow__src-t { font: 500 15px/20px var(--lp-font-body); color: rgba(255, 255, 255, .94); }
+
+/* Middle: the gateway. */
+.lp-flow__hub {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: 22px 20px 20px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #131313, #0a0a0a);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 6px rgba(255, 255, 255, .02), 0 30px 70px -30px rgba(0, 0, 0, .95);
+  align-self: center;
+  text-align: center;
+  cursor: default;
+}
+.lp-flow__hub::before {
+  content: "";
+  position: absolute;
+  inset: -60px -40px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 60%, transparent);
+  pointer-events: none;
+}
+.lp-flow__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 0 14px;
+  border-radius: var(--lp-r-pill);
+  background: #191919;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 8px 24px -10px rgba(0, 0, 0, .8);
+  margin-bottom: 18px;
+  font: 600 16px/1 var(--lp-font-body);
+  letter-spacing: -.01em;
+  color: #fff;
+}
+.lp-flow__brand img { display: block; width: 22px; height: 22px; }
+.lp-flow__steps { display: flex; flex-direction: column; gap: 8px; }
+.lp-flow__step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--lp-r-pill);
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08);
+  transition: background-color 500ms ease, border-color 500ms ease, box-shadow 500ms ease;
+}
+.lp-flow__step-t { font: 500 14.5px/1 var(--lp-font-body); color: rgba(255, 255, 255, .92); }
+.lp-flow__step.is-lit {
+  background: rgba(255, 255, 255, .09);
+  border-color: rgba(255, 255, 255, .5);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .05), 0 8px 26px -12px rgba(255, 255, 255, .45);
+  transition-duration: 140ms;
+}
+
+/* Right: the makers, by kind. */
+.lp-flow__groups { display: flex; flex-direction: column; gap: 10px; }
+.lp-flow__group {
+  padding: 12px 12px 12px;
+  border-radius: 20px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  cursor: default;
+  transition: border-color 500ms ease, box-shadow 500ms ease;
+}
+.lp-flow__group.is-lit { border-color: rgba(255, 255, 255, .55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 10px 34px -14px rgba(255, 255, 255, .25); transition-duration: 160ms; }
+.lp-flow__group-t {
+  display: block;
+  margin: 0 0 10px 4px;
+  font: 500 13px/18px var(--lp-font-body);
+  color: rgba(255, 255, 255, .82);
+}
+.lp-flow__tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.lp-flow__tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #181818, #111);
+  border: 1px solid rgba(255, 255, 255, .07);
+  color: rgba(255, 255, 255, .84);
+  transition: border-color 500ms ease, background-color 500ms ease, box-shadow 500ms ease, transform 500ms var(--lp-ease);
+}
+.lp-flow__logo { display: block; width: 20px; height: 20px; }
+.lp-flow__tile.is-lit {
+  border-color: #fff;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .14), 0 8px 22px -8px rgba(255, 255, 255, .35);
+  transform: translateY(-1px);
+  transition-duration: 160ms;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1180px) {
+  .lp-route__frame { padding: 40px 32px 32px; }
+  .lp-route__h { font-size: 38px; }
+  .lp-flow { grid-template-columns: 204px minmax(0, 1fr) 270px; column-gap: 52px; }
+}
+
+/* Stacked: humans and agents on top (two across), a short line, the gateway, a short line, the makers. No drawn wires; the
+ * parts light in turn instead. */
+@media (max-width: 1023px) {
+  .lp-route__h { max-width: 640px; }
+  .lp-flow { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 36px; padding: 0; }
+  .lp-flow__wires { display: none; }
+  .lp-flow__srcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 420px; margin: 0 auto; }
+  .lp-flow__groups { margin: 0; }
+  .lp-flow__hub { width: 100%; max-width: 420px; margin: 44px auto; }
+  .lp-flow__hub::after,
+  .lp-flow__col--out::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(rgba(255, 255, 255, .05), rgba(255, 255, 255, .3));
+  }
+  .lp-flow__hub::after { top: -39px; }
+  .lp-flow__col--out::before { top: -38px; }
+  .lp-flow__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lp-flow__tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .lp-route__frame { padding: 24px 14px 16px; border-radius: 24px; }
+  .lp-route__head { padding: 0 4px; }
+  .lp-route__h { font-size: 30px; line-height: 1.15; }
+  .lp-route__deals { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+  .lp-route__deal { gap: 12px; padding: 14px 60px 14px 14px; border-radius: 16px; }
+  .lp-route__deal-t { font-size: 15.5px; line-height: 21px; }
+  .lp-route__arrow { right: 12px; }
+
+  .lp-flow { margin-top: 30px; }
+  .lp-flow__srcs { gap: 8px; }
+  .lp-flow__src { flex-direction: column; gap: 8px; min-height: 0; padding: 14px 8px 12px; border-radius: 16px; }
+  .lp-flow__src-t { font-size: 13.5px; line-height: 17px; }
+  .lp-flow__hub { margin: 40px auto; padding: 18px 14px 14px; border-radius: 24px; }
+  .lp-flow__step { height: 44px; }
+  .lp-flow__groups { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lp-flow__tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-route__deal,
+  .lp-route__arrow,
+  .lp-flow__wire,
+  .lp-flow__port,
+  .lp-flow__src,
+  .lp-flow__step,
+  .lp-flow__group,
+  .lp-flow__tile { transition: none; }
+}
+
+/* V2: the deal card's line rotates the hero's savings (agent.js adds .is-out while it swaps the words) */
+[data-claim-deal] { transition: opacity 260ms var(--lp-ease), filter 260ms var(--lp-ease); }
+[data-claim-deal].is-out { opacity: 0; filter: blur(3px); }
+@media (prefers-reduced-motion: reduce) { [data-claim-deal] { transition: none; } }

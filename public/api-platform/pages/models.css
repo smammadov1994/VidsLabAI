@@ -1,0 +1,440 @@
+/* VidLab API platform: the model market (models.js). Also the shared catalogue pieces (.vlmk-logo, .vlmk-price,
+   .vlmk-save, .vlmk-task) the model page and the pricing page reuse; both load this file too. */
+
+/* ---------- shared: maker logo tile, price, save badge, task chips ---------- */
+.vlmk-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--vla-panel-2);
+  border: 1px solid var(--vla-line);
+  color: var(--vla-ink-2);
+}
+/* Every maker's mark sits in the same tile with the same room around it (the files are drawn for this dark tile; see
+   site/open/companies/SOURCES.md). The neutral model glyph (a maker we hold no mark for) takes the same box. */
+.vlmk-logo img,
+.vlmk-logo svg { display: block; width: 18px; height: 18px; object-fit: contain; }
+.vlmk-logo--sm { width: 28px; height: 28px; }
+.vlmk-logo--lg { width: 44px; height: 44px; border-radius: 12px; }
+.vlmk-logo--card { width: 56px; height: 56px; border-radius: 16px; background: #0a0a0a; border-color: rgba(255, 255, 255, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.vlmk-logo--card img,
+.vlmk-logo--card svg { width: 34px; height: 34px; }
+.vlmk-logo--lg img,
+.vlmk-logo--lg svg { width: 28px; height: 28px; }
+
+/* the row drops plain spaces, so the gap is the spacing: "from" $0.06 "/ second" */
+.vlmk-price { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; min-width: 0; }
+.vlmk-price strong { font-weight: 500; font-size: 15px; color: var(--vla-ink); }
+.vlmk-price__unit { color: var(--vla-ink-2); font-size: 13px; }
+.vlmk-price__market { margin-left: 8px; color: var(--vla-ink-3); font-size: 12.5px; }
+/* A promotion's list price, struck through beside the price charged (models.js wasHtml). */
+.vlmk-was { color: var(--vla-ink-3); font-size: 12.5px; text-decoration: line-through; }
+.vlmk-save {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--vla-r-pill);
+  border: 1px solid rgba(52, 211, 153, .3);
+  color: var(--vla-ok);
+  font: 500 11.5px/1 var(--vla-mono);
+  white-space: nowrap;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.vlmk-tasks { display: flex; flex-wrap: wrap; gap: 6px; }
+.vlmk-task {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vla-line-2);
+  font: 500 10.5px/1 var(--vla-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--vla-ink-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the market (the toolbar, two filter boxes, a card grid) ---------- */
+.vlmk { min-width: 0; container: vlmk / inline-size; }
+.vlmk-head { padding: 4px 0 26px; }
+.vlmk-title { margin: 0; font: 500 clamp(40px, 5.6vw, 64px)/1.02 var(--vla-font-display); letter-spacing: -0.035em; }
+.vlmk-lede { margin: 16px 0 0; max-width: 620px; color: var(--vla-ink-2); font-size: 15.5px; line-height: 1.55; }
+.vlmk-lede__n { color: var(--vla-ink); }
+
+/* the toolbar: type tabs, search, sort, layout */
+.vlmk-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--vla-line);
+  border-radius: var(--vla-r);
+  background: var(--vla-panel);
+}
+.vlmk-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; min-width: 300px; padding: 3px; border-radius: var(--vla-r-sm); background: var(--vla-field); border: 1px solid var(--vla-line); }
+.vlmk-tab { height: 34px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: var(--vla-ink-2); font-weight: 500; transition: background-color 150ms ease, color 150ms ease; }
+.vlmk-tab:hover { background: var(--vla-hover); color: var(--vla-ink); }
+.vlmk-tab[aria-selected="true"],
+.vlmk-tab[aria-selected="true"]:hover { background: #fff; color: #050505; }
+.vlmk-search { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+.vlmk-search svg { position: absolute; left: 14px; width: 16px; height: 16px; color: var(--vla-ink-3); pointer-events: none; }
+.vlmk-search__input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 40px;
+  border-radius: var(--vla-r-pill);
+  border: 1px solid var(--vla-line-2);
+  background: var(--vla-field);
+  color: var(--vla-ink);
+  outline: none;
+}
+.vlmk-search__input:focus { border-color: rgba(255, 255, 255, .35); }
+.vlmk-search__input::-webkit-search-cancel-button { cursor: pointer; }
+.vlmk-bar .vlmk-search__input { height: 42px; border-radius: var(--vla-r-sm); }
+.vlmk-sort { width: 200px; height: 42px; min-height: 42px; padding: 0 12px; border-radius: var(--vla-r-sm); }
+.vlmk-view { display: inline-flex; gap: 2px; padding: 3px; height: 42px; border-radius: var(--vla-r-sm); border: 1px solid var(--vla-line-2); background: var(--vla-field); }
+.vlmk-view__btn { display: inline-grid; place-items: center; width: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--vla-ink-3); transition: background-color 150ms ease, color 150ms ease; }
+.vlmk-view__btn svg { width: 17px; height: 17px; }
+.vlmk-view__btn:hover { background: var(--vla-hover); color: var(--vla-ink); }
+.vlmk-view__btn[aria-pressed="true"] { background: var(--vla-hover-2); color: var(--vla-ink); }
+
+/* Capability and Provider */
+.vlmk-boxes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 14px; margin-top: 14px; }
+.vlmk-box { min-width: 0; padding: 16px; border: 1px solid var(--vla-line); border-radius: var(--vla-r); background: var(--vla-panel); }
+.vlmk-box__head { display: flex; align-items: baseline; gap: 10px; min-height: 28px; margin-bottom: 12px; }
+.vlmk-box__title { margin: 0; font: 500 17px/1.2 var(--vla-font-display); letter-spacing: -0.01em; }
+.vlmk-box__sub { font-size: 13px; color: var(--vla-ink-3); }
+.vlmk-clear { align-self: center; height: 28px; margin-left: auto; padding: 0 10px; border: 0; border-radius: var(--vla-r-pill); background: transparent; color: var(--vla-ink-2); font-size: 13px; }
+.vlmk-clear:hover { background: var(--vla-hover); color: var(--vla-ink); }
+.vlmk-opts { display: grid; gap: 8px; }
+.vlmk-opts--cap { grid-template-columns: minmax(0, 1fr); }
+.vlmk-opts--maker { grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); }
+.vlmk-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--vla-line);
+  border-radius: var(--vla-r-sm);
+  background: var(--vla-field);
+  color: var(--vla-ink-2);
+  text-align: left;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.vlmk-opt:hover { background: var(--vla-hover); border-color: var(--vla-line-2); color: var(--vla-ink); }
+.vlmk-opt[aria-checked="true"] { background: var(--vla-hover); border-color: rgba(255, 255, 255, .42); color: var(--vla-ink); }
+.vlmk-opt.is-empty,
+.vlmk-opt.is-empty:hover { background: var(--vla-field); border-color: var(--vla-line); color: var(--vla-ink-3); cursor: default; }
+.vlmk-opt.is-empty .vlmk-logo { opacity: .45; }
+.vlmk-opt__box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--vla-line-2); background: var(--vla-field); }
+.vlmk-opt[aria-checked="true"] .vlmk-opt__box { background: #fff; border-color: #fff; color: #050505; }
+.vlmk-opt__box svg { width: 11px; height: 11px; }
+.vlmk-opt__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.vlmk-opt__n { flex: none; font-size: 12px; color: var(--vla-ink-3); }
+.vlmk-morebtn { display: none; width: 100%; height: 40px; margin-top: 8px; border: 1px solid var(--vla-line); border-radius: var(--vla-r-sm); background: transparent; color: var(--vla-ink-2); font-weight: 500; }
+.vlmk-morebtn:hover { background: var(--vla-hover); color: var(--vla-ink); }
+
+/* the cards */
+.vlmk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.vlmk-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 250px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0) 46%), var(--vla-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.vlmk-card:hover { border-color: rgba(255, 255, 255, .22); transform: translateY(-2px); }
+.vlmk-card__media { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; overflow: hidden; background: var(--vla-panel-2); border-bottom: 1px solid var(--vla-line); }
+.vlmk-card__ph { position: absolute; inset: 0; display: grid; place-items: center; }
+.vlmk-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 240ms ease; }
+.vlmk-card__media.is-loaded img { opacity: 1; }
+.vlmk-card__media.is-broken img { display: none; }
+.vlmk-card__body { display: flex; flex: 1; flex-direction: column; gap: 14px; min-width: 0; padding: 18px 20px 14px; }
+.vlmk-card__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vlmk-type { flex: none; height: 22px; font-size: 10.5px; }
+.vlmk-card__name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vlmk-card__title { min-width: 0; font: 500 17px/1.25 var(--vla-font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.vlmk-card__price { margin-top: auto; padding-top: 4px; font-size: 14px; }
+.vlmk-card__price strong { font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+.vlmk-card__go { display: flex; flex: none; align-items: center; justify-content: center; height: 46px; margin: 0 14px 14px; border-radius: 13px; background: #fff; color: #050505; font-weight: 500; transition: background-color 150ms ease; }
+.vlmk-card:hover .vlmk-card__go { background: #ececec; }
+.vlmk-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+.vlmk-card__title { font-size: 21px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; }
+.vlmk-card__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+.vlmk-sentinel { height: 1px; }
+.vlmk-sentinel[hidden] { display: none; }
+.vlmk-none { grid-column: 1 / -1; padding: 56px 16px; border: 1px solid var(--vla-line); border-radius: var(--vla-r); background: var(--vla-panel); text-align: center; color: var(--vla-ink-2); }
+.vlmk-none p { margin: 0 0 14px; }
+
+/* the list layout: one row a model */
+.vlmk-grid.is-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.is-list .vlmk-card { display: grid; grid-template-columns: 152px minmax(0, 1fr) 136px; }
+.is-list .vlmk-card__media { aspect-ratio: auto; min-height: 92px; border-bottom: 0; border-right: 1px solid var(--vla-line); }
+.is-list .vlmk-card__body { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 24px; padding: 12px 18px; }
+.is-list .vlmk-card__name { order: -1; }
+.is-list .vlmk-card__price { margin-top: 0; padding-top: 0; text-align: right; }
+.is-list .vlmk-card__go { height: auto; margin: 10px; }
+.is-list .vlmk-card { min-height: 0; }
+.is-list .vlmk-card:hover { transform: none; }
+.is-list .vlmk-logo--card { width: 40px; height: 40px; border-radius: 12px; }
+.is-list .vlmk-logo--card img,
+.is-list .vlmk-logo--card svg { width: 24px; height: 24px; }
+
+/* width of the page column (not the window: the side menu takes some) */
+/* the market while its catalogue is on its way: the same boxes in grey (models.js render) */
+.vlmk--skel .vlmk-tab { display: inline-flex; align-items: center; justify-content: center; }
+.vlmk--skel .vlmk-search__input,
+.vlmk--skel .vlmk-sort { display: block; }
+.vlmk--skel .vlmk-view { width: 76px; }
+.vlmk-sk { display: block; border-radius: 7px; background: rgba(255, 255, 255, .055); animation: vlmk-pulse 1.4s ease-in-out infinite; }
+.vlmk-lede__n .vlmk-sk--n { display: inline-block; width: 2.2em; height: .9em; vertical-align: -1px; }
+.vlmk-opt--skel,
+.vlmk-opt--skel:hover { background: var(--vla-field); border-color: var(--vla-line); cursor: default; }
+.vlmk-sk--opt { width: 62%; height: 10px; }
+.vlmk-card--skel,
+.vlmk-card--skel:hover { min-height: 268px; transform: none; border-color: rgba(255, 255, 255, .08); }
+.vlmk-card--skel .vlmk-card__body { gap: 16px; }
+.vlmk-sk--chip { width: 54px; height: 22px; }
+.vlmk-sk--name { width: 70%; height: 22px; margin-top: 30px; }
+.vlmk-sk--price { width: 52%; height: 18px; margin-top: auto; }
+.vlmk-card__go.vlmk-sk-go { background: rgba(255, 255, 255, .06); }
+@keyframes vlmk-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .vlmk-sk { animation: none; } }
+@container vlmk (max-width: 559px) {
+  .vlmk-opts--cap .vlmk-opt--skel { width: 146px; }
+  .vlmk-opts--maker .vlmk-opt--skel { width: 150px; }
+  .vlmk-morebtn--skel { display: inline-flex; align-items: center; color: var(--vla-ink-3); }
+  .vlmk-opts--maker .vlmk-opt--skel:nth-child(n + 7) { display: none; }
+  .vlmk-card--skel { min-height: 250px; }
+}
+
+@container vlmk (max-width: 1039px) {
+  .vlmk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container vlmk (max-width: 760px) {
+  .vlmk-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .vlmk-tabs,
+  .vlmk-search { grid-column: 1 / -1; }
+  .vlmk-tabs { min-width: 0; }
+  .vlmk-sort { width: 100%; }
+}
+@container vlmk (max-width: 799px) {
+  .vlmk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container vlmk (max-width: 559px) {
+  .vlmk-head { padding-bottom: 20px; }
+  .vlmk-boxes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .vlmk-box { padding: 14px; }
+  .vlmk-box__head { min-height: 24px; margin-bottom: 10px; }
+  /* the choices wrap like chips, so the boxes stay short */
+  .vlmk-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vlmk-opt { flex: 0 1 auto; max-width: 100%; min-height: 38px; padding: 0 10px; gap: 8px; }
+  .vlmk-opt__label { flex: 0 1 auto; }
+  .vlmk-opts--maker:not(.is-open) .vlmk-opt:nth-child(n + 7):not([aria-checked="true"]) { display: none; }
+  .vlmk-morebtn { display: block; width: auto; height: 34px; margin-top: 10px; padding: 0 14px; }
+  .is-list .vlmk-card { grid-template-columns: 104px minmax(0, 1fr); }
+  .is-list .vlmk-card__body { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 12px 14px; }
+  .is-list .vlmk-card__price { text-align: left; }
+  .is-list .vlmk-card__go { grid-column: 1 / -1; height: 40px; }
+}
+@container vlmk (max-width: 479px) {
+  .vlmk-grid:not(.is-list) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vlmk-card__media img { transition: none; }
+}
+
+
+/* the app's model list (owner 2026-11-07): rows, no pictures */
+.vlml { display: grid; gap: 14px; }
+.vlml-head .vla-h1 { margin: 0; }
+.vlml-bar { display: flex; gap: 10px; }
+.vlml-search { display: flex; flex: 1; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1px solid var(--vla-line); border-radius: 10px; background: var(--vla-panel); color: var(--vla-ink-3); }
+.vlml-search svg { width: 16px; height: 16px; flex: none; }
+.vlml-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--vla-ink); font: 400 14px/1 var(--vla-font); outline: none; }
+.vlml-search:focus-within { border-color: var(--vla-line-2); }
+.vlml-sel { min-width: 170px; height: 40px; }
+.vlml-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--vla-line); overflow-x: auto; scrollbar-width: none; }
+.vlml-tab { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--vla-ink-3); font: 500 14px/1 var(--vla-font); white-space: nowrap; cursor: pointer; }
+.vlml-tab:hover { color: var(--vla-ink); }
+.vlml-tab[aria-selected="true"] { color: var(--vla-ink); border-bottom-color: var(--vla-ink); }
+.vlml-tab__n { color: var(--vla-ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.vlml-list { display: grid; gap: 10px; }
+.vlml-row { display: grid; gap: 8px; padding: 16px 18px; border: 1px solid var(--vla-line); border-radius: 14px; background: var(--vla-panel); cursor: pointer; outline: none; }
+.vlml-row:hover { border-color: var(--vla-line-2); background: #121316; }
+.vlml-row:focus-visible { box-shadow: 0 0 0 2px rgba(255, 255, 255, .45); }
+.vlml-row__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.vlml-mark { display: grid; place-items: center; flex: none; }
+.vlml-name { margin: 0; font: 600 16px/1.25 var(--vla-font); color: var(--vla-ink); }
+.vlml-maker { color: var(--vla-ink-2); font-weight: 500; }
+.vlml-kind, .vlml-badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 6px; background: rgba(255, 255, 255, .06); color: var(--vla-ink-2); font-size: 12px; white-space: nowrap; }
+.vlml-try { margin-left: auto; white-space: nowrap; }
+.vlml-desc { display: -webkit-box; margin: 0; overflow: hidden; color: var(--vla-ink-2); font-size: 14px; line-height: 1.5; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.vlml-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; color: var(--vla-ink-3); font-size: 13px; }
+.vlml-meta > span:not(.vlmk-save) + span::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 10px; vertical-align: -1px; background: var(--vla-line-2); }
+.vlml-meta b { color: var(--vla-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.vlml-meta .vlmk-save { margin-left: 10px; }
+@media (max-width: 640px) {
+  .vlml-bar { flex-wrap: wrap; }
+  .vlml-search { flex-basis: 100%; }
+  .vlml-sel { flex: 1; min-width: 0; }
+  .vlml-try { margin-left: 0; }
+  .vlml-row__top .vlml-name { flex-basis: calc(100% - 40px); }
+}
+.vlml-bar .vlml-sel { flex: 0 0 190px; width: 190px; min-width: 0; }
+.vlml-meta > .vlmk-save::before { content: none !important; }
+.vlml-meta > span + span:not(.vlmk-save)::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 10px; vertical-align: -1px; background: var(--vla-line-2); }
+/* "Try this model": top right of the row on a wide screen, last in the card on a phone */
+.vlml-row { position: relative; }
+.vlml-row__top { padding-right: 150px; }
+.vlml-try { position: absolute; top: 14px; right: 16px; margin: 0; }
+@media (max-width: 640px) {
+  .vlml-bar .vlml-sel { flex: 1 1 0; width: auto; }
+  .vlml-row__top { padding-right: 0; }
+  .vlml-try { position: static; justify-self: start; margin-top: 2px; }
+}
+
+/* "Try this model": the white button, bigger, at the bottom right of its row (owner 2026-11-07) */
+.vlml-row__top { padding-right: 0; }
+.vlml-meta { padding-right: 170px; min-height: 40px; }
+.vlml-try { position: absolute; top: auto; bottom: 16px; right: 18px; height: 40px; padding: 0 18px; border-radius: 10px; font-size: 14px; }
+@media (max-width: 640px) {
+  .vlml-meta { padding-right: 0; min-height: 0; }
+  .vlml-try { position: static; justify-self: stretch; margin-top: 4px; }
+}
+
+/* ---- the in-app model table (owner 2026-11-08, from a reference catalogue table) ---- */
+.vlml--t { display: grid; gap: 18px; }
+.vlml--t .vlml-head .vla-h1 { margin: 0; }
+.vlml--t .vlml-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.vlml--t .vlml-search { flex: 1 1 320px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--vla-panel); color: var(--vla-ink-3); }
+.vlml--t .vlml-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--vla-ink); font: 400 14px/1 var(--vla-font); outline: none; }
+.vlml-seg { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--vla-panel); }
+.vlml--t .vlml-tab { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--vla-ink-2); font: 500 13.5px/1 var(--vla-font); cursor: pointer; box-shadow: none; }
+.vlml--t .vlml-tab:hover { color: var(--vla-ink); }
+.vlml--t .vlml-tab[aria-selected="true"] { background: var(--vla-ink); color: #000; }
+.vlml-more { position: relative; }
+.vlml-morebtn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--vla-panel); color: var(--vla-ink-2); font: 500 13.5px/1 var(--vla-font); cursor: pointer; }
+.vlml-morebtn:hover, .vlml-morebtn[aria-expanded="true"] { color: var(--vla-ink); background: #15161a; }
+.vlml-dot { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--vla-ink); }
+.vlml-dot[hidden] { display: none; }
+.vlml-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; display: grid; gap: 6px; width: 260px; padding: 14px; border-radius: 14px; background: #222327; box-shadow: 0 18px 44px rgba(0, 0, 0, .55); }
+.vlml-pop[hidden] { display: none; }
+.vlml-pop__k { margin-top: 4px; color: var(--vla-ink-3); font-size: 12px; }
+.vlml-pop .vlml-sel { width: 100%; }
+.vlml-table { overflow: hidden; border-radius: 16px; background: var(--vla-panel); }
+.vlml-thead, .vlml-tr { display: grid; grid-template-columns: minmax(220px, 2.4fr) minmax(170px, 1.7fr) minmax(90px, .9fr) minmax(150px, 1.3fr) 96px; align-items: center; gap: 14px; padding: 0 20px; }
+.vlml-thead { height: 52px; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06); }
+.vlml-th { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; color: var(--vla-ink-2); font: 500 13px/1 var(--vla-font); text-align: left; }
+button.vlml-th { cursor: pointer; }
+button.vlml-th:hover { color: var(--vla-ink); }
+.vlml-sortic { opacity: .45; }
+.vlml-th[data-dir="asc"] .vlml-sortic, .vlml-th[data-dir="desc"] .vlml-sortic { opacity: 1; color: var(--vla-ink); }
+.vlml-th[data-dir="asc"] .vlml-sortic path { d: path("m8 9 4-4 4 4"); }
+.vlml-th[data-dir="desc"] .vlml-sortic path { d: path("M8 15l4 4 4-4"); }
+.vlml--t .vlml-list { display: block; }
+.vlml-tr { min-height: 72px; padding-top: 12px; padding-bottom: 12px; cursor: pointer; outline: none; transition: background 120ms ease; }
+.vlml-tr + .vlml-tr { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.vlml-tr:hover, .vlml-tr:focus-visible { background: rgba(255, 255, 255, .03); }
+.vlml-td { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.vlml-td--model { gap: 14px; }
+.vlml-tile { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: #1b1c20; }
+.vlml-who { display: grid; gap: 3px; min-width: 0; }
+.vlml-name { overflow: hidden; color: var(--vla-ink); font: 500 15px/1.25 var(--vla-font); text-overflow: ellipsis; white-space: nowrap; }
+.vlml-maker { color: var(--vla-ink-3); font-size: 13px; }
+.vlml-td--in { flex-wrap: wrap; gap: 6px; }
+.vlml-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px; background: #1b1c20; color: var(--vla-ink-2); font-size: 12px; }
+.vlml-chip svg { color: var(--vla-ink-3); }
+.vlml-td--out { gap: 7px; color: var(--vla-ink); font-size: 14px; }
+.vlml-td--out svg { color: var(--vla-ink-2); }
+.vlml-td--price { flex-wrap: wrap; gap: 4px 8px; }
+.vlml-price { color: var(--vla-ink); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vlml-price b { font-weight: 600; }
+/* The row is inline text (the card is a flex row with a gap): the struck list price keeps the card's 5px from the price charged. */
+.vlml-price .vlmk-was { margin-right: 5px; }
+.vlml-u { color: var(--vla-ink-3); font-weight: 400; }
+.vlml--t .vlmk-save { font-size: 11.5px; }
+.vlml-td--go { justify-content: flex-end; }
+.vlml-try { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 9px; background: #1b1c20; color: var(--vla-ink); font: 500 13px/1 var(--vla-font); text-decoration: none; white-space: nowrap; transition: background 120ms ease; }
+.vlml-tr:hover .vlml-try, .vlml-try:hover, .vlml-try:focus-visible { background: #26272c; outline: none; }
+.vlml--t .vlmk-none { padding: 40px 20px; text-align: center; color: var(--vla-ink-3); }
+@media (max-width: 1100px) {
+  .vlml-thead, .vlml-tr { grid-template-columns: minmax(200px, 2fr) minmax(150px, 1.6fr) minmax(130px, 1.2fr) 90px; }
+  .vlml-thead > :nth-child(3), .vlml-td--out { display: none; }
+}
+@media (max-width: 760px) {
+  .vlml--t .vlml-bar { gap: 8px; }
+  .vlml--t .vlml-search { flex-basis: 100%; }
+  .vlml-seg { flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .vlml-seg::-webkit-scrollbar { display: none; }
+  .vlml--t .vlml-tab { flex: none; padding: 0 12px; }
+  .vlml-thead { display: none; }
+  .vlml-table { background: transparent; overflow: visible; }
+  .vlml-tr { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; margin-bottom: 10px; padding: 14px 16px; border-radius: 14px; background: var(--vla-panel); box-shadow: none; }
+  .vlml-tr + .vlml-tr { box-shadow: none; }
+  .vlml-td--model { grid-column: 1 / -1; }
+  .vlml-td--in { grid-column: 1 / -1; }
+  .vlml-td--out { display: none; }
+  .vlml-td--price { grid-column: 1; }
+  .vlml-td--go { grid-column: 2; }
+}
+/* the old list's pinned button (absolute, bottom right) does not apply inside the table */
+.vlml--t .vlml-try { position: static; inset: auto; margin: 0; }
+
+/* The model preview (models.js openModel), in the app too since there is no page per model (owner 2026-11-13); the same
+ * rules as the public site's (public-v4.css). */
+body.vla .vlmk-pop-dlg.vla-dialog { width: min(720px, calc(100vw - 32px)); border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; background: #0e0f11; }
+body.vla .vlmk-pop-dlg .vla-dialog__box { padding: 0; }
+body.vla .vlmk-pop__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #141518; }
+body.vla .vlmk-pop__media video, body.vla .vlmk-pop__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+body.vla .vlmk-pop__body { padding: 24px 28px 28px; }
+body.vla .vlmk-pop__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+body.vla .vlmk-pop__name { margin: 0; color: #fff; font: 500 28px/1.15 var(--lp-font-body, inherit); letter-spacing: -0.02em; }
+body.vla .vlmk-pop__maker { margin: 6px 0 0; color: #a3a4a8; font-size: 14px; }
+body.vla .vlmk-pop__x { display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; background: transparent; color: #fff; cursor: pointer; }
+body.vla .vlmk-pop__x:hover { background: rgba(255, 255, 255, .08); }
+body.vla .vlmk-pop__desc { margin: 16px 0 0; color: #c4c5c8; font-size: 15.5px; line-height: 1.6; }
+.vlmk-pop__rates { margin-top: 20px; overflow-x: auto; }
+.vlmk-pop__rates caption { margin-bottom: 8px; text-align: left; font-weight: 600; }
+.vlmk-pop__rates .vla-table th,
+.vlmk-pop__rates .vla-table td { padding: 8px; }
+.vlmk-pop__rates .vla-table th:first-child { padding-left: 0; }
+.vlmk-pop__rates .vla-table tbody th { text-transform: none; letter-spacing: normal; }
+body.vla .vlmk-pop__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .08); }
+body.vla .vlmk-pop__price { font-size: 14px; }
+body.vla .vlmk-pop__price strong { font-size: 24px; font-weight: 500; }
+body.vla .vlmk-pop__cta.vla-btn { height: 46px; padding: 0 20px; border-radius: 8px; font-size: 15px; }
+body.vla .vlmk-pop__price { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+body.vla .vlmk-pop-dlg .vlmk-pop__name { font: 500 26px/1.2 var(--vla-font-display); letter-spacing: -0.02em; color: #fff; }
+
+/* The model preview's close button in the top right corner, and its two buttons (owner 2026-11-13). Scoped to the
+ * pop-up, so the public site's and the app's look the same. */
+.vlmk-pop-dlg .vlmk-pop { position: relative; }
+.vlmk-pop-dlg .vlmk-pop__x { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: rgba(10, 10, 10, .55); color: #fff; cursor: pointer; }
+.vlmk-pop-dlg .vlmk-pop__x:hover { background: rgba(10, 10, 10, .8); }
+.vlmk-pop-dlg .vlmk-pop__x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.vlmk-pop-dlg .vlmk-pop__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+body .vlmk-pop-dlg .vlmk-pop__btn { height: 44px; padding: 0 18px; border-radius: 10px; font-size: 14.5px; font-weight: 500; justify-content: center; gap: 6px; }
+body .vlmk-pop-dlg .vlmk-pop__btn:not(.vla-btn--primary) { border: 1px solid rgba(255, 255, 255, .14); background: #16171a; color: #fff; }
+body .vlmk-pop-dlg .vlmk-pop__btn:not(.vla-btn--primary):hover { border-color: rgba(255, 255, 255, .26); background: #1d1e22; }
+body .vlmk-pop-dlg .vlmk-pop__btn svg { color: #34d399; }
+@media (max-width: 560px) {
+  .vlmk-pop-dlg .vlmk-pop__btns { width: 100%; }
+  body .vlmk-pop-dlg .vlmk-pop__btn { flex: 1; }
+}
