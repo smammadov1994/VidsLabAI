@@ -5,10 +5,6 @@ import { MODELS, catalogView, modelMetadata, pageModel } from "@/lib/catalog-dat
 
 type Params = { vendor: string; model: string };
 
-// The model decides the whole page (404, the redirect to its own maker, the frame's data-server-page), so there is no
-// model-independent shell to share between links; every listed model is prerendered anyway.
-export const instant = false;
-
 /** Every model with a public page (text models have none: their address 404s, as on the live site). */
 export function generateStaticParams(): Params[] {
   return MODELS.filter((m) => m.kind !== "text").map((m) => ({ vendor: m.company?.slug || "", model: m.id }));

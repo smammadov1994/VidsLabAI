@@ -42,11 +42,18 @@ const rewrite = {
         .replace(/url\((&quot;|&#x27;|['"]?)(\/(?!\/)[^)'"&]*)/g, (_, q, u) => `url(${q}${withBase(u)}`)
         // inline RSC payload: \"href\":\"/x\"
         .replace(new RegExp(`(\\\\"(?:${ATTRS}|srcSet)\\\\":\\\\")(/[^\\\\"]*)`, "g"), (_, a, u) => a + withBase(u))
+        // inline RSC preload hints, which React turns into requests: :HL[\"/landing/x.css\",\"style\"]
+        .replace(/(:HL\[\\")(\/[^\\"]*)/g, (_, a, u) => a + withBase(u))
+        // srcset lists in the inline payload: \"srcSet\":\"/a.png 1x, /b.png 2x\" (and imageSrcSet in hints)
+        .replace(/(\\"(?:srcSet|imageSrcSet)\\":\\")([^\\"]*)/g, (_, a, v) => a + srcset(v))
     );
   },
   txt(s) {
-    // RSC payload files used by client navigation: "href":"/x"
-    return s.replace(new RegExp(`("(?:${ATTRS}|srcSet)":")(/[^"]*)`, "g"), (_, a, u) => a + withBase(u));
+    // RSC payload files used by client navigation: "href":"/x", and preload hints :HL["/x.css","style"]
+    return s
+      .replace(new RegExp(`("(?:${ATTRS}|srcSet)":")(/[^"]*)`, "g"), (_, a, u) => a + withBase(u))
+      .replace(/(:HL\[")(\/[^"]*)/g, (_, a, u) => a + withBase(u))
+      .replace(/("(?:srcSet|imageSrcSet)":")([^"]*)/g, (_, a, v) => a + srcset(v));
   },
   css(s) {
     return s

@@ -6,6 +6,7 @@ import { authHandlers, type AuthError } from "./auth-handlers";
 import { EyeIcon, GoogleMark } from "./icons";
 import { ThinkingMark } from "./thinking-mark";
 import { TOO_MANY } from "./sign-in-messages";
+import { withBase } from "@/lib/base-path";
 
 /*
  * The sign-in card's screens (live: auth/sign-in.js signInScreen, linkSentScreen, checkEmailScreen, forgotScreen,
@@ -96,7 +97,7 @@ function TermsLinks() {
   );
 }
 
-const goTo = (path: string | undefined) => location.replace(path && /^\/(?!\/)/.test(path) && !path.startsWith("/sign-in") ? path : "/home");
+const goTo = (path: string | undefined) => location.replace(withBase(path && /^\/(?!\/)/.test(path) && !path.startsWith("/sign-in") ? path : "/home"));
 
 /* ------------------------------------------------------------------------------------------------ the one page */
 

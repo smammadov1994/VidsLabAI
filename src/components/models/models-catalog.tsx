@@ -7,6 +7,7 @@ import { SearchIcon } from "./icons";
 import { ModelCard } from "./model-card";
 import { ModelDialog } from "./model-dialog";
 import { SortSelect } from "./sort-select";
+import { withBase } from "@/lib/base-path";
 
 const TAB_KEY = "vidslab_models_tab";
 const store = {
@@ -115,8 +116,8 @@ export function ModelsCatalog({ view, modelId }: { view: CatalogView; modelId?: 
     if (!o) return;
     // A model page's preview closes to the market by loading it afresh, as the live page does (location.replace); a
     // client navigation would also leave the model page's tree mounted, hidden, beside the new one.
-    if (o.back) location.replace(o.back);
-    else if (location.pathname === o.detail) history.replaceState(history.state, "", o.list);
+    if (o.back) location.replace(withBase(o.back));
+    else if (location.pathname === withBase(o.detail)) history.replaceState(history.state, "", o.list);
   }
 
   // First paint in the browser: the address (and the remembered tab) decide the state, before anything shows.
