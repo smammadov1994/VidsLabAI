@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 /** The front page FAQ, as served. The first item is open on load. */
 export const HOME_FAQ: { q: string; a: ReactNode; open?: boolean }[] = [
   {
-    q: "What is VidLab?",
+    q: "What is VidsLab?",
     open: true,
     a: "One API key for every top video, image and audio model. Each model is at the lowest price. You pay the listed price per second or per image; a run a backup has to finish can cost more, never more than was held when it started. Your agent can also call our ready-made ad formats.",
   },
@@ -30,11 +30,11 @@ export const HOME_FAQ: { q: string; a: ReactNode; open?: boolean }[] = [
     ),
   },
   {
-    q: "Can my agent use VidLab?",
+    q: "Can my agent use VidsLab?",
     a: (
       <>
-        {"Yes. Give Claude Code, Cursor, Codex or any agent your API key and the VidLab agent skill: it calls the API for you. See the "}
-        <a href="https://docs.vidlab.ai/agent-skill" target="_blank" rel="noopener" data-docs-site="">
+        {"Yes. Give Claude Code, Cursor, Codex or any agent your API key and the VidsLab agent skill: it calls the API for you. See the "}
+        <a href="https://docs.vidslab.ai/agent-skill" target="_blank" rel="noopener" data-docs-site="">
           agent docs
         </a>
         .

@@ -6,7 +6,7 @@ export const metadata = {
     "title": "Cheapest GPT Image 2.5 Sunburst API — from $0.02/image",
     "description": "GPT Image 2.5 Sunburst API from $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. Pay per image, failed generations free.",
     "path": "/cheap/gpt-image-2.5-sunburst",
-    "ogTitle": "VidLab: Cheapest GPT Image 2.5 Sunburst API — from $0.02/image",
+    "ogTitle": "VidsLab: Cheapest GPT Image 2.5 Sunburst API — from $0.02/image",
     "ogDescription": "GPT Image 2.5 Sunburst API from $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. Pay per image, failed generations free.",
     "robots": "noindex,follow"
   }),
@@ -29,11 +29,11 @@ export default function CheapGptImage25SunburstPage() {
             </nav>
             <h1 className="vls-h1">Cheapest GPT Image 2.5 Sunburst API</h1>
             <p className="vls-lead">
-              GPT Image 2.5 Sunburst on VidLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. That is 90% under the highest listed rate at 1K (Fal, $0.2107, checked 2 Nov 2026).
+              GPT Image 2.5 Sunburst on VidsLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. That is 90% under the highest listed rate at 1K (Fal, $0.2107, checked 2 Nov 2026).
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -45,7 +45,7 @@ export default function CheapGptImage25SunburstPage() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-panel vls-quote">
-              <p className="vls-quote__k">GPT Image 2.5 Sunburst on VidLab, from</p>
+              <p className="vls-quote__k">GPT Image 2.5 Sunburst on VidsLab, from</p>
               <span className="vls-big">
                 $0.02
                 <small>/image</small>
@@ -69,7 +69,7 @@ export default function CheapGptImage25SunburstPage() {
                 <p className="vls-quote__k">At 1K, per image</p>
                 <ul className="vls-meters">
                   <li className="is-us">
-                    <span className="vls-meters__name">VidLab</span>
+                    <span className="vls-meters__name">VidsLab</span>
                     <meter min="0" max="0.21072" value="0.02" aria-hidden="true" />
                     <span className="vls-meters__usd">$0.02/image</span>
                   </li>
@@ -108,7 +108,7 @@ export default function CheapGptImage25SunburstPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -142,7 +142,7 @@ export default function CheapGptImage25SunburstPage() {
           <div className="vls-sec__head">
             <h2 className="vls-h2">Call it from your code</h2>
             <p className="vls-sub">
-              {"Getting a price is free and needs no key. Running it uses your VidLab key. The model id is "}
+              {"Getting a price is free and needs no key. Running it uses your VidsLab key. The model id is "}
               <code>gpt-image-2.5-sunburst</code>
               .
             </p>
@@ -158,7 +158,7 @@ export default function CheapGptImage25SunburstPage() {
             </div>
             <pre>
               <code>
-                {"curl -s https://vidlab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"gpt-image-2.5-sunburst\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"1k\",\"aspect_ratio\":\"9:16\"}}'\n\ncurl -s https://vidlab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"gpt-image-2.5-sunburst\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"1k\",\"aspect_ratio\":\"9:16\"}}'"}
+                {"curl -s https://vidslab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"gpt-image-2.5-sunburst\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"1k\",\"aspect_ratio\":\"9:16\"}}'\n\ncurl -s https://vidslab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDSLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"gpt-image-2.5-sunburst\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"1k\",\"aspect_ratio\":\"9:16\"}}'"}
               </code>
             </pre>
           </div>
@@ -181,11 +181,11 @@ export default function CheapGptImage25SunburstPage() {
             <div className="vls-qa">
               <h3>How much does the GPT Image 2.5 Sunburst API cost?</h3>
               <p>
-                GPT Image 2.5 Sunburst on VidLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                GPT Image 2.5 Sunburst on VidsLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
             <div className="vls-qa">
-              <h3>How does VidLab's GPT Image 2.5 Sunburst price compare?</h3>
+              <h3>How does VidsLab's GPT Image 2.5 Sunburst price compare?</h3>
               <p>That is 90% under the highest listed rate at 1K (Fal, $0.2107, checked 2 Nov 2026).</p>
             </div>
             <div className="vls-qa">
@@ -197,7 +197,7 @@ export default function CheapGptImage25SunburstPage() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function CheapGptImage25SunburstPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

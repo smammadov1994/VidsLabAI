@@ -1,5 +1,5 @@
-Contact: mailto:support@vidlab.ai
+Contact: mailto:support@vidslab.ai
 Expires: 2027-10-04T21:08:01Z
 Preferred-Languages: en
-Canonical: https://vidlab.ai/.well-known/security.txt
-Policy: https://vidlab.ai/security
+Canonical: https://vidslab.ai/.well-known/security.txt
+Policy: https://vidslab.ai/security

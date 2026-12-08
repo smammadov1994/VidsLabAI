@@ -58,7 +58,7 @@ export function CopyPrompt() {
 
   return (
     <>
-      <button type="button" className="vlpr-cp" data-copy-prompt="add" aria-label="Copy a prompt that sets up your agent with VidLab" hidden={copied} onClick={copy}>
+      <button type="button" className="vlpr-cp" data-copy-prompt="add" aria-label="Copy a prompt that sets up your agent with VidsLab" hidden={copied} onClick={copy}>
         <span className="vlpr-cp__icons" aria-hidden="true">
           {AGENTS.map((a) => (
             <img key={a} src={`/landing/media/agent-${a}.png`} alt="" width="28" height="28" decoding="async" draggable={false} />
@@ -84,7 +84,7 @@ export function CopyPrompt() {
             <a ref={link} className="vla-link" href={SIGN_UP}>
               Sign up
             </a>
-            {" to get your API key for VIDLAB_API_KEY."}
+            {" to get your API key for VIDSLAB_API_KEY."}
           </>
         ) : null}
       </p>

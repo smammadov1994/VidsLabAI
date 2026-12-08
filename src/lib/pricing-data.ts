@@ -9,7 +9,7 @@ import cmpSeedreamPro from "@/data/compare/seedream-5.0-pro.json";
 import { CALC, HEADLINE, calcModels, compareRows, groupOf, offerOf, type CatalogModel, type CompareFile } from "@/lib/pricing";
 
 /*
- * The live page asks GET /api/vidlab-api/compare/<id> for the calculator's and the headline models; these are the saved
+ * The live page asks GET /api/vidslab-api/compare/<id> for the calculator's and the headline models; these are the saved
  * answers (src/data/compare). A model without a file reads as the live 404 does: no comparison.
  */
 const COMPARE: Record<string, CompareFile> = {

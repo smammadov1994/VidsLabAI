@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-Seedance 2.5 on VidLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p.
+Seedance 2.5 on VidsLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p.
 That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to video
 
-| Setting | VidLab | Higgsfield | Fal | Kie | Sunra | Sume |
+| Setting | VidsLab | Higgsfield | Fal | Kie | Sunra | Sume |
 | --- | --- | --- | --- | --- | --- | --- |
 | 480p | $0.09 | $0.147 | $0.2205 | $0.14 | $0.1028 | $0.1028 |
 | 720p | $0.21 | $0.343 | $0.473 | $0.315 | $0.231 | $0.2312 |
@@ -23,7 +23,7 @@ That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 20
 
 ### Reference video
 
-| Setting | VidLab | Higgsfield | Kie |
+| Setting | VidsLab | Higgsfield | Kie |
 | --- | --- | --- | --- |
 | 480p | $0.059 | $0.147 | $0.085 |
 | 720p | $0.15 | $0.343 | $0.19 |
@@ -44,7 +44,7 @@ That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 20
 
 Billed on output plus reference video seconds. Pass extra.video_seconds on POST /v1/estimate for an exact quote; omit video (images only) to pay for output seconds only.
 
-| Setting | VidLab |
+| Setting | VidsLab |
 | --- | --- |
 | 480p, reference video | $0.059 per second |
 | 720p, reference video | $0.15 per second |
@@ -53,21 +53,21 @@ Billed on output plus reference video seconds. Pass extra.video_seconds on POST 
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"seedance-2.5","input":{"prompt":"A product on a table","resolution":"480p","duration":4,"aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"seedance-2.5","input":{"prompt":"A product on a table","resolution":"480p","duration":4,"aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Seedance 2.5 API cost?
 
-Seedance 2.5 on VidLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Seedance 2.5 on VidsLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Seedance 2.5 price compare?
+### How does VidsLab's Seedance 2.5 price compare?
 
 That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 2026).
 
@@ -77,4 +77,4 @@ Send POST /v1/estimate with the model id seedance-2.5 to price a request before 
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

@@ -75,7 +75,7 @@ export function PriceRow({ m }: { m: CatalogModel }) {
         </a>
       </td>
       <td className="vlpr-maker" data-label="Maker">
-        {(m.company && m.company.name) || "VidLab"}
+        {(m.company && m.company.name) || "VidsLab"}
       </td>
       <td className="vlpr-unit" data-label="Unit">
         {`per ${unitOf(m).short}`}

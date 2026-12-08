@@ -2,7 +2,7 @@
  * landing · the API pricing panel on the dark band (partials/demo.html, routing.js). Builds on tokens.css, base.css
  * (.lp-btn) and the band itself in hero.css (.lp-show). Class prefix: .lp-route.
  * One deep black panel on the band of rings and white light: the headline and buttons, the gateway diagram (.lp-flow:
- * your app -> VidLab -> the model makers), then two deal cards. Quiet surfaces and hairlines; the accent is white and
+ * your app -> VidsLab -> the model makers), then two deal cards. Quiet surfaces and hairlines; the accent is white and
  * shows only on the deal tag, small dots and the light that travels through the diagram.
  * No inline styles anywhere (CSP): routing.js sets geometry as SVG attributes.
  */

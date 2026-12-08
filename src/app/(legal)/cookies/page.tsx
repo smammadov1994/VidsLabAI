@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Cookie Notice · VidLab",
-  "description": "The only cookies and browser storage VidLab sets, and why.",
+  "title": "Cookie Notice · VidsLab",
+  "description": "The only cookies and browser storage VidsLab sets, and why.",
   "path": "/cookies",
-  "ogTitle": "VidLab: Cookie Notice",
-  "ogDescription": "The only cookies and browser storage VidLab sets, and why.",
+  "ogTitle": "VidsLab: Cookie Notice",
+  "ogDescription": "The only cookies and browser storage VidsLab sets, and why.",
   "robots": "index, follow"
 });
 
@@ -40,7 +40,7 @@ export default function CookiesPage() {
                     <code>__Secure-cs.session_token</code>
                     {" on the live site)"}
                   </td>
-                  <td>Keeps you signed in. It is HttpOnly, so scripts on the page cannot read it, and it is sent only to vidlab.ai</td>
+                  <td>Keeps you signed in. It is HttpOnly, so scripts on the page cannot read it, and it is sent only to vidslab.ai</td>
                   <td>Until you sign out or the session expires</td>
                 </tr>
                 <tr>
@@ -50,7 +50,7 @@ export default function CookiesPage() {
                   <td>
                     Remembers how you first reached us: the site that linked to us (its name, not the page), the first page you opened here, the campaign labels in the link (
                     <code>utm_</code>
-                    {" fields) and whether the link came from an ad, without the ad click's id. It holds no identifier and no IP address, is HttpOnly and is sent only to vidlab.ai. It is copied to your account if you sign up, so we know which channels bring people here"}
+                    {" fields) and whether the link came from an ad, without the ad click's id. It holds no identifier and no IP address, is HttpOnly and is sent only to vidslab.ai. It is copied to your account if you sign up, so we know which channels bring people here"}
                   </td>
                   <td>30 days</td>
                 </tr>
@@ -126,7 +126,7 @@ export default function CookiesPage() {
           </p>
           <h2 id="questions">Questions</h2>
           <p>
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
           </p>
         </article>
       </main>

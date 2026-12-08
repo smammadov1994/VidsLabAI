@@ -1,9 +1,9 @@
-/* landing-1101: the end of the front page: S8 Made with VidLab, S9 plans teaser, the "at scale" section, S10 FAQ, S11
+/* landing-1101: the end of the front page: S8 Made with VidsLab, S9 plans teaser, the "at scale" section, S10 FAQ, S11
  * the closing card, S12 the footer. Builds on the lower-page helpers in base.css (.lp-sec, .lp-wrap, .lp-intro, .lp-panel, .lp-cap, .lp-seg) and
  * the --lp-* tokens; nothing here redefines them. No icons: checks, dots and the plus/minus are drawn in CSS. Primary
  * buttons stay pure white. */
 
-/* ------------------------------------------------------------------ S8 Made with VidLab */
+/* ------------------------------------------------------------------ S8 Made with VidsLab */
 .lp-made__tabs { margin-top: 16px; }
 .lp-bento__set {
   display: grid;

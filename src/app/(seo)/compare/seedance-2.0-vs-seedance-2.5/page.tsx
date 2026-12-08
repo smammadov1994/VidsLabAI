@@ -6,7 +6,7 @@ export const metadata = {
     "title": "Seedance 2.0 vs Seedance 2.5: API price and features",
     "description": "At 480p, Seedance 2.0 is $0.08 per second and Seedance 2.5 is $0.09 per second. Failed generations cost nothing.",
     "path": "/compare/seedance-2.0-vs-seedance-2.5",
-    "ogTitle": "VidLab: Seedance 2.0 vs Seedance 2.5: API price and features",
+    "ogTitle": "VidsLab: Seedance 2.0 vs Seedance 2.5: API price and features",
     "ogDescription": "At 480p, Seedance 2.0 is $0.08 per second and Seedance 2.5 is $0.09 per second. Failed generations cost nothing.",
     "robots": "noindex,follow"
   }),
@@ -33,7 +33,7 @@ export default function CompareSeedance20VsSeedance25Page() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -225,7 +225,7 @@ export default function CompareSeedance20VsSeedance25Page() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -242,7 +242,7 @@ export default function CompareSeedance20VsSeedance25Page() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

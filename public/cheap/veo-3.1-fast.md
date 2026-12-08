@@ -2,7 +2,7 @@
 
 Prices checked 2 Nov 2026.
 
-Veo 3.1 Fast on VidLab is $0.08/s at 720p, $0.10/s at 1080p, $0.25/s at 4K.
+Veo 3.1 Fast on VidsLab is $0.08/s at 720p, $0.10/s at 1080p, $0.25/s at 4K.
 We don't have another platform's price for this model yet.
 
 
@@ -11,21 +11,21 @@ We don't have another platform's price for this model yet.
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"veo-3.1-fast","input":{"prompt":"A product on a table","resolution":"720p","aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"veo-3.1-fast","input":{"prompt":"A product on a table","resolution":"720p","aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Veo 3.1 Fast API cost?
 
-Veo 3.1 Fast on VidLab is $0.08/s at 720p, $0.10/s at 1080p, $0.25/s at 4K. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Veo 3.1 Fast on VidsLab is $0.08/s at 720p, $0.10/s at 1080p, $0.25/s at 4K. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Veo 3.1 Fast price compare?
+### How does VidsLab's Veo 3.1 Fast price compare?
 
 We don't have another platform's price for this model yet.
 
@@ -35,4 +35,4 @@ Send POST /v1/estimate with the model id veo-3.1-fast to price a request before 
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

@@ -1,5 +1,5 @@
-# VidLab: the public site, the model pages and the docs are open to search engines and AI crawlers alike.
-# For agents: https://vidlab.ai/llms.txt (index), https://vidlab.ai/llms-full.txt (every docs page), https://vidlab.ai/AGENTS.md.
+# VidsLab: the public site, the model pages and the docs are open to search engines and AI crawlers alike.
+# For agents: https://vidslab.ai/llms.txt (index), https://vidslab.ai/llms-full.txt (every docs page), https://vidslab.ai/AGENTS.md.
 
 User-agent: *
 Allow: /
@@ -19,8 +19,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /SKILL.md
 Allow: /openapi.json
-Allow: /api/vidlab-api/public-catalog
-Allow: /api/vidlab-api/compare/
+Allow: /api/vidslab-api/public-catalog
+Allow: /api/vidslab-api/compare/
 Disallow: /api/
 Disallow: /admin
 
@@ -60,10 +60,10 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /SKILL.md
 Allow: /openapi.json
-Allow: /api/vidlab-api/public-catalog
-Allow: /api/vidlab-api/compare/
+Allow: /api/vidslab-api/public-catalog
+Allow: /api/vidslab-api/compare/
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: https://vidlab.ai/sitemap.xml
-Sitemap: https://docs.vidlab.ai/sitemap.xml
+Sitemap: https://vidslab.ai/sitemap.xml
+Sitemap: https://docs.vidslab.ai/sitemap.xml

@@ -2,27 +2,27 @@ import { pageMetadata } from "@/lib/site-metadata";
 import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = pageMetadata({
-  "title": "VidLab alternatives — compared with 9 AI model APIs · VidLab",
-  "description": "VidLab is one prepaid API key for 100 video, image, audio and 3D models. Compare it with APIMart, Kie.ai, fal.ai, Replicate, OpenRouter, AIMLAPI, CometAPI, WaveSpeedAI, PiAPI.",
+  "title": "VidsLab alternatives — compared with 9 AI model APIs · VidsLab",
+  "description": "VidsLab is one prepaid API key for 100 video, image, audio and 3D models. Compare it with APIMart, Kie.ai, fal.ai, Replicate, OpenRouter, AIMLAPI, CometAPI, WaveSpeedAI, PiAPI.",
   "path": "/alternatives",
-  "ogTitle": "VidLab alternatives — compared with 9 AI model APIs · VidLab",
-  "ogDescription": "VidLab is one prepaid API key for 100 video, image, audio and 3D models. Compare it with APIMart, Kie.ai, fal.ai, Replicate, OpenRouter, AIMLAPI, CometAPI, WaveSpeedAI, PiAPI."
+  "ogTitle": "VidsLab alternatives — compared with 9 AI model APIs · VidsLab",
+  "ogDescription": "VidsLab is one prepaid API key for 100 video, image, audio and 3D models. Compare it with APIMart, Kie.ai, fal.ai, Replicate, OpenRouter, AIMLAPI, CometAPI, WaveSpeedAI, PiAPI."
 });
 
 export default function AlternativesPage() {
   return (
     <PublicShell path="/alternatives">
     <article>
-      <h1 className="vla-h1">VidLab alternatives</h1>
+      <h1 className="vla-h1">VidsLab alternatives</h1>
       <p>
-        Buyers comparing AI model APIs usually end up on one of these pages. Each one lists what VidLab carries, what to check before switching, and the cases where the other provider may fit better. No competitor's price or model list is repeated here, because both change without notice. Start with the provider you would be leaving; if it is not in the list below, the same checks still apply, and the model catalogue answers most of them.
+        Buyers comparing AI model APIs usually end up on one of these pages. Each one lists what VidsLab carries, what to check before switching, and the cases where the other provider may fit better. No competitor's price or model list is repeated here, because both change without notice. Start with the provider you would be leaving; if it is not in the list below, the same checks still apply, and the model catalogue answers most of them.
       </p>
       <h2>Compare</h2>
       <table className="vla-table">
         <thead>
           <tr>
             <th scope="col">Provider</th>
-            <th scope="col">What VidLab offers instead</th>
+            <th scope="col">What VidsLab offers instead</th>
           </tr>
         </thead>
         <tbody>
@@ -87,7 +87,7 @@ export default function AlternativesPage() {
         <thead>
           <tr>
             <th scope="col">Check</th>
-            <th scope="col">Where VidLab answers it</th>
+            <th scope="col">Where VidsLab answers it</th>
           </tr>
         </thead>
         <tbody>
@@ -115,14 +115,14 @@ export default function AlternativesPage() {
       </table>
       <h2>If you only read one thing</h2>
       <p>
-        {"Compare two providers on the same request, not on the headline price of a model. The billed unit, the resolution and whether audio is included move the total more than the per-unit rate does. Price the clip you actually need on VidLab with "}
+        {"Compare two providers on the same request, not on the headline price of a model. The billed unit, the resolution and whether audio is included move the total more than the per-unit rate does. Price the clip you actually need on VidsLab with "}
         <code>POST /v1/estimate</code>
         , price the same clip with the other provider, and compare the two totals in dollars.
       </p>
       <h2>What stays the same whichever provider you leave</h2>
       <p>
-        {"VidLab takes one request shape for every model, prices each option in US dollars with the billing unit named, and charges only for successes. Moving a call over means changing the base URL, the key and the model id; the "}
-        <a href="https://docs.vidlab.ai/quickstart">quickstart</a>
+        {"VidsLab takes one request shape for every model, prices each option in US dollars with the billing unit named, and charges only for successes. Moving a call over means changing the base URL, the key and the model id; the "}
+        <a href="https://docs.vidslab.ai/quickstart">quickstart</a>
         {" walks through it with a working request."}
       </p>
       <p>

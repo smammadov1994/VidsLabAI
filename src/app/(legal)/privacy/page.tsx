@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Privacy Policy · VidLab",
-  "description": "What VidLab stores about you and your requests, why, for how long, and your rights.",
+  "title": "Privacy Policy · VidsLab",
+  "description": "What VidsLab stores about you and your requests, why, for how long, and your rights.",
   "path": "/privacy",
-  "ogTitle": "VidLab: Privacy Policy",
-  "ogDescription": "What VidLab stores about you and your requests, why, for how long, and your rights.",
+  "ogTitle": "VidsLab: Privacy Policy",
+  "ogDescription": "What VidsLab stores about you and your requests, why, for how long, and your rights.",
   "robots": "index, follow"
 });
 
@@ -20,8 +20,8 @@ export default function PrivacyPage() {
           <h1 id="privacy-policy">Privacy Policy</h1>
           <p className="lg-updated">Updated: 8 December 2026</p>
           <p>
-            {"This policy explains what VidLab (\"we\", \"us\") collects when you use the VidLab website, dashboard and API (the \"Service\"), why, who sees it, how long we keep it, and what you can do about it. Privacy questions go to "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            {"This policy explains what VidsLab (\"we\", \"us\") collects when you use the VidsLab website, dashboard and API (the \"Service\"), why, who sees it, how long we keep it, and what you can do about it. Privacy questions go to "}
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             .
           </p>
           <h2 id="what-we-collect">What we collect</h2>
@@ -106,11 +106,11 @@ export default function PrivacyPage() {
           </ul>
           <h2 id="google-sign-in">Google sign-in</h2>
           <p>
-            {"If you sign in with Google, we receive only your name, email address and profile picture. We use them to create and sign you in to your account and for nothing else. VidLab's use and transfer of information received from Google APIs adheres to the "}
+            {"If you sign in with Google, we receive only your name, email address and profile picture. We use them to create and sign you in to your account and for nothing else. VidsLab's use and transfer of information received from Google APIs adheres to the "}
             <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer" target="_blank">
               Google API Services User Data Policy
             </a>
-            , including the Limited Use requirements. You can remove VidLab's access in your Google account settings.
+            , including the Limited Use requirements. You can remove VidsLab's access in your Google account settings.
           </p>
           <h2 id="how-we-use-it-and-our-legal-bases">How we use it and our legal bases</h2>
           <ul>
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
           </ul>
           <p>
             {"To use a right, write to "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             {" from the email on your account. We answer within one month, or sooner where the law says so. You can ask us to delete your account at any time. If you are in the EU or UK, you may also complain to your data protection authority. If you are in California, we do not sell or share your personal information as those terms are defined by California law."}
           </p>
           <h2 id="children">Children</h2>
@@ -220,7 +220,7 @@ export default function PrivacyPage() {
           <h2 id="contact">Contact</h2>
           <p>
             {"Email "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             .
           </p>
         </article>

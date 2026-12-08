@@ -16,7 +16,7 @@ import {
   type MakerEntry,
 } from "@/lib/catalog";
 
-/** The public catalogue (the live /api/vidlab-api/public-catalog), as the page loads it: models it can place in a tab. */
+/** The public catalogue (the live /api/vidslab-api/public-catalog), as the page loads it: models it can place in a tab. */
 export const MODELS: CatalogModel[] = (catalog as unknown as { data: { models: CatalogModel[] } }).data.models.filter((m) => m && m.id && groupOf(m));
 
 const safePath = (u: unknown) => (typeof u === "string" && /^\/(?!\/)/.test(u) ? u : "");
@@ -73,15 +73,15 @@ export function pageModel(id: string): CatalogModel | undefined {
 
 /* ---------- head tags, as the live server writes them ---------- */
 
-const SITE = "https://vidlab.ai";
+const SITE = "https://vidslab.ai";
 /** Models with a public page: what "N models" counts on the live site. */
 const PAGE_MODELS = MODELS.filter((m) => m.kind !== "text");
 
-/** Share titles: "VidLab: <title without the suffix>", cut at a word to 70 characters ("…" included). */
+/** Share titles: "VidsLab: <title without the suffix>", cut at a word to 70 characters ("…" included). */
 function shareTitle(title: string) {
-  const core = title.replace(/ · VidLab$/, "");
-  if (/VidLab/.test(core)) return title;
-  const full = `VidLab: ${core}`;
+  const core = title.replace(/ · VidsLab$/, "");
+  if (/VidsLab/.test(core)) return title;
+  const full = `VidsLab: ${core}`;
   if (full.length <= 70) return full;
   const cut = full.slice(0, 69);
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
@@ -89,10 +89,10 @@ function shareTitle(title: string) {
 
 export function catalogMetadata() {
   const n = PAGE_MODELS.length;
-  const title = `AI Video, Image and Audio Model APIs — ${n} models, lowest price · VidLab`;
+  const title = `AI Video, Image and Audio Model APIs — ${n} models, lowest price · VidsLab`;
   return pageMetadata({
     title,
-    description: `Browse ${n} video, image and audio models on the VidLab API. Compare makers, inputs and starting prices in one catalogue.`,
+    description: `Browse ${n} video, image and audio models on the VidsLab API. Compare makers, inputs and starting prices in one catalogue.`,
     path: "/models",
     ogTitle: shareTitle(title),
   });
@@ -117,14 +117,14 @@ export function modelMetadata(m: CatalogModel) {
   const [unitShort, unitWord] = TITLE_UNIT[m.unit || ""] ?? ["request", "request"];
   const kind = TITLE_KIND[m.kind] ?? `${m.kind} generation`;
   const maker = m.company?.name || "";
-  // The top resolution leads when the catalogue lists one; otherwise the maker (never "by VidLab" on our own models).
+  // The top resolution leads when the catalogue lists one; otherwise the maker (never "by VidsLab" on our own models).
   const res = m.params?.resolution?.values;
   const top = Array.isArray(res) && res.length ? String(res[res.length - 1]) : "";
-  const detail = top ? `${top} ${kind}` : `${kind}${maker && maker !== "VidLab" ? ` by ${maker}` : ""}`;
-  const title = `${m.name} API — from ${titlePrice(usd)}/${unitShort}, ${detail} · VidLab`;
+  const detail = top ? `${top} ${kind}` : `${kind}${maker && maker !== "VidsLab" ? ` by ${maker}` : ""}`;
+  const title = `${m.name} API — from ${titlePrice(usd)}/${unitShort}, ${detail} · VidsLab`;
   return pageMetadata({
     title,
-    description: `${m.name} API pricing starts at ${titlePrice(usd)} per ${unitWord} for ${kind}. See its rates, inputs and how to submit a generation on VidLab.`,
+    description: `${m.name} API pricing starts at ${titlePrice(usd)} per ${unitWord} for ${kind}. See its rates, inputs and how to submit a generation on VidsLab.`,
     path: `/models/${m.slug}`,
     ogTitle: shareTitle(title),
   });

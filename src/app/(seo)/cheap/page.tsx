@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Cheapest AI model APIs — 26 models · VidLab",
-    "description": "The lowest VidLab rate for 26 models, each linked to its own price page. Failed generations cost nothing.",
+    "title": "Cheapest AI model APIs — 26 models · VidsLab",
+    "description": "The lowest VidsLab rate for 26 models, each linked to its own price page. Failed generations cost nothing.",
     "path": "/cheap",
-    "ogTitle": "VidLab: Cheapest AI model APIs — 26 models",
-    "ogDescription": "The lowest VidLab rate for 26 models, each linked to its own price page. Failed generations cost nothing."
+    "ogTitle": "VidsLab: Cheapest AI model APIs — 26 models",
+    "ogDescription": "The lowest VidsLab rate for 26 models, each linked to its own price page. Failed generations cost nothing."
   }),
   alternates: { canonical: "/cheap", types: { "text/markdown": "/cheap.md" } },
 };
@@ -26,11 +26,11 @@ export default function CheapPage() {
             </nav>
             <h1 className="vls-h1">Cheapest AI model APIs</h1>
             <p className="vls-lead">
-              The lowest VidLab rate for 26 models, each linked to its own price page. Failed generations cost nothing. Open a model to see every setting and how it compares with other platforms.
+              The lowest VidsLab rate for 26 models, each linked to its own price page. Failed generations cost nothing. Open a model to see every setting and how it compares with other platforms.
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -355,7 +355,7 @@ export default function CheapPage() {
             <div className="vls-qa">
               <h3>Where do these prices come from?</h3>
               <p>
-                Each price is VidLab's lowest price today for that model. Where we have other platforms' published prices, the model's page shows them, with a link to the source and the date we checked.
+                Each price is VidsLab's lowest price today for that model. Where we have other platforms' published prices, the model's page shows them, with a link to the source and the date we checked.
               </p>
             </div>
             <div className="vls-qa">
@@ -365,7 +365,7 @@ export default function CheapPage() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -382,7 +382,7 @@ export default function CheapPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

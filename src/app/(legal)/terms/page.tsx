@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Terms of Service · VidLab",
-  "description": "The terms for using the VidLab API: accounts, prepaid credit, outputs, acceptable use and liability.",
+  "title": "Terms of Service · VidsLab",
+  "description": "The terms for using the VidsLab API: accounts, prepaid credit, outputs, acceptable use and liability.",
   "path": "/terms",
-  "ogTitle": "VidLab: Terms of Service",
-  "ogDescription": "The terms for using the VidLab API: accounts, prepaid credit, outputs, acceptable use and liability.",
+  "ogTitle": "VidsLab: Terms of Service",
+  "ogDescription": "The terms for using the VidsLab API: accounts, prepaid credit, outputs, acceptable use and liability.",
   "robots": "index, follow"
 });
 
@@ -20,12 +20,12 @@ export default function TermsPage() {
           <h1 id="terms-of-service">Terms of Service</h1>
           <p className="lg-updated">Updated: 8 December 2026</p>
           <p>
-            These Terms are an agreement between you and VidLab ("we", "us"). They cover the VidLab website, dashboard, API, documentation and related tools (the "Service"). By creating an account, creating an API key or using the Service, you agree to them. If you do not agree, do not use the Service.
+            These Terms are an agreement between you and VidsLab ("we", "us"). They cover the VidsLab website, dashboard, API, documentation and related tools (the "Service"). By creating an account, creating an API key or using the Service, you agree to them. If you do not agree, do not use the Service.
           </p>
           <h2 id="the-service">The Service</h2>
           <p>
-            {"VidLab gives you one API and one account for many third-party image, video and audio models. You send a request, we run it on a model provider and return the result. Prices, models, limits and features are shown in the Service and in the "}
-            <a href="https://docs.vidlab.ai" rel="noopener noreferrer" target="_blank">docs</a>
+            {"VidsLab gives you one API and one account for many third-party image, video and audio models. You send a request, we run it on a model provider and return the result. Prices, models, limits and features are shown in the Service and in the "}
+            <a href="https://docs.vidslab.ai" rel="noopener noreferrer" target="_blank">docs</a>
             , and they change over time.
           </p>
           <h2 id="your-account">Your account</h2>
@@ -39,7 +39,7 @@ export default function TermsPage() {
             </li>
             <li>
               {"Tell us at once at "}
-              <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+              <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
               {" if you think someone else has used your account."}
             </li>
             <li>One person or company per account. Do not create extra accounts to get around limits, bans or pricing.</li>
@@ -63,7 +63,7 @@ export default function TermsPage() {
             <li>
               <strong>Renewing credit.</strong>
               {" To keep credit past its expiry date, email us at "}
-              <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+              <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
               {" at least 24 hours before that date and ask for it to be renewed. The unused amount is then renewed for another 12 months, counted from the expiry date. You can renew this way each year."}
             </li>
             <li>
@@ -87,13 +87,13 @@ export default function TermsPage() {
             {"Refunds follow the "}
             <a href="/refunds">Refunds and Credits</a>
             {" page. If you have a problem with a charge, write to us first at "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             . If you start a chargeback or payment dispute, we may pause your wallet and API keys while it is reviewed, and we may close the account if the dispute is not valid.
           </p>
           <h2 id="rate-limits-and-fair-use">Rate limits and fair use</h2>
           <p>
             {"Requests that start work are limited per key and per account, as shown in the "}
-            <a href="https://docs.vidlab.ai/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
+            <a href="https://docs.vidslab.ai/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
             . Do not try to avoid a limit, flood the Service or use it in a way that harms other customers. We may slow or block traffic that threatens the Service.
           </p>
           <h2 id="your-content-inputs-and-results">Your content, inputs and results</h2>
@@ -101,11 +101,11 @@ export default function TermsPage() {
           <ul>
             <li>
               <strong>Ownership.</strong>
-              {" You keep the rights you have in your inputs. As between you and VidLab, you own the results, and we assign to you any rights we have in them. Results made by AI may be similar to results made for others, and may not be protectable by copyright in some places."}
+              {" You keep the rights you have in your inputs. As between you and VidsLab, you own the results, and we assign to you any rights we have in them. Results made by AI may be similar to results made for others, and may not be protectable by copyright in some places."}
             </li>
             <li>
               <strong>Commercial use and reselling generations.</strong>
-              {" You may use the results for any lawful commercial purpose, integrate the VidLab API into your own commercial products, apps or platforms, offer or resell generations created through the API to your own customers, members or end users, and pass your commercial-use rights in those results through to them, without needing a separate written reseller agreement. You must call the API from your own backend using your own API keys (never share, expose or resell raw VidLab API keys or account credentials to third parties), and you remain responsible for all usage billed to your account and for your end users' compliance with these Terms and the "}
+              {" You may use the results for any lawful commercial purpose, integrate the VidsLab API into your own commercial products, apps or platforms, offer or resell generations created through the API to your own customers, members or end users, and pass your commercial-use rights in those results through to them, without needing a separate written reseller agreement. You must call the API from your own backend using your own API keys (never share, expose or resell raw VidsLab API keys or account credentials to third parties), and you remain responsible for all usage billed to your account and for your end users' compliance with these Terms and the "}
               <a href="/acceptable-use">Acceptable Use Policy</a>
               .
             </li>
@@ -160,7 +160,7 @@ export default function TermsPage() {
           </p>
           <h2 id="our-rights">Our rights</h2>
           <p>
-            VidLab and its licensors own the Service, its software, design and brand. These Terms give you only the right to use the Service as described here. If you send feedback, we may use it without owing you anything.
+            VidsLab and its licensors own the Service, its software, design and brand. These Terms give you only the right to use the Service as described here. If you send feedback, we may use it without owing you anything.
           </p>
           <h2 id="disclaimers">Disclaimers</h2>
           <p>
@@ -168,11 +168,11 @@ export default function TermsPage() {
           </p>
           <h2 id="limit-of-liability">Limit of liability</h2>
           <p>
-            To the fullest extent the law allows, VidLab and its owners, staff and suppliers are not liable for indirect, incidental, special, consequential or punitive damages, or for lost profit, revenue, data or goodwill. Our total liability for any claim about the Service is limited to the amount you paid us in the twelve months before the claim. Some places do not allow these limits, so they may not apply to you.
+            To the fullest extent the law allows, VidsLab and its owners, staff and suppliers are not liable for indirect, incidental, special, consequential or punitive damages, or for lost profit, revenue, data or goodwill. Our total liability for any claim about the Service is limited to the amount you paid us in the twelve months before the claim. Some places do not allow these limits, so they may not apply to you.
           </p>
           <h2 id="indemnity">Indemnity</h2>
           <p>
-            You will defend and hold VidLab harmless from claims, losses and costs (including reasonable legal fees) that come from your content, your use of the Service or your breach of these Terms.
+            You will defend and hold VidsLab harmless from claims, losses and costs (including reasonable legal fees) that come from your content, your use of the Service or your breach of these Terms.
           </p>
           <h2 id="changes-to-these-terms">Changes to these Terms</h2>
           <p>
@@ -186,12 +186,12 @@ export default function TermsPage() {
             <a href="/acceptable-use">Acceptable Use Policy</a>
             {" and the "}
             <a href="/refunds">Refunds and Credits</a>
-            {" page, are the whole agreement between you and VidLab about the Service. If a part cannot be enforced, the rest stays. If we do not enforce a right, we do not give it up. You may not transfer these Terms without our consent; we may transfer them with a sale or merger."}
+            {" page, are the whole agreement between you and VidsLab about the Service. If a part cannot be enforced, the rest stays. If we do not enforce a right, we do not give it up. You may not transfer these Terms without our consent; we may transfer them with a sale or merger."}
           </p>
           <h2 id="contact">Contact</h2>
           <p>
             {"Email "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             .
           </p>
         </article>

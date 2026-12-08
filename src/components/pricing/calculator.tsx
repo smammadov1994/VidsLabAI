@@ -179,7 +179,7 @@ export function Calculator({ list }: { list: CalcModel[] }) {
           <div className="vlpr-vs__row is-us">
             <span className="vlpr-vs__k">
               <img className="vlpr-logo" src={US_MARK} alt="" width="20" height="20" draggable={false} />
-              <span>On VidLab</span>
+              <span>On VidsLab</span>
             </span>
             <span className="vlpr-vs__bar">
               <i data-us-bar="" ref={usBar} className={swapCls} style={{ "--w": `${w.us}%` } as CSSProperties}></i>
@@ -203,7 +203,7 @@ export function Calculator({ list }: { list: CalcModel[] }) {
           </div>
         </div>
         <p className="vlpr-calc__note" data-note="">
-          {`${x.name} at ${set.label}: ${usd(set.ours)} on VidLab, ${usd(rival.usd)} on ${rival.name}, per ${x.unit}. Same model, same output.`}
+          {`${x.name} at ${set.label}: ${usd(set.ours)} on VidsLab, ${usd(rival.usd)} on ${rival.name}, per ${x.unit}. Same model, same output.`}
         </p>
       </div>
     </div>

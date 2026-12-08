@@ -1,6 +1,6 @@
 /**
- * The "working" mark (live: /vidlab-thinking-mark.js `window.__vlThinkingMark(size, opts)`): three dots that turn and
- * drift apart and back around a breathing core. Its motion is all in /vidlab-thinking-mark.css (loaded by the (auth)
+ * The "working" mark (live: /vidslab-thinking-mark.js `window.__vlThinkingMark(size, opts)`): three dots that turn and
+ * drift apart and back around a breathing core. Its motion is all in /vidslab-thinking-mark.css (loaded by the (auth)
  * layout), keyed off these classes and data attributes, so this only reproduces the markup.
  */
 type State = "working" | "done" | "idle";

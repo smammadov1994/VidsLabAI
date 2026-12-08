@@ -6,14 +6,14 @@ import { PricingHero } from "@/components/pricing/hero";
 import { PricingCompare, PricingFaq, PricingPay, PricingWhy } from "@/components/pricing/sections";
 import { AllPrices } from "@/components/pricing/all-prices";
 
-const TITLE = "AI API Pricing — every model's per-second rate · VidLab";
-const DESCRIPTION = "Compare VidLab API prices for video, image and audio models by resolution, option and billing unit. Pay for successful generations.";
+const TITLE = "AI API Pricing — every model's per-second rate · VidsLab";
+const DESCRIPTION = "Compare VidsLab API prices for video, image and audio models by resolution, option and billing unit. Pay for successful generations.";
 
 const base = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/pricing",
-  ogTitle: "VidLab: AI API Pricing — every model's per-second rate",
+  ogTitle: "VidsLab: AI API Pricing — every model's per-second rate",
 });
 export const metadata: Metadata = {
   ...base,
@@ -25,7 +25,7 @@ const JSON_LD = {
   "@type": "CollectionPage",
   name: "AI API Pricing",
   description: DESCRIPTION,
-  url: "https://vidlab.ai/pricing",
+  url: "https://vidslab.ai/pricing",
 };
 
 /**

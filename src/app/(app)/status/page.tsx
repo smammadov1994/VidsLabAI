@@ -5,10 +5,10 @@ import { statusRows } from "@/components/status/status-data";
 import { StatusView } from "@/components/status/status-view";
 
 export const metadata = pageMetadata({
-  title: "Status · VidLab API",
-  description: "Live status of every model on the VidLab API.",
+  title: "Status · VidsLab API",
+  description: "Live status of every model on the VidsLab API.",
   path: "/status",
-  ogTitle: "VidLab: Status",
+  ogTitle: "VidsLab: Status",
 });
 
 export default function StatusPage() {

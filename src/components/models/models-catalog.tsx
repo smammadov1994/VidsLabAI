@@ -8,7 +8,7 @@ import { ModelCard } from "./model-card";
 import { ModelDialog } from "./model-dialog";
 import { SortSelect } from "./sort-select";
 
-const TAB_KEY = "vidlab_models_tab";
+const TAB_KEY = "vidslab_models_tab";
 const store = {
   get: (k: string) => {
     try {
@@ -24,7 +24,7 @@ const store = {
   },
 };
 /** Old model ids still reach today's model (shell.js OLD_MODEL_IDS). */
-const OLD_MODEL_IDS: Record<string, string> = { "ugc-video-1": "vidlab-video-flash", "vidlab-image-cartoon": "seedream-5.5" };
+const OLD_MODEL_IDS: Record<string, string> = { "ugc-video-1": "vidslab-video-flash", "vidslab-image-cartoon": "seedream-5.5" };
 const nowId = (id: string) => (Object.hasOwn(OLD_MODEL_IDS, id) ? OLD_MODEL_IDS[id] : id);
 
 type State = Filters & { sort: string; more: boolean };

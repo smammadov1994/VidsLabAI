@@ -2,20 +2,20 @@ import { pageMetadata } from "@/lib/site-metadata";
 import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = pageMetadata({
-  "title": "AI Video, Image and Audio APIs by Job — 100 models · VidLab",
-  "description": "Every job the VidLab API does, and the models behind each one: text to video, image to video, video to video, first and last frame, video with audio, text to image, image editing, text to speech, music generation, video upscaling. One key, one endpoint, failed generations free.",
+  "title": "AI Video, Image and Audio APIs by Job — 100 models · VidsLab",
+  "description": "Every job the VidsLab API does, and the models behind each one: text to video, image to video, video to video, first and last frame, video with audio, text to image, image editing, text to speech, music generation, video upscaling. One key, one endpoint, failed generations free.",
   "path": "/create",
-  "ogTitle": "VidLab: AI Video, Image and Audio APIs by Job — 100 models",
-  "ogDescription": "Every job the VidLab API does, and the models behind each one: text to video, image to video, video to video, first and last frame, video with audio, text to image, image editing, text to speech, music generation, video upscaling. One key, one endpoint, failed generations free."
+  "ogTitle": "VidsLab: AI Video, Image and Audio APIs by Job — 100 models",
+  "ogDescription": "Every job the VidsLab API does, and the models behind each one: text to video, image to video, video to video, first and last frame, video with audio, text to image, image editing, text to speech, music generation, video upscaling. One key, one endpoint, failed generations free."
 });
 
 export default function CreatePage() {
   return (
     <PublicShell path="/create">
     <article>
-      <h1 className="vla-h1">What you can make with one VidLab key</h1>
+      <h1 className="vla-h1">What you can make with one VidsLab key</h1>
       <p>
-        The VidLab API covers 10 jobs across 100 models: text to video, image to video, video editing, video with sound, stills, image editing, speech, music and upscaling. One key, one request shape, and every model priced per option.
+        The VidsLab API covers 10 jobs across 100 models: text to video, image to video, video editing, video with sound, stills, image editing, speech, music and upscaling. One key, one request shape, and every model priced per option.
       </p>
       <h2>Jobs</h2>
       <table className="vla-table">

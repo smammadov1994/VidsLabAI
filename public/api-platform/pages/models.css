@@ -1,4 +1,4 @@
-/* VidLab API platform: the model market (models.js). Also the shared catalogue pieces (.vlmk-logo, .vlmk-price,
+/* VidsLab API platform: the model market (models.js). Also the shared catalogue pieces (.vlmk-logo, .vlmk-price,
    .vlmk-save, .vlmk-task) the model page and the pricing page reuse; both load this file too. */
 
 /* ---------- shared: maker logo tile, price, save badge, task chips ---------- */

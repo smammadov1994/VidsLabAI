@@ -1,4 +1,4 @@
-/* VidLab API platform: Status (pages/status.js). Prefix: vls-. */
+/* VidsLab API platform: Status (pages/status.js). Prefix: vls-. */
 .vls-head { margin-bottom: 24px; }
 .vls-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .vls-count { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 18px 24px; overflow: hidden; }

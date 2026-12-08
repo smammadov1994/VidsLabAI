@@ -222,7 +222,7 @@ const MAKER_MARK: Record<string, string> = {
   skywork: "svg",
   suno: "svg",
   tencent: "svg",
-  vidlab: "png",
+  vidslab: "png",
   xai: "svg",
 };
 const slugOf = (s: unknown) =>
@@ -238,8 +238,8 @@ export function makerSrc(company: Company | string | undefined): string {
   return ext ? `/open/companies/${slug}.${ext}` : "";
 }
 
-export const DOCS_SITE = "https://docs.vidlab.ai";
-const PUBLIC_ORIGIN = "https://vidlab.ai";
+export const DOCS_SITE = "https://docs.vidslab.ai";
+const PUBLIC_ORIGIN = "https://vidslab.ai";
 
 /** A model's public page; a text model has none, so its link is the docs' text-models guide. */
 export function modelHref(m: CatalogModel): string {
@@ -252,10 +252,10 @@ export function modelHref(m: CatalogModel): string {
 export function apiCallOf(id: string, isText: boolean): string {
   if (isText) {
     const chat = JSON.stringify({ model: id, messages: [{ role: "user", content: "<your message>" }] });
-    return [`curl ${PUBLIC_ORIGIN}/v1/chat/completions \\`, `  -H "Authorization: Bearer $VIDLAB_API_KEY" \\`, `  -H "Content-Type: application/json" \\`, `  -d '${chat}'`].join("\n");
+    return [`curl ${PUBLIC_ORIGIN}/v1/chat/completions \\`, `  -H "Authorization: Bearer $VIDSLAB_API_KEY" \\`, `  -H "Content-Type: application/json" \\`, `  -d '${chat}'`].join("\n");
   }
   const body = JSON.stringify({ model: id, input: { prompt: "<your prompt>" } });
-  return [`curl -X POST ${PUBLIC_ORIGIN}/v1/generations \\`, `  -H "Authorization: Bearer $VIDLAB_API_KEY" \\`, `  -H "Content-Type: application/json" \\`, `  -d '${body}'`].join("\n");
+  return [`curl -X POST ${PUBLIC_ORIGIN}/v1/generations \\`, `  -H "Authorization: Bearer $VIDSLAB_API_KEY" \\`, `  -H "Content-Type: application/json" \\`, `  -d '${body}'`].join("\n");
 }
 
 /* ---------- the market page's view of one model ---------- */

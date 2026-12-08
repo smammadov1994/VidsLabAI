@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "AI Video API Price Index — November 2026 · VidLab",
-    "description": "Published AI video API rates for November 2026, VidLab's served prices and the other platforms on file, each with its source and checked date.",
+    "title": "AI Video API Price Index — November 2026 · VidsLab",
+    "description": "Published AI video API rates for November 2026, VidsLab's served prices and the other platforms on file, each with its source and checked date.",
     "path": "/ai-video-api-price-index",
-    "ogTitle": "VidLab: AI Video API Price Index — November 2026",
-    "ogDescription": "Published AI video API rates for November 2026, VidLab's served prices and the other platforms on file, each with its source and checked date."
+    "ogTitle": "VidsLab: AI Video API Price Index — November 2026",
+    "ogDescription": "Published AI video API rates for November 2026, VidsLab's served prices and the other platforms on file, each with its source and checked date."
   }),
   alternates: { canonical: "/ai-video-api-price-index", types: { "text/markdown": "/ai-video-api-price-index.md" } },
 };
@@ -26,7 +26,7 @@ export default function AiVideoApiPriceIndexPage() {
             </nav>
             <h1 className="vls-h1">AI video API price index</h1>
             <p className="vls-lead">
-              What the top AI video models cost through an API in November 2026: VidLab's prices next to other platforms' published prices, each with its source and the date we checked it.
+              What the top AI video models cost through an API in November 2026: VidsLab's prices next to other platforms' published prices, each with its source and the date we checked it.
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
@@ -89,7 +89,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.21/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -106,7 +106,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Reference video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.15/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -123,7 +123,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.07/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -140,7 +140,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.07/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -157,7 +157,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.15/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -174,7 +174,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.11/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -191,7 +191,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.05/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -208,7 +208,7 @@ export default function AiVideoApiPriceIndexPage() {
                   </th>
                   <td data-label="Type">Text to video</td>
                   <td data-label="Cheapest">
-                    {"VidLab "}
+                    {"VidsLab "}
                     <strong>$0.071/s</strong>
                   </td>
                   <td data-label="Source and date">
@@ -226,7 +226,7 @@ export default function AiVideoApiPriceIndexPage() {
         <section className="vls-sec">
           <div className="vls-sec__head">
             <h2 className="vls-h2">Every price, by model</h2>
-            <p className="vls-sub">VidLab first, then every other platform we can name. Lowest in each column is marked.</p>
+            <p className="vls-sub">VidsLab first, then every other platform we can name. Lowest in each column is marked.</p>
           </div>
           <div className="vls-block">
             <h3 className="vls-h3">
@@ -247,7 +247,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -350,7 +350,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -411,7 +411,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -489,7 +489,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -584,7 +584,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -694,7 +694,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -788,7 +788,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -863,7 +863,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -948,7 +948,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1037,7 +1037,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1108,7 +1108,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1166,7 +1166,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1234,7 +1234,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1295,7 +1295,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1394,7 +1394,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1442,7 +1442,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1488,7 +1488,7 @@ export default function AiVideoApiPriceIndexPage() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -1521,7 +1521,7 @@ export default function AiVideoApiPriceIndexPage() {
             <h2 className="vls-h2">How we check</h2>
           </div>
           <p className="vls-sub">
-            {"VidLab's prices come from "}
+            {"VidsLab's prices come from "}
             <a href="/pricing">our pricing page</a>
             {", checked "}
             <time dateTime="2026-11-02">2 Nov 2026</time>
@@ -1542,7 +1542,7 @@ export default function AiVideoApiPriceIndexPage() {
             <div className="vls-qa">
               <h3>Where does each number come from?</h3>
               <p>
-                VidLab's prices are our live prices, from the pricing page. Every other price is that platform's published price, with a link to its source and the date we checked it. A platform we cannot name is left out.
+                VidsLab's prices are our live prices, from the pricing page. Every other price is that platform's published price, with a link to its source and the date we checked it. A platform we cannot name is left out.
               </p>
             </div>
             <div className="vls-qa">
@@ -1552,7 +1552,7 @@ export default function AiVideoApiPriceIndexPage() {
             <div className="vls-qa">
               <h3>Is the cheapest row what I will be billed?</h3>
               <p>
-                Only VidLab's prices are what VidLab charges. Another platform's price is what they published on the date shown, for the setting named. Get a free quote for your request with POST /v1/estimate before you run it.
+                Only VidsLab's prices are what VidsLab charges. Another platform's price is what they published on the date shown, for the setting named. Get a free quote for your request with POST /v1/estimate before you run it.
               </p>
             </div>
           </div>
@@ -1569,7 +1569,7 @@ export default function AiVideoApiPriceIndexPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

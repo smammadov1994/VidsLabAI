@@ -3,10 +3,10 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Cheapest Hailuo 2.3 Fast API — from $0.04/s · VidLab",
+    "title": "Cheapest Hailuo 2.3 Fast API — from $0.04/s · VidsLab",
     "description": "Hailuo 2.3 Fast API from $0.04/s at 768p, $0.06/s at 1080p. Pay per second, failed generations free.",
     "path": "/cheap/hailuo-2.3-fast",
-    "ogTitle": "VidLab: Cheapest Hailuo 2.3 Fast API — from $0.04/s",
+    "ogTitle": "VidsLab: Cheapest Hailuo 2.3 Fast API — from $0.04/s",
     "ogDescription": "Hailuo 2.3 Fast API from $0.04/s at 768p, $0.06/s at 1080p. Pay per second, failed generations free.",
     "robots": "noindex,follow"
   }),
@@ -29,11 +29,11 @@ export default function CheapHailuo23FastPage() {
             </nav>
             <h1 className="vls-h1">Cheapest Hailuo 2.3 Fast API</h1>
             <p className="vls-lead">
-              Hailuo 2.3 Fast on VidLab is $0.04/s at 768p, $0.06/s at 1080p. We don't have another platform's price for this model yet.
+              Hailuo 2.3 Fast on VidsLab is $0.04/s at 768p, $0.06/s at 1080p. We don't have another platform's price for this model yet.
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -45,7 +45,7 @@ export default function CheapHailuo23FastPage() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-panel vls-quote">
-              <p className="vls-quote__k">Hailuo 2.3 Fast on VidLab, from</p>
+              <p className="vls-quote__k">Hailuo 2.3 Fast on VidsLab, from</p>
               <span className="vls-big">
                 $0.04
                 <small>/s</small>
@@ -110,7 +110,7 @@ export default function CheapHailuo23FastPage() {
           <div className="vls-sec__head">
             <h2 className="vls-h2">Call it from your code</h2>
             <p className="vls-sub">
-              {"Getting a price is free and needs no key. Running it uses your VidLab key. The model id is "}
+              {"Getting a price is free and needs no key. Running it uses your VidsLab key. The model id is "}
               <code>hailuo-2.3-fast</code>
               .
             </p>
@@ -126,7 +126,7 @@ export default function CheapHailuo23FastPage() {
             </div>
             <pre>
               <code>
-                {"curl -s https://vidlab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"hailuo-2.3-fast\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"768p\"}}'\n\ncurl -s https://vidlab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"hailuo-2.3-fast\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"768p\"}}'"}
+                {"curl -s https://vidslab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"hailuo-2.3-fast\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"768p\"}}'\n\ncurl -s https://vidslab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDSLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"hailuo-2.3-fast\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"768p\"}}'"}
               </code>
             </pre>
           </div>
@@ -149,11 +149,11 @@ export default function CheapHailuo23FastPage() {
             <div className="vls-qa">
               <h3>How much does the Hailuo 2.3 Fast API cost?</h3>
               <p>
-                Hailuo 2.3 Fast on VidLab is $0.04/s at 768p, $0.06/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                Hailuo 2.3 Fast on VidsLab is $0.04/s at 768p, $0.06/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
             <div className="vls-qa">
-              <h3>How does VidLab's Hailuo 2.3 Fast price compare?</h3>
+              <h3>How does VidsLab's Hailuo 2.3 Fast price compare?</h3>
               <p>We don't have another platform's price for this model yet.</p>
             </div>
             <div className="vls-qa">
@@ -165,7 +165,7 @@ export default function CheapHailuo23FastPage() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function CheapHailuo23FastPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

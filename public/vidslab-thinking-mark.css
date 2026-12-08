@@ -3,7 +3,7 @@
  * app is working" mark of web v2, V1's ThinkingMark (src/app/thinking-mark.tsx + src/app/thinking-mark.css) as it was:
  * the same 24 x 24 glyph (three dots that turn a third of the way round while drifting apart and back, and a middle
  * core dot that breathes), the same 2 s loop with its rest, the same ending (the glyph fades and shrinks while a green
- * check draws in), the same reduced motion (the mark only fades slowly). Drawn by vidlab-thinking-mark.js
+ * check draws in), the same reduced motion (the mark only fades slowly). Drawn by vidslab-thinking-mark.js
  * (window.__vlThinkingMark, window.__vlGeneratingMark); a file, so the sign-in pages keep style-src 'self'.
  *
  * V1's colours: the dots take the text colour (currentColor); the core is V1's accent tint (#ffffff); the check is
@@ -195,7 +195,7 @@ button.primary .tm,
 }
 
 /* --- the shell's own "running" marks (the sidebar's Recents, its loading icons) show the same mark ------------- */
-/* Its comet (a span with no children of its own): vidlab-thinking-mark.js puts the mark inside it. */
+/* Its comet (a span with no children of its own): vidslab-thinking-mark.js puts the mark inside it. */
 .rail-comet[data-vl-tm] {
   background: none !important;
   -webkit-mask: none !important;

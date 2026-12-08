@@ -44,7 +44,7 @@ function useClip(host: React.RefObject<HTMLElement | null>, key: string) {
   return { playing, made: madeKey === key, drop: () => setMadeKey(null) };
 }
 
-/** "What can you make with the VidLab API": the format tabs, the clip and the words for the selected format. */
+/** "What can you make with the VidsLab API": the format tabs, the clip and the words for the selected format. */
 export function BuildTabs() {
   const [value, setValue] = useState(BUILD_FORMATS[0].key);
   const f = BUILD_FORMATS.find((x) => x.key === value) ?? BUILD_FORMATS[0];
@@ -148,7 +148,7 @@ export function BuildTabs() {
             <span data-build-needs="">{f.needs}</span>
           </p>
           <div className="lp-build__does">
-            <span className="lp-build__k">VidLab does the rest</span>
+            <span className="lp-build__k">VidsLab does the rest</span>
             <ul>
               <li>Picks the highest-quality model for each shot</li>
               <li>Runs every call at the lowest price</li>
@@ -156,7 +156,7 @@ export function BuildTabs() {
             </ul>
           </div>
           <div className="lp-build__acts">
-            <a className="lp-btn lp-btn--primary" href="https://docs.vidlab.ai/agent-skill" target="_blank" rel="noopener" data-docs-site="">
+            <a className="lp-btn lp-btn--primary" href="https://docs.vidslab.ai/agent-skill" target="_blank" rel="noopener" data-docs-site="">
               Read the agent docs
             </a>
           </div>
@@ -177,7 +177,7 @@ export function Build() {
             Developers
           </p>
           <h2 className="lp-intro__h lp-build__h" id="lp-build-h">
-            What can you make with the VidLab API
+            What can you make with the VidsLab API
           </h2>
           <p className="lp-intro__p">Any video, any UGC ad, from one prompt in your agent.</p>
         </div>

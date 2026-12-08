@@ -1,5 +1,5 @@
 /**
- * VidLab's stylesheets, per page family, in the exact order the live site loads them.
+ * VidsLab's stylesheets, per page family, in the exact order the live site loads them.
  * Order matters: later files override earlier ones at equal specificity.
  */
 export const STYLESHEETS = {
@@ -96,7 +96,7 @@ export const STYLESHEETS = {
     "/api-platform/app-v4.css",
     "/api-platform/site-banner.css",
   ],
-  auth: ["/landing/fonts.css", "/auth/sign-in.css", "/vidlab-thinking-mark.css"],
+  auth: ["/landing/fonts.css", "/auth/sign-in.css", "/vidslab-thinking-mark.css"],
 } as const;
 
 export type StylesheetSet = keyof typeof STYLESHEETS;

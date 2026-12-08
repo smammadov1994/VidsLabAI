@@ -34,7 +34,7 @@ const MAKER_MARK: Record<string, "svg" | "png"> = {
   skywork: "svg",
   suno: "svg",
   tencent: "svg",
-  vidlab: "png",
+  vidslab: "png",
   xai: "svg",
 };
 

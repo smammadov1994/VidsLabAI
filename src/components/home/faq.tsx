@@ -19,7 +19,7 @@ export function Faq() {
             </h2>
             <p className="lp-intro__p">
               {"Anything else, write to "}
-              <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>.
+              <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>.
             </p>
           </div>
           <div className="lp-faq__list" data-reveal="">

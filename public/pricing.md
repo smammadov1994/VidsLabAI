@@ -1,18 +1,18 @@
-# VidLab API Pricing
+# VidsLab API Pricing
 
-Live public rates in USD, generated directly from the served VidLab catalogue. Pay per successful output from one prepaid balance; failed runs are free.
+Live public rates in USD, generated directly from the served VidsLab catalogue. Pay per successful output from one prepaid balance; failed runs are free.
 
-- Live JSON catalogue (every model, parameter and price): `GET https://vidlab.ai/v1/models`
-- Side-by-side platform price comparisons (JSON): `GET https://vidlab.ai/v1/compare`
-- Exact request estimate (free, no key): `POST https://vidlab.ai/v1/estimate`
-- Account quote with balance check (free, API key): `POST https://vidlab.ai/v1/generations/quote`
-- Agent guide and skill: https://vidlab.ai/AGENTS.md and https://vidlab.ai/SKILL.md
+- Live JSON catalogue (every model, parameter and price): `GET https://vidslab.ai/v1/models`
+- Side-by-side platform price comparisons (JSON): `GET https://vidslab.ai/v1/compare`
+- Exact request estimate (free, no key): `POST https://vidslab.ai/v1/estimate`
+- Account quote with balance check (free, API key): `POST https://vidslab.ai/v1/generations/quote`
+- Agent guide and skill: https://vidslab.ai/AGENTS.md and https://vidslab.ai/SKILL.md
 
 ## Video models
 
 | Model | ID | Maker | Setting | Price | Unit |
 | - | - | - | - | - | - |
-| VidLab 1.5 | `vidlab-video-flash` | VidLab | Any setting | $0.04 | per second |
+| VidsLab 1.5 | `vidslab-video-flash` | VidsLab | Any setting | $0.04 | per second |
 | Seed Audio 1.5 Translate | `seed-audio-1.5-translate` | ByteDance | Any setting | $0.0133 | per second |
 | Wan 4 Preview | `wan-4-preview` | Alibaba | 480p | $0.025 | per second |
 | Wan 4 Preview | `wan-4-preview` | Alibaba | 720p | $0.05 | per second |
@@ -26,8 +26,8 @@ Live public rates in USD, generated directly from the served VidLab catalogue. P
 | Seedance 2.5 | `seedance-2.5` | ByteDance | 480p, reference video | $0.059 | per second |
 | Seedance 2.5 | `seedance-2.5` | ByteDance | 720p, reference video | $0.15 | per second |
 | Seedance 2.5 | `seedance-2.5` | ByteDance | 1080p, reference video | $0.34 | per second |
-| Seedance 2.5 Boost | `seedance-2.5-boost` | VidLab | 1080p | $0.27 | per second |
-| Seedance 2.5 Boost | `seedance-2.5-boost` | VidLab | 1080p, reference video | $0.16 | per second |
+| Seedance 2.5 Boost | `seedance-2.5-boost` | VidsLab | 1080p | $0.27 | per second |
+| Seedance 2.5 Boost | `seedance-2.5-boost` | VidsLab | 1080p, reference video | $0.16 | per second |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | ByteDance | 480p | $0.085 | per second |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | ByteDance | 720p | $0.185 | per second |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | ByteDance | 480p, reference video | $0.053 | per second |
@@ -40,18 +40,18 @@ Live public rates in USD, generated directly from the served VidLab catalogue. P
 | Wan 4 Prime | `wan-4-prime` | Alibaba | 1080p, reference video | $0.185 | per second |
 | MAGI-2 | `magi-2` | Sand AI | 1080p | $0.075 | per second |
 | MAGI-2 | `magi-2` | Sand AI | 1080p, reference video | $0.075 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 480p | $0.10 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 720p | $0.23 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 1080p | $0.57 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 2K | $1.40 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 4K | $1.54 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 480p, reference video | $0.07 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 720p, reference video | $0.14 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 1080p, reference video | $0.34 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 2K, reference video | $0.82 | per second |
-| Vidra 3.0 | `vidra-3.0` | VidLab | 4K, reference video | $0.91 | per second |
-| VidLab 2 | `vidlab-video-2` | VidLab | 720p | $0.221 | per second |
-| VidLab 2 | `vidlab-video-2` | VidLab | 1080p | $0.377 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 480p | $0.10 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 720p | $0.23 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 1080p | $0.57 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 2K | $1.40 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 4K | $1.54 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 480p, reference video | $0.07 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 720p, reference video | $0.14 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 1080p, reference video | $0.34 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 2K, reference video | $0.82 | per second |
+| Vidra 3.0 | `vidra-3.0` | VidsLab | 4K, reference video | $0.91 | per second |
+| VidsLab 2 | `vidslab-video-2` | VidsLab | 720p | $0.221 | per second |
+| VidsLab 2 | `vidslab-video-2` | VidsLab | 1080p | $0.377 | per second |
 | Kling 4.0 | `kling-4.0` | Kuaishou | 720p | $0.135 | per second |
 | Kling 4.0 | `kling-4.0` | Kuaishou | 720p, reference video | $0.08 | per second |
 | Kling 4.0 | `kling-4.0` | Kuaishou | 1080p | $0.20 | per second |
@@ -212,7 +212,7 @@ Live public rates in USD, generated directly from the served VidLab catalogue. P
 
 | Model | ID | Maker | Setting | Price | Unit |
 | - | - | - | - | - | - |
-| VidLab-Image 1.5 | `ugc-image-1` | VidLab | Any setting | $0.09 | per image |
+| VidsLab-Image 1.5 | `ugc-image-1` | VidsLab | Any setting | $0.09 | per image |
 | Seedream 5.5 | `seedream-5.5` | ByteDance | 1K | $0.0192 | per image |
 | Seedream 5.5 | `seedream-5.5` | ByteDance | 1.5K | $0.0192 | per image |
 | Seedream 5.5 | `seedream-5.5` | ByteDance | 2K | $0.0336 | per image |

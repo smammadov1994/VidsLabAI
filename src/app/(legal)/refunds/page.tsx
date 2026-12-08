@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Refunds and Credits · VidLab",
-  "description": "How prepaid credit, failed jobs, refunds, auto top-up and chargebacks work at VidLab.",
+  "title": "Refunds and Credits · VidsLab",
+  "description": "How prepaid credit, failed jobs, refunds, auto top-up and chargebacks work at VidsLab.",
   "path": "/refunds",
-  "ogTitle": "VidLab: Refunds and Credits",
-  "ogDescription": "How prepaid credit, failed jobs, refunds, auto top-up and chargebacks work at VidLab.",
+  "ogTitle": "VidsLab: Refunds and Credits",
+  "ogDescription": "How prepaid credit, failed jobs, refunds, auto top-up and chargebacks work at VidsLab.",
   "robots": "index, follow"
 });
 
@@ -51,7 +51,7 @@ export default function RefundsPage() {
           </ul>
           <p>
             {"If you think you were charged in error, write to "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             {" from your account email with the amount and date of the top-up. Refunds go back to the original payment method and usually show within 5 to 10 business days, depending on your bank."}
           </p>
           <h2 id="auto-top-up">Auto top-up</h2>
@@ -72,7 +72,7 @@ export default function RefundsPage() {
           <p>Where tax applies, it is shown at checkout. Refunds include the tax paid on the refunded amount.</p>
           <h2 id="contact">Contact</h2>
           <p>
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             {" for billing. See also "}
             <a href="/contact">Contact</a>
             .

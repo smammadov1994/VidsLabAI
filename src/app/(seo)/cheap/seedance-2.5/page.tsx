@@ -3,10 +3,10 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Cheapest Seedance 2.5 API — from $0.09/s · VidLab",
+    "title": "Cheapest Seedance 2.5 API — from $0.09/s · VidsLab",
     "description": "Seedance 2.5 API from $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. Pay per second, failed generations free.",
     "path": "/cheap/seedance-2.5",
-    "ogTitle": "VidLab: Cheapest Seedance 2.5 API — from $0.09/s",
+    "ogTitle": "VidsLab: Cheapest Seedance 2.5 API — from $0.09/s",
     "ogDescription": "Seedance 2.5 API from $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. Pay per second, failed generations free."
   }),
   alternates: { canonical: "/cheap/seedance-2.5", types: { "text/markdown": "/cheap/seedance-2.5.md" } },
@@ -28,11 +28,11 @@ export default function CheapSeedance25Page() {
             </nav>
             <h1 className="vls-h1">Cheapest Seedance 2.5 API</h1>
             <p className="vls-lead">
-              Seedance 2.5 on VidLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 2026).
+              Seedance 2.5 on VidsLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 2026).
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -44,7 +44,7 @@ export default function CheapSeedance25Page() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-panel vls-quote">
-              <p className="vls-quote__k">Seedance 2.5 on VidLab, from</p>
+              <p className="vls-quote__k">Seedance 2.5 on VidsLab, from</p>
               <span className="vls-big">
                 $0.09
                 <small>/s</small>
@@ -68,7 +68,7 @@ export default function CheapSeedance25Page() {
                 <p className="vls-quote__k">At 720p, per second of video</p>
                 <ul className="vls-meters">
                   <li className="is-us">
-                    <span className="vls-meters__name">VidLab</span>
+                    <span className="vls-meters__name">VidsLab</span>
                     <meter min="0" max="0.473" value="0.21" aria-hidden="true" />
                     <span className="vls-meters__usd">$0.21/s</span>
                   </li>
@@ -127,7 +127,7 @@ export default function CheapSeedance25Page() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -233,7 +233,7 @@ export default function CheapSeedance25Page() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -370,7 +370,7 @@ export default function CheapSeedance25Page() {
           <div className="vls-sec__head">
             <h2 className="vls-h2">Call it from your code</h2>
             <p className="vls-sub">
-              {"Getting a price is free and needs no key. Running it uses your VidLab key. The model id is "}
+              {"Getting a price is free and needs no key. Running it uses your VidsLab key. The model id is "}
               <code>seedance-2.5</code>
               .
             </p>
@@ -386,7 +386,7 @@ export default function CheapSeedance25Page() {
             </div>
             <pre>
               <code>
-                {"curl -s https://vidlab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"seedance-2.5\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":4,\"aspect_ratio\":\"9:16\"}}'\n\ncurl -s https://vidlab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"seedance-2.5\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":4,\"aspect_ratio\":\"9:16\"}}'"}
+                {"curl -s https://vidslab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"seedance-2.5\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":4,\"aspect_ratio\":\"9:16\"}}'\n\ncurl -s https://vidslab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDSLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"seedance-2.5\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":4,\"aspect_ratio\":\"9:16\"}}'"}
               </code>
             </pre>
           </div>
@@ -417,11 +417,11 @@ export default function CheapSeedance25Page() {
             <div className="vls-qa">
               <h3>How much does the Seedance 2.5 API cost?</h3>
               <p>
-                Seedance 2.5 on VidLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                Seedance 2.5 on VidsLab is $0.09/s at 480p, $0.21/s at 720p, $0.52/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
             <div className="vls-qa">
-              <h3>How does VidLab's Seedance 2.5 price compare?</h3>
+              <h3>How does VidsLab's Seedance 2.5 price compare?</h3>
               <p>That is 55% under the highest listed rate at 720p (Fal, $0.473, checked 2 Nov 2026).</p>
             </div>
             <div className="vls-qa">
@@ -433,7 +433,7 @@ export default function CheapSeedance25Page() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -450,7 +450,7 @@ export default function CheapSeedance25Page() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

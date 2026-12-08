@@ -2,7 +2,7 @@
  * The price comparison chart (compare.js): a card per task, providers as rows, one column per resolution.
  * Works on the API platform pages (--vla-* tokens) and on the front page (--lp-* tokens): every colour and font comes
  * through the --vlc-* names below, which take the platform's token first and the front page's second.
- * Owner rules: pure black calm panels, hairlines, mono numbers, VidLab's own row lifted by a white accent (border and
+ * Owner rules: pure black calm panels, hairlines, mono numbers, VidsLab's own row lifted by a white accent (border and
  * numbers; owner 2026-11-03: a selection is white, never orange), grey hover tile, no inline styles.
  */
 .vlc {
@@ -57,7 +57,7 @@
 /* A platform we hold no mark for: the neutral model glyph, never a letter. */
 .vlc-logo--generic svg { display: block; width: 16px; height: 16px; }
 
-/* VidLab's row: accent border all round, a warm tint, accent numbers. */
+/* VidsLab's row: accent border all round, a warm tint, accent numbers. */
 .vlc-row--us > .vlc-name,
 .vlc-row--us > .vlc-num {
   background-color: var(--vlc-us-solid);

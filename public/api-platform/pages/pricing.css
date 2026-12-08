@@ -1,4 +1,4 @@
-/* VidLab API platform: pricing and FAQ (pricing.js). Shared catalogue pieces come from the market's stylesheet. */
+/* VidsLab API platform: pricing and FAQ (pricing.js). Shared catalogue pieces come from the market's stylesheet. */
 @import url("/api-platform/pages/models.css");
 
 .vlpr { min-width: 0; overflow-x: clip; --vlpr-hot: #f97316; --vlpr-save: #34d399; }
@@ -128,7 +128,7 @@
 .vlpr-sec__lede { margin-top: 12px !important; color: var(--vla-ink-2); font-size: 15.5px; line-height: 1.55; }
 .vlpr-sec__lede a { color: var(--vla-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--vla-line-2); }
 
-/* VidLab against the alternatives */
+/* VidsLab against the alternatives */
 .vlpr-cmp__t th:not(:first-child), .vlpr-cmp__t td { text-align: right; }
 .vlpr-cmp__t td { font-size: 13.5px; color: var(--vla-ink-2); }
 .vlpr-cmp__t tbody th.vlpr-cmp__m { padding: 15px 22px; font: inherit; letter-spacing: 0; text-transform: none; color: inherit; text-align: left; vertical-align: middle; }

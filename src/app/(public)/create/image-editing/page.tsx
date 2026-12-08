@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Image Editing API — 36 models from $0.01/image · VidLab",
-    "description": "Image Editing on the VidLab API: 36 models, from $0.01 per image. One key, one endpoint, and failed generations cost nothing.",
+    "title": "Image Editing API — 36 models from $0.01/image · VidsLab",
+    "description": "Image Editing on the VidsLab API: 36 models, from $0.01 per image. One key, one endpoint, and failed generations cost nothing.",
     "path": "/create/image-editing",
-    "ogTitle": "VidLab: Image Editing API — 36 models from $0.01/image",
-    "ogDescription": "Image Editing on the VidLab API: 36 models, from $0.01 per image. One key, one endpoint, and failed generations cost nothing."
+    "ogTitle": "VidsLab: Image Editing API — 36 models from $0.01/image",
+    "ogDescription": "Image Editing on the VidsLab API: 36 models, from $0.01 per image. One key, one endpoint, and failed generations cost nothing."
   }),
 };
 
@@ -17,7 +17,7 @@ export default function CreateImageEditingPage() {
     <article>
       <h1 className="vla-h1">Image Editing API</h1>
       <p>
-        Edit an image you supply, with reference images for the subject, the product or the style. On VidLab, image editing runs on 36 models, from $0.01 per image on Flux 3 Klein. One API key and one endpoint cover all of them, and a failed generation costs nothing.
+        Edit an image you supply, with reference images for the subject, the product or the style. On VidsLab, image editing runs on 36 models, from $0.01 per image on Flux 3 Klein. One API key and one endpoint cover all of them, and a failed generation costs nothing.
       </p>
       <h2>Models for image editing</h2>
       <table className="vla-table">
@@ -32,9 +32,9 @@ export default function CreateImageEditingPage() {
         <tbody>
           <tr>
             <th scope="row">
-              <a href="/models/vidlab/ugc-image-1">VidLab-Image 1.5</a>
+              <a href="/models/vidslab/ugc-image-1">VidsLab-Image 1.5</a>
             </th>
-            <td>VidLab</td>
+            <td>VidsLab</td>
             <td>$0.09 per image</td>
             <td>Our own model for realistic phone-shot UGC people.</td>
           </tr>
@@ -330,7 +330,7 @@ export default function CreateImageEditingPage() {
       <p>
         Between them, these models accept resolutions from 1k to 768sq, up to 16 reference images, no audio track. Each model's page lists the exact values it takes and the rate for each option, so check the model you pick rather than the group.
       </p>
-      <h2>How image editing works on VidLab</h2>
+      <h2>How image editing works on VidsLab</h2>
       <ol>
         <li>
           {"Send "}
@@ -353,11 +353,11 @@ export default function CreateImageEditingPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Flux 3 Klein at $0.01 per image, Seedream 5.5 at $0.0192 per image, Seedream 5.0 Flash at $0.02 per image. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidlab.ai/price-it-first">pricing guide</a>
+        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>
-      <h3>How much does Image Editing cost on VidLab?</h3>
+      <h3>How much does Image Editing cost on VidsLab?</h3>
       <p>
         Image Editing runs on 36 models here. The lowest rate is $0.01 per image, on Flux 3 Klein. Every model's own page lists its options and what each option costs, and POST /v1/estimate prices a request with your exact settings before you submit it.
       </p>
@@ -367,14 +367,14 @@ export default function CreateImageEditingPage() {
       </p>
       <h3>What do I send to run image editing?</h3>
       <p>
-        {"Send POST /v1/generations with the model id in the model field and the inputs in input. The response returns a job id immediately, and GET /v1/generations/{id} reports the status and, on success, the output URLs. One VidLab key calls every model in the catalogue."}
+        {"Send POST /v1/generations with the model id in the model field and the inputs in input. The response returns a job id immediately, and GET /v1/generations/{id} reports the status and, on success, the output URLs. One VidsLab key calls every model in the catalogue."}
       </p>
       <h3>Are failed generations billed?</h3>
       <p>
-        A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
+        A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
       </p>
       <p>
-        <a href="/models">Every model on VidLab</a>
+        <a href="/models">Every model on VidsLab</a>
         {" · "}
         <a href="/pricing">All rates</a>
         {" · "}

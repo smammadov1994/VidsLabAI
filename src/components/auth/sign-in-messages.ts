@@ -24,13 +24,13 @@ const GENERIC_MESSAGES: Record<string, string> = {
 };
 const WHOP_MESSAGES: Record<string, string> = {
   ...COMMON,
-  no_membership: "This Whop account has no active VidLab membership. Join on Whop, or continue with the Whop account you bought it with.",
-  membership_ended: "Your VidLab membership has ended. Renew it on Whop to sign in again: your work and balance are still here.",
+  no_membership: "This Whop account has no active VidsLab membership. Join on Whop, or continue with the Whop account you bought it with.",
+  membership_ended: "Your VidsLab membership has ended. Renew it on Whop to sign in again: your work and balance are still here.",
   no_access: "This account does not have access yet. Use the email on your membership, or enter an access code.",
   account_not_linked: "An account with this email already exists. Use Email me a sign-in link, then connect Whop in Settings → Account.",
   whop_email_unverified: "Verify your email address on Whop first, then try again.",
   whop_email_missing: "Whop did not share your email address. Allow email access on Whop and try again.",
-  whop_email_in_use: "Your Whop email is already used by another VidLab account. Contact support and we will sort it out.",
+  whop_email_in_use: "Your Whop email is already used by another VidsLab account. Contact support and we will sort it out.",
   whop_unavailable: "We could not reach Whop just now. Try again in a minute.",
   access_denied: "Whop sign-in was cancelled.",
 };

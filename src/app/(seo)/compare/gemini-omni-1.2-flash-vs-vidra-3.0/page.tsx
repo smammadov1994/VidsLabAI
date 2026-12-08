@@ -6,7 +6,7 @@ export const metadata = {
     "title": "Gemini Omni 1.2 Flash vs Vidra 3.0: API price and features",
     "description": "At 720p, Gemini Omni 1.2 Flash is $0.044 per second and Vidra 3.0 is $0.23 per second. Failed generations cost nothing.",
     "path": "/compare/gemini-omni-1.2-flash-vs-vidra-3.0",
-    "ogTitle": "VidLab: Gemini Omni 1.2 Flash vs Vidra 3.0: API price and features",
+    "ogTitle": "VidsLab: Gemini Omni 1.2 Flash vs Vidra 3.0: API price and features",
     "ogDescription": "At 720p, Gemini Omni 1.2 Flash is $0.044 per second and Vidra 3.0 is $0.23 per second. Failed generations cost nothing.",
     "robots": "noindex,follow"
   }),
@@ -33,7 +33,7 @@ export default function CompareGeminiOmni12FlashVsVidra30Page() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function CompareGeminiOmni12FlashVsVidra30Page() {
                 </div>
                 <span className="vls-vs__mid" aria-hidden="true">vs</span>
                 <div className="vls-vs__side">
-                  <span className="vls-vs__maker">VidLab</span>
+                  <span className="vls-vs__maker">VidsLab</span>
                   <span className="vls-vs__name">Vidra 3.0</span>
                   <span className="vls-big">
                     $0.10
@@ -201,7 +201,7 @@ export default function CompareGeminiOmni12FlashVsVidra30Page() {
           </div>
           <nav className="vls-chips" aria-label="Related">
             <a href="/models/google/gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</a>
-            <a href="/models/vidlab/vidra-3.0">Vidra 3.0</a>
+            <a href="/models/vidslab/vidra-3.0">Vidra 3.0</a>
             <a href="/compare">All comparisons</a>
           </nav>
         </section>
@@ -223,7 +223,7 @@ export default function CompareGeminiOmni12FlashVsVidra30Page() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -240,7 +240,7 @@ export default function CompareGeminiOmni12FlashVsVidra30Page() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

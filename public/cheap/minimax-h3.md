@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-MiniMax H3 on VidLab is $0.045/s at 768p, $0.08/s at 2K.
+MiniMax H3 on VidsLab is $0.045/s at 768p, $0.08/s at 2K.
 That is 16% under the highest listed rate at 768p (Fal, $0.06, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Reference video
 
-| Setting | VidLab | Higgsfield | Fal |
+| Setting | VidsLab | Higgsfield | Fal |
 | --- | --- | --- | --- |
 | 768p | $0.05 | n/a | $0.06 |
 | 2K | $0.08 | $0.196 | $0.13 |
@@ -29,7 +29,7 @@ That is 16% under the highest listed rate at 768p (Fal, $0.06, checked 2 Nov 202
 
 Billed on output plus reference video seconds. Pass extra.video_seconds on POST /v1/estimate for an exact quote; omit video (images only) to pay for output seconds only.
 
-| Setting | VidLab |
+| Setting | VidsLab |
 | --- | --- |
 | 768p, reference video | $0.05 per second |
 | 2K, reference video | $0.08 per second |
@@ -37,21 +37,21 @@ Billed on output plus reference video seconds. Pass extra.video_seconds on POST 
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"minimax-h3","input":{"prompt":"A product on a table","resolution":"768p","duration":4,"aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"minimax-h3","input":{"prompt":"A product on a table","resolution":"768p","duration":4,"aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the MiniMax H3 API cost?
 
-MiniMax H3 on VidLab is $0.045/s at 768p, $0.08/s at 2K. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+MiniMax H3 on VidsLab is $0.045/s at 768p, $0.08/s at 2K. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's MiniMax H3 price compare?
+### How does VidsLab's MiniMax H3 price compare?
 
 That is 16% under the highest listed rate at 768p (Fal, $0.06, checked 2 Nov 2026).
 
@@ -61,4 +61,4 @@ Send POST /v1/estimate with the model id minimax-h3 to price a request before yo
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Security · VidLab",
-  "description": "How VidLab protects keys, files and accounts, and how to report a vulnerability.",
+  "title": "Security · VidsLab",
+  "description": "How VidsLab protects keys, files and accounts, and how to report a vulnerability.",
   "path": "/security",
-  "ogTitle": "VidLab: Security",
-  "ogDescription": "How VidLab protects keys, files and accounts, and how to report a vulnerability.",
+  "ogTitle": "VidsLab: Security",
+  "ogDescription": "How VidsLab protects keys, files and accounts, and how to report a vulnerability.",
   "robots": "index, follow"
 });
 
@@ -66,7 +66,7 @@ export default function SecurityPage() {
           <h2 id="report-a-vulnerability">Report a vulnerability</h2>
           <p>
             {"Email "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             {" with what you found, the steps to reproduce it, and how to reach you. Our contact details are also in "}
             <a href="/.well-known/security.txt">security.txt</a>
             .
@@ -86,7 +86,7 @@ export default function SecurityPage() {
             {" and "}
             <a href="/subprocessors">Sub-processors</a>
             {" pages are public. For anything else, write to "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             .
           </p>
         </article>

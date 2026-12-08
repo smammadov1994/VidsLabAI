@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Data Processing Addendum · VidLab",
-  "description": "A summary of VidLab's data processing terms for customers who send personal data through the API.",
+  "title": "Data Processing Addendum · VidsLab",
+  "description": "A summary of VidsLab's data processing terms for customers who send personal data through the API.",
   "path": "/dpa",
-  "ogTitle": "VidLab: Data Processing Addendum",
-  "ogDescription": "A summary of VidLab's data processing terms for customers who send personal data through the API.",
+  "ogTitle": "VidsLab: Data Processing Addendum",
+  "ogDescription": "A summary of VidsLab's data processing terms for customers who send personal data through the API.",
   "robots": "index, follow"
 });
 
@@ -20,10 +20,10 @@ export default function DpaPage() {
           <h1 id="data-processing-addendum">Data Processing Addendum</h1>
           <p className="lg-updated">Updated: 8 December 2026</p>
           <p>
-            {"This is a summary of how we handle personal data that you, as our customer, send through the VidLab API. For most data (your account, your billing), we are the controller and the "}
+            {"This is a summary of how we handle personal data that you, as our customer, send through the VidsLab API. For most data (your account, your billing), we are the controller and the "}
             <a href="/privacy">Privacy Policy</a>
             {" applies. For personal data inside the content you send (for example a photo of a person in a request), you are the controller and we are your processor. A signed copy of this addendum is available on request at "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             .
           </p>
           <h2 id="what-we-agree-to">What we agree to</h2>
@@ -104,7 +104,7 @@ export default function DpaPage() {
                 <tr>
                   <td>Contact</td>
                   <td>
-                    <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+                    <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
                   </td>
                 </tr>
               </tbody>

@@ -3,10 +3,10 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "AI UGC Ads for SaaS — creator hook + product demo · VidLab",
+    "title": "AI UGC Ads for SaaS — creator hook + product demo · VidsLab",
     "description": "A creator hook and a product demo for SaaS ads, made as two AI UGC system runs. From $0.09/image for stills and $0.04/s for video. Failed generations are free.",
     "path": "/ai-ugc/for-saas",
-    "ogTitle": "VidLab: AI UGC Ads for SaaS — creator hook + product demo",
+    "ogTitle": "VidsLab: AI UGC Ads for SaaS — creator hook + product demo",
     "ogDescription": "A creator hook and a product demo for SaaS ads, made as two AI UGC system runs. From $0.09/image for stills and $0.04/s for video. Failed generations are free."
   }),
   alternates: { canonical: "/ai-ugc/for-saas", types: { "text/markdown": "/ai-ugc/for-saas.md" } },
@@ -44,14 +44,14 @@ export default function AiUgcForSaasPage() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-panel vls-quote">
-              <p className="vls-quote__k">What it costs on VidLab</p>
+              <p className="vls-quote__k">What it costs on VidsLab</p>
               <ul className="vls-rates vls-rates--big">
                 <li>
-                  <span>VidLab-Image 1.5</span>
+                  <span>VidsLab-Image 1.5</span>
                   <strong>$0.09/image</strong>
                 </li>
                 <li>
-                  <span>VidLab 1.5</span>
+                  <span>VidsLab 1.5</span>
                   <strong>$0.04/s</strong>
                 </li>
               </ul>
@@ -123,14 +123,14 @@ export default function AiUgcForSaasPage() {
             <h2 className="vls-h2">Make the parts yourself</h2>
             <p className="vls-sub">
               {"Prefer to make the stills and clips yourself? These are the models. "}
-              <a href="https://docs.vidlab.ai/system-runs">Run a system</a>
-              {" instead to let VidLab do every step."}
+              <a href="https://docs.vidslab.ai/system-runs">Run a system</a>
+              {" instead to let VidsLab do every step."}
             </p>
           </div>
           <div className="vls-cards">
-            <a className="vls-card" href="/models/vidlab/ugc-image-1">
+            <a className="vls-card" href="/models/vidslab/ugc-image-1">
               <span className="vls-card__k">image</span>
-              <span className="vls-card__name">VidLab-Image 1.5</span>
+              <span className="vls-card__name">VidsLab-Image 1.5</span>
               <span className="vls-card__note">Our own model for realistic phone-shot UGC people.</span>
               <span className="vls-card__price">
                 {"from "}
@@ -139,9 +139,9 @@ export default function AiUgcForSaasPage() {
               </span>
               <span className="vls-card__go" aria-hidden="true">→</span>
             </a>
-            <a className="vls-card" href="/models/vidlab/vidlab-video-flash">
+            <a className="vls-card" href="/models/vidslab/vidslab-video-flash">
               <span className="vls-card__k">video</span>
-              <span className="vls-card__name">VidLab 1.5</span>
+              <span className="vls-card__name">VidsLab 1.5</span>
               <span className="vls-card__note">
                 Fast video generation from a prompt or start frame. Choose Talking Video for a spoken script and optional voice reference from any playable audio or video. One 10-second video in 16:9 or 9:16.
               </span>
@@ -184,15 +184,15 @@ export default function AiUgcForSaasPage() {
               </p>
             </div>
             <div className="vls-qa">
-              <h3>How much does an AI UGC ad cost on VidLab?</h3>
+              <h3>How much does an AI UGC ad cost on VidsLab?</h3>
               <p>
-                VidLab-Image 1.5 from $0.09 per image; VidLab 1.5 from $0.04 per second. Each model call has its own price, and a full ad has no fixed price. Get a free quote first with POST /v1/estimate.
+                VidsLab-Image 1.5 from $0.09 per image; VidsLab 1.5 from $0.04 per second. Each model call has its own price, and a full ad has no fixed price. Get a free quote first with POST /v1/estimate.
               </p>
             </div>
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function AiUgcForSaasPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 
 const OG_IMAGE = {
-  url: "/og/vidlab-share.png?v=2",
+  url: "/og/vidslab-share.png?v=2",
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "VidLab: The lowest price on every model. Guaranteed.",
+  alt: "VidsLab: The lowest price on every model. Guaranteed.",
 };
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -40,7 +40,7 @@ export function pageMetadata(opts: {
     alternates: { canonical: opts.path },
     openGraph: {
       type: "website",
-      siteName: "VidLab",
+      siteName: "VidsLab",
       url: opts.path,
       title: ogTitle,
       description: ogDescription,

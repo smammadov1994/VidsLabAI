@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-Seedream 5.0 Pro on VidLab is $0.04/image at 1K, $0.04/image at 1.5K, $0.04/image at 2K.
+Seedream 5.0 Pro on VidsLab is $0.04/image at 1K, $0.04/image at 1.5K, $0.04/image at 2K.
 That is 40% under the highest listed rate at 1K (Fal, $0.0675, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to image
 
-| Setting | VidLab | Higgsfield | Fal | Sunra | Sume |
+| Setting | VidsLab | Higgsfield | Fal | Sunra | Sume |
 | --- | --- | --- | --- | --- | --- |
 | 1K | $0.04 | n/a | $0.0675 | $0.045 | $0.045 |
 | 1.5K | $0.04 | n/a | $0.0675 | n/a | n/a |
@@ -25,21 +25,21 @@ That is 40% under the highest listed rate at 1K (Fal, $0.0675, checked 2 Nov 202
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"seedream-5.0-pro","input":{"prompt":"A product on a table","resolution":"1k","aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"seedream-5.0-pro","input":{"prompt":"A product on a table","resolution":"1k","aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Seedream 5.0 Pro API cost?
 
-Seedream 5.0 Pro on VidLab is $0.04/image at 1K, $0.04/image at 1.5K, $0.04/image at 2K. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Seedream 5.0 Pro on VidsLab is $0.04/image at 1K, $0.04/image at 1.5K, $0.04/image at 2K. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Seedream 5.0 Pro price compare?
+### How does VidsLab's Seedream 5.0 Pro price compare?
 
 That is 40% under the highest listed rate at 1K (Fal, $0.0675, checked 2 Nov 2026).
 
@@ -49,4 +49,4 @@ Send POST /v1/estimate with the model id seedream-5.0-pro to price a request bef
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

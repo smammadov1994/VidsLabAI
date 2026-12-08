@@ -4,10 +4,10 @@ import { PublicShell } from "@/components/site/public-shell";
 export const metadata = {
   ...pageMetadata({
     "title": "AI UGC Video Generator & API — UGC ads from $0.09/image",
-    "description": "AI UGC on VidLab: VidLab-Image 1.5 from $0.09 per image; VidLab 1.5 from $0.04 per second. Pay per call, failed generations free.",
+    "description": "AI UGC on VidsLab: VidsLab-Image 1.5 from $0.09 per image; VidsLab 1.5 from $0.04 per second. Pay per call, failed generations free.",
     "path": "/ai-ugc",
-    "ogTitle": "VidLab: AI UGC Video Generator & API — UGC ads from $0.09/image",
-    "ogDescription": "AI UGC on VidLab: VidLab-Image 1.5 from $0.09 per image; VidLab 1.5 from $0.04 per second. Pay per call, failed generations free."
+    "ogTitle": "VidsLab: AI UGC Video Generator & API — UGC ads from $0.09/image",
+    "ogDescription": "AI UGC on VidsLab: VidsLab-Image 1.5 from $0.09 per image; VidsLab 1.5 from $0.04 per second. Pay per call, failed generations free."
   }),
   alternates: { canonical: "/ai-ugc", types: { "text/markdown": "/ai-ugc.md" } },
 };
@@ -30,7 +30,7 @@ export default function AiUgcPage() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -42,9 +42,9 @@ export default function AiUgcPage() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-stack" aria-hidden="true">
-              <img className="vls-stack__1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-1.webp" />
-              <img className="vls-stack__2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-2.webp" />
-              <img className="vls-stack__3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-3.webp" />
+              <img className="vls-stack__1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-1.webp" />
+              <img className="vls-stack__2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-2.webp" />
+              <img className="vls-stack__3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-3.webp" />
             </div>
           </aside>
         </header>
@@ -56,9 +56,9 @@ export default function AiUgcPage() {
             </p>
           </div>
           <div className="vls-cards">
-            <a className="vls-card" href="/models/vidlab/ugc-image-1">
+            <a className="vls-card" href="/models/vidslab/ugc-image-1">
               <span className="vls-card__k">image</span>
-              <span className="vls-card__name">VidLab-Image 1.5</span>
+              <span className="vls-card__name">VidsLab-Image 1.5</span>
               <span className="vls-card__note">Our own model for realistic phone-shot UGC people.</span>
               <span className="vls-card__price">
                 {"from "}
@@ -67,9 +67,9 @@ export default function AiUgcPage() {
               </span>
               <span className="vls-card__go" aria-hidden="true">→</span>
             </a>
-            <a className="vls-card" href="/models/vidlab/vidlab-video-flash">
+            <a className="vls-card" href="/models/vidslab/vidslab-video-flash">
               <span className="vls-card__k">video</span>
-              <span className="vls-card__name">VidLab 1.5</span>
+              <span className="vls-card__name">VidsLab 1.5</span>
               <span className="vls-card__note">
                 Fast video generation from a prompt or start frame. Choose Talking Video for a spoken script and optional voice reference from any playable audio or video. One 10-second video in 16:9 or 9:16.
               </span>
@@ -85,14 +85,14 @@ export default function AiUgcPage() {
         <section className="vls-sec">
           <div className="vls-sec__head">
             <h2 className="vls-h2">Example stills</h2>
-            <p className="vls-sub">Made with VidLab-Image 1.5. They show the model, not real customers.</p>
+            <p className="vls-sub">Made with VidsLab-Image 1.5. They show the model, not real customers.</p>
           </div>
           <div className="vls-gallery">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-1.webp" />
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-2.webp" />
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-3.webp" />
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-4.webp" />
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='611' height='1080'/%3E" alt="Example still made with VidLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-5.webp" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-1.webp" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-2.webp" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='613' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-3.webp" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='608' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-4.webp" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='611' height='1080'/%3E" alt="Example still made with VidsLab-Image 1.5" width="360" height="640" loading="lazy" decoding="async" data-media-slot="/api-platform/examples/ugc-real-1/ugc-real-1-5.webp" />
           </div>
         </section>
         <section className="vls-sec">
@@ -166,7 +166,7 @@ export default function AiUgcPage() {
             <a href="/ai-ugc/alternatives/arcads">Arcads alternative</a>
             <a href="/ai-ugc/alternatives/creatify">Creatify alternative</a>
             <a href="/systems">Systems</a>
-            <a href="https://docs.vidlab.ai/viral-videos">Viral videos</a>
+            <a href="https://docs.vidslab.ai/viral-videos">Viral videos</a>
           </nav>
         </section>
         <section className="vls-sec vls-faq">
@@ -185,13 +185,13 @@ export default function AiUgcPage() {
               </p>
             </div>
             <div className="vls-qa">
-              <h3>How much does an AI UGC ad cost on VidLab?</h3>
+              <h3>How much does an AI UGC ad cost on VidsLab?</h3>
               <p>
-                VidLab-Image 1.5 from $0.09 per image; VidLab 1.5 from $0.04 per second. Each model call has its own price, and a full ad has no fixed price. Get a free quote first with POST /v1/estimate.
+                VidsLab-Image 1.5 from $0.09 per image; VidsLab 1.5 from $0.04 per second. Each model call has its own price, and a full ad has no fixed price. Get a free quote first with POST /v1/estimate.
               </p>
             </div>
             <div className="vls-qa">
-              <h3>What does VidLab make for UGC?</h3>
+              <h3>What does VidsLab make for UGC?</h3>
               <p>
                 Two ready-made systems and the models behind them. Talking Head UGC is a creator talking to camera about your product. App ad puts your app's real screens in a video that looks filmed on a phone. Each one runs the steps listed on this page, nothing more.
               </p>
@@ -210,7 +210,7 @@ export default function AiUgcPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

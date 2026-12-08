@@ -3,10 +3,10 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Compare AI video APIs — 15 pairs · VidLab",
+    "title": "Compare AI video APIs — 15 pairs · VidsLab",
     "description": "Side-by-side API prices, clip lengths and inputs for 15 pairs of AI video models. Quality is not ranked.",
     "path": "/compare",
-    "ogTitle": "VidLab: Compare AI video APIs — 15 pairs",
+    "ogTitle": "VidsLab: Compare AI video APIs — 15 pairs",
     "ogDescription": "Side-by-side API prices, clip lengths and inputs for 15 pairs of AI video models. Quality is not ranked."
   }),
   alternates: { canonical: "/compare", types: { "text/markdown": "/compare.md" } },
@@ -30,7 +30,7 @@ export default function ComparePage() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -156,8 +156,8 @@ export default function ComparePage() {
               </span>
               <span className="vls-card__go" aria-hidden="true">→</span>
             </a>
-            <a className="vls-card" href="/compare/gemini-omni-1.2-flash-vs-vidlab-video-flash">
-              <span className="vls-card__name">Gemini Omni 1.2 Flash vs VidLab 1.5</span>
+            <a className="vls-card" href="/compare/gemini-omni-1.2-flash-vs-vidslab-video-flash">
+              <span className="vls-card__name">Gemini Omni 1.2 Flash vs VidsLab 1.5</span>
               <span className="vls-card__note">From-prices, lowest setting</span>
               <span className="vls-card__price">
                 <strong>$0.019/s</strong>
@@ -216,7 +216,7 @@ export default function ComparePage() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -233,7 +233,7 @@ export default function ComparePage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

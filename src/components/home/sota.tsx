@@ -1,7 +1,7 @@
 import { FlowDiagram } from "./flow-diagram";
 
 /**
- * "Every top model behind one key": who calls VidLab, the gateway's four steps, and the model makers behind it.
+ * "Every top model behind one key": who calls VidsLab, the gateway's four steps, and the model makers behind it.
  * The markup is static (generated from the live snapshot); FlowDiagram draws the wiring and plays the requests.
  */
 export function Sota() {
@@ -26,7 +26,7 @@ export function Sota() {
       <div className="lp-sota__flow">
         <FlowDiagram>
           <div className="lp-flow__col lp-flow__col--in">
-            <ul className="lp-flow__srcs" aria-label="Who uses VidLab">
+            <ul className="lp-flow__srcs" aria-label="Who uses VidsLab">
               <li className="lp-flow__src" data-flow-src="">
                 <span className="lp-flow__badge" aria-hidden="true">
                   <svg className="lp-flow__badge-logo" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" focusable="false">
@@ -48,10 +48,10 @@ export function Sota() {
           </div>
           <div className="lp-flow__hub" data-flow-hub="">
             <div className="lp-flow__brand">
-              <img src="/logo/vidlab-mark-64.png" srcSet="/logo/vidlab-mark-64.png 1x, /logo/vidlab-mark-128.png 2x" width="22" height="22" alt="" draggable="false" loading="lazy" decoding="async" />
-              <span>VidLab API</span>
+              <img src="/logo/vidslab-mark-64.png" srcSet="/logo/vidslab-mark-64.png 1x, /logo/vidslab-mark-128.png 2x" width="22" height="22" alt="" draggable="false" loading="lazy" decoding="async" />
+              <span>VidsLab API</span>
             </div>
-            <ol className="lp-flow__steps" aria-label="What VidLab does with every call">
+            <ol className="lp-flow__steps" aria-label="What VidsLab does with every call">
               <li className="lp-flow__step" data-flow-step="">
                 <span className="lp-flow__step-t">Skills</span>
               </li>

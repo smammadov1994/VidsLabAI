@@ -81,7 +81,7 @@ export function SignInCard() {
   }, []);
 
   useEffect(() => {
-    document.title = `${titleOf(screen)} · VidLab`;
+    document.title = `${titleOf(screen)} · VidsLab`;
   }, [screen]);
 
   const common = { go, next };

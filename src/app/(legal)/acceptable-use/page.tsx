@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "Acceptable Use Policy · VidLab",
-  "description": "What you may and may not make or send through the VidLab API.",
+  "title": "Acceptable Use Policy · VidsLab",
+  "description": "What you may and may not make or send through the VidsLab API.",
   "path": "/acceptable-use",
-  "ogTitle": "VidLab: Acceptable Use Policy",
-  "ogDescription": "What you may and may not make or send through the VidLab API.",
+  "ogTitle": "VidsLab: Acceptable Use Policy",
+  "ogDescription": "What you may and may not make or send through the VidsLab API.",
   "robots": "index, follow"
 });
 
@@ -20,7 +20,7 @@ export default function AcceptableUsePage() {
           <h1 id="acceptable-use-policy">Acceptable Use Policy</h1>
           <p className="lg-updated">Updated: 8 December 2026</p>
           <p>
-            {"This policy applies to everything you send to, make with or do through VidLab. It is part of the "}
+            {"This policy applies to everything you send to, make with or do through VidsLab. It is part of the "}
             <a href="/terms">Terms of Service</a>
             .
           </p>
@@ -56,11 +56,11 @@ export default function AcceptableUsePage() {
           </ul>
           <h2 id="building-products-and-offering-generations-to-your-users">Building products and offering generations to your users</h2>
           <p>
-            You may integrate the VidLab API into your own commercial products, apps or platforms, offer or resell generations created through the API to your own customers, members or end users, and pass commercial-use rights in the generated outputs through to them, without a separate written reseller agreement, provided that:
+            You may integrate the VidsLab API into your own commercial products, apps or platforms, offer or resell generations created through the API to your own customers, members or end users, and pass commercial-use rights in the generated outputs through to them, without a separate written reseller agreement, provided that:
           </p>
           <ul>
             <li>
-              you call the API from your own backend using your own API keys, rather than sharing, exposing or reselling raw VidLab API keys or account credentials to third parties; and
+              you call the API from your own backend using your own API keys, rather than sharing, exposing or reselling raw VidsLab API keys or account credentials to third parties; and
             </li>
             <li>
               {"you remain responsible for all usage billed to your account and for your end users' compliance with this policy and the "}
@@ -79,7 +79,7 @@ export default function AcceptableUsePage() {
           <h2 id="report-abuse">Report abuse</h2>
           <p>
             {"Write to "}
-            <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+            <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
             {" with the link or task id. For a security weakness, see "}
             <a href="/security">Security</a>
             .

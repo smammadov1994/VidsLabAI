@@ -19,7 +19,7 @@ const PHOTO_W = 540;
 const PHOTO_H = 960;
 const blank = (w: number, h: number) => `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'/%3E`;
 const httpsOnly = (u: unknown) => (typeof u === "string" && /^https:\/\/\S+$/i.test(u) ? u : "");
-const slotOf = (u: string) => u.replace(/^https:\/\/vidlab\.ai(?=\/)/, "");
+const slotOf = (u: string) => u.replace(/^https:\/\/vidslab\.ai(?=\/)/, "");
 
 // A system with no example picture yet: the quiet mark in its place.
 function NoPicture() {
@@ -60,7 +60,7 @@ export function SystemsView() {
           {"Systems "}
           <span className="vlsy-soon">{SOON}</span>
         </h1>
-        <p className="vla-sub">Custom systems made by the VidLab AI team.</p>
+        <p className="vla-sub">Custom systems made by the VidsLab AI team.</p>
       </header>
       <div data-list="">
         {!list.length ? (

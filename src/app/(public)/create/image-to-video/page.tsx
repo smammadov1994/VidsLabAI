@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Image to Video API — 54 models from $0.015/s · VidLab",
-    "description": "Image to Video on the VidLab API: 54 models, from $0.015 per second. One key, one endpoint, and failed generations cost nothing.",
+    "title": "Image to Video API — 54 models from $0.015/s · VidsLab",
+    "description": "Image to Video on the VidsLab API: 54 models, from $0.015 per second. One key, one endpoint, and failed generations cost nothing.",
     "path": "/create/image-to-video",
-    "ogTitle": "VidLab: Image to Video API — 54 models from $0.015/s",
-    "ogDescription": "Image to Video on the VidLab API: 54 models, from $0.015 per second. One key, one endpoint, and failed generations cost nothing."
+    "ogTitle": "VidsLab: Image to Video API — 54 models from $0.015/s",
+    "ogDescription": "Image to Video on the VidsLab API: 54 models, from $0.015 per second. One key, one endpoint, and failed generations cost nothing."
   }),
 };
 
@@ -17,7 +17,7 @@ export default function CreateImageToVideoPage() {
     <article>
       <h1 className="vla-h1">Image to Video API</h1>
       <p>
-        Animate a still image into video. On VidLab, image to video runs on 54 models, from $0.015 per second on Seedance 1.0 Pro Fast. One API key and one endpoint cover all of them, and a failed generation costs nothing.
+        Animate a still image into video. On VidsLab, image to video runs on 54 models, from $0.015 per second on Seedance 1.0 Pro Fast. One API key and one endpoint cover all of them, and a failed generation costs nothing.
       </p>
       <h2>Models for image to video</h2>
       <table className="vla-table">
@@ -32,9 +32,9 @@ export default function CreateImageToVideoPage() {
         <tbody>
           <tr>
             <th scope="row">
-              <a href="/models/vidlab/vidlab-video-flash">VidLab 1.5</a>
+              <a href="/models/vidslab/vidslab-video-flash">VidsLab 1.5</a>
             </th>
-            <td>VidLab</td>
+            <td>VidsLab</td>
             <td>$0.04 per second</td>
             <td>
               Fast video generation from a prompt or start frame. Choose Talking Video for a spoken script and optional voice reference from any playable audio or video. One 10-second video in 16:9 or 9:16.
@@ -62,11 +62,11 @@ export default function CreateImageToVideoPage() {
           </tr>
           <tr>
             <th scope="row">
-              <a href="/models/vidlab/seedance-2.5-boost">Seedance 2.5 Boost</a>
+              <a href="/models/vidslab/seedance-2.5-boost">Seedance 2.5 Boost</a>
             </th>
-            <td>VidLab</td>
+            <td>VidsLab</td>
             <td>$0.16 per second</td>
-            <td>Seedance 2.5, rendered and enhanced to 1080p by VidLab, at about half the price of native 1080p.</td>
+            <td>Seedance 2.5, rendered and enhanced to 1080p by VidsLab, at about half the price of native 1080p.</td>
           </tr>
           <tr>
             <th scope="row">
@@ -100,9 +100,9 @@ export default function CreateImageToVideoPage() {
           </tr>
           <tr>
             <th scope="row">
-              <a href="/models/vidlab/vidra-3.0">Vidra 3.0</a>
+              <a href="/models/vidslab/vidra-3.0">Vidra 3.0</a>
             </th>
-            <td>VidLab</td>
+            <td>VidsLab</td>
             <td>$0.07 per second</td>
             <td>
               Our own video model: a prompt with up to 30 reference images, 10 reference videos and 10 reference sounds, or a first and last frame. 480p to 4K. 4 to 30 s. native audio
@@ -110,9 +110,9 @@ export default function CreateImageToVideoPage() {
           </tr>
           <tr>
             <th scope="row">
-              <a href="/models/vidlab/vidlab-video-2">VidLab 2</a>
+              <a href="/models/vidslab/vidslab-video-2">VidsLab 2</a>
             </th>
-            <td>VidLab</td>
+            <td>VidsLab</td>
             <td>$0.221 per second</td>
             <td>
               Our own fast video model: a prompt, or a start picture with an optional last frame. 720p or 1080p. 5 to 15 s. native audio
@@ -514,7 +514,7 @@ export default function CreateImageToVideoPage() {
       <p>
         Between them, these models accept resolutions from 480p to 540p, clips up to 45 seconds, up to 50 reference images, native audio on the models that declare it. Each model's page lists the exact values it takes and the rate for each option, so check the model you pick rather than the group.
       </p>
-      <h2>How image to video works on VidLab</h2>
+      <h2>How image to video works on VidsLab</h2>
       <ol>
         <li>
           {"Send "}
@@ -537,11 +537,11 @@ export default function CreateImageToVideoPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Seedance 1.0 Pro Fast at $0.015 per second, Gemini Omni 1.2 Flash at $0.019 per second, PixVerse V6 at $0.02 per second. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidlab.ai/price-it-first">pricing guide</a>
+        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>
-      <h3>How much does Image to Video cost on VidLab?</h3>
+      <h3>How much does Image to Video cost on VidsLab?</h3>
       <p>
         Image to Video runs on 54 models here. The lowest rate is $0.015 per second, on Seedance 1.0 Pro Fast. Every model's own page lists its options and what each option costs, and POST /v1/estimate prices a request with your exact settings before you submit it.
       </p>
@@ -551,14 +551,14 @@ export default function CreateImageToVideoPage() {
       </p>
       <h3>What do I send to run image to video?</h3>
       <p>
-        {"Send POST /v1/generations with the model id in the model field and the inputs in input. The response returns a job id immediately, and GET /v1/generations/{id} reports the status and, on success, the output URLs. One VidLab key calls every model in the catalogue."}
+        {"Send POST /v1/generations with the model id in the model field and the inputs in input. The response returns a job id immediately, and GET /v1/generations/{id} reports the status and, on success, the output URLs. One VidsLab key calls every model in the catalogue."}
       </p>
       <h3>Are failed generations billed?</h3>
       <p>
-        A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
+        A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
       </p>
       <p>
-        <a href="/models">Every model on VidLab</a>
+        <a href="/models">Every model on VidsLab</a>
         {" · "}
         <a href="/pricing">All rates</a>
         {" · "}

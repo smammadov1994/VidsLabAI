@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-Seedance 2.0 Mini on VidLab is $0.03/s at 480p, $0.05/s at 720p.
+Seedance 2.0 Mini on VidsLab is $0.03/s at 480p, $0.05/s at 720p.
 That is 67% under the highest listed rate at 720p (Fal, $0.1547, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to video
 
-| Setting | VidLab | Higgsfield | Fal | Sume |
+| Setting | VidsLab | Higgsfield | Fal | Sume |
 | --- | --- | --- | --- | --- |
 | 480p | $0.03 | $0.049 | $0.0721 | $0.04 |
 | 720p | $0.05 | $0.1225 | $0.1547 | $0.08 |
@@ -30,21 +30,21 @@ That is 67% under the highest listed rate at 720p (Fal, $0.1547, checked 2 Nov 2
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"seedance-2.0-mini","input":{"prompt":"A product on a table","resolution":"480p","duration":4,"aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"seedance-2.0-mini","input":{"prompt":"A product on a table","resolution":"480p","duration":4,"aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Seedance 2.0 Mini API cost?
 
-Seedance 2.0 Mini on VidLab is $0.03/s at 480p, $0.05/s at 720p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Seedance 2.0 Mini on VidsLab is $0.03/s at 480p, $0.05/s at 720p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Seedance 2.0 Mini price compare?
+### How does VidsLab's Seedance 2.0 Mini price compare?
 
 That is 67% under the highest listed rate at 720p (Fal, $0.1547, checked 2 Nov 2026).
 
@@ -54,4 +54,4 @@ Send POST /v1/estimate with the model id seedance-2.0-mini to price a request be
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

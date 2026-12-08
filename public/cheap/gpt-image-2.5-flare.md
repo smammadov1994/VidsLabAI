@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-GPT Image 2.5 Flare on VidLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K.
+GPT Image 2.5 Flare on VidsLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K.
 That is 90% under the highest listed rate at 1K (Fal, $0.2107, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to image
 
-| Setting | VidLab | Fal |
+| Setting | VidsLab | Fal |
 | --- | --- | --- |
 | 1K | $0.02 | $0.2107 |
 | 2K | $0.02 | $0.2211 |
@@ -22,21 +22,21 @@ That is 90% under the highest listed rate at 1K (Fal, $0.2107, checked 2 Nov 202
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"gpt-image-2.5-flare","input":{"prompt":"A product on a table","resolution":"1k","aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"gpt-image-2.5-flare","input":{"prompt":"A product on a table","resolution":"1k","aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the GPT Image 2.5 Flare API cost?
 
-GPT Image 2.5 Flare on VidLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+GPT Image 2.5 Flare on VidsLab is $0.02/image at 1K, $0.02/image at 2K, $0.03/image at 4K. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's GPT Image 2.5 Flare price compare?
+### How does VidsLab's GPT Image 2.5 Flare price compare?
 
 That is 90% under the highest listed rate at 1K (Fal, $0.2107, checked 2 Nov 2026).
 
@@ -46,4 +46,4 @@ Send POST /v1/estimate with the model id gpt-image-2.5-flare to price a request 
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

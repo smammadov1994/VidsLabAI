@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "WaveSpeedAI alternative — 100 models, one key, lowest price · VidLab",
-    "description": "Comparing WaveSpeedAI? VidLab is one prepaid API key for 100 video, image, audio and 3D models at the lowest listed price, and failed generations cost nothing.",
+    "title": "WaveSpeedAI alternative — 100 models, one key, lowest price · VidsLab",
+    "description": "Comparing WaveSpeedAI? VidsLab is one prepaid API key for 100 video, image, audio and 3D models at the lowest listed price, and failed generations cost nothing.",
     "path": "/alternatives/wavespeed",
-    "ogTitle": "VidLab: WaveSpeedAI alternative — 100 models, one key, lowest price",
-    "ogDescription": "Comparing WaveSpeedAI? VidLab is one prepaid API key for 100 video, image, audio and 3D models at the lowest listed price, and failed generations cost nothing."
+    "ogTitle": "VidsLab: WaveSpeedAI alternative — 100 models, one key, lowest price",
+    "ogDescription": "Comparing WaveSpeedAI? VidsLab is one prepaid API key for 100 video, image, audio and 3D models at the lowest listed price, and failed generations cost nothing."
   }),
 };
 
@@ -17,14 +17,14 @@ export default function AlternativesWavespeedPage() {
     <article>
       <h1 className="vla-h1">WaveSpeedAI alternative: one key for 100 models</h1>
       <p>
-        If you are comparing WaveSpeedAI, this is what VidLab carries and what to check before you move a call. VidLab is one prepaid API key for 100 models (37 image, 57 video, 5 audio, 1 upscale), from $0.0018 per second, and a failed generation costs nothing.
+        If you are comparing WaveSpeedAI, this is what VidsLab carries and what to check before you move a call. VidsLab is one prepaid API key for 100 models (37 image, 57 video, 5 audio, 1 upscale), from $0.0018 per second, and a failed generation costs nothing.
       </p>
-      <h2>What VidLab covers, by maker</h2>
+      <h2>What VidsLab covers, by maker</h2>
       <table className="vla-table">
         <thead>
           <tr>
             <th scope="col">Maker</th>
-            <th scope="col">Models on VidLab</th>
+            <th scope="col">Models on VidsLab</th>
             <th scope="col">From (USD)</th>
           </tr>
         </thead>
@@ -55,7 +55,7 @@ export default function AlternativesWavespeedPage() {
             <td>$0.05 per second</td>
           </tr>
           <tr>
-            <th scope="row">VidLab</th>
+            <th scope="row">VidsLab</th>
             <td>5</td>
             <td>$0.04 per second</td>
           </tr>
@@ -126,7 +126,7 @@ export default function AlternativesWavespeedPage() {
         <thead>
           <tr>
             <th scope="col">Check</th>
-            <th scope="col">What VidLab does</th>
+            <th scope="col">What VidsLab does</th>
           </tr>
         </thead>
         <tbody>
@@ -162,7 +162,7 @@ export default function AlternativesWavespeedPage() {
       <p>
         {"Send "}
         <code>POST /v1/generations</code>
-        {" with a VidLab model id in the "}
+        {" with a VidsLab model id in the "}
         <code>model</code>
         {" field and your settings in "}
         <code>input</code>
@@ -171,7 +171,7 @@ export default function AlternativesWavespeedPage() {
         {", or add "}
         <code>?wait=60</code>
         {" to hold the call until the job finishes. Only the base URL, the key and the model id change. The "}
-        <a href="https://docs.vidlab.ai/quickstart">quickstart</a>
+        <a href="https://docs.vidslab.ai/quickstart">quickstart</a>
         {" shows the whole flow, and "}
         <code>GET /v1/models</code>
         {" returns the current catalogue without a key."}
@@ -179,25 +179,25 @@ export default function AlternativesWavespeedPage() {
       <h2>When WaveSpeedAI may fit better</h2>
       <ul>
         <li>
-          {"You need a specific model that VidLab does not carry yet. The catalogue on "}
+          {"You need a specific model that VidsLab does not carry yet. The catalogue on "}
           <a href="/models">/models</a>
           {" is the complete list."}
         </li>
-        <li>You need a deployment shape VidLab does not offer, such as running a model on your own infrastructure.</li>
+        <li>You need a deployment shape VidsLab does not offer, such as running a model on your own infrastructure.</li>
         <li>You already have committed spend or a contract with WaveSpeedAI that you would rather use up first.</li>
       </ul>
       <h2>Frequently asked questions</h2>
-      <h3>How does VidLab compare with WaveSpeedAI on price?</h3>
+      <h3>How does VidsLab compare with WaveSpeedAI on price?</h3>
       <p>
-        VidLab lists a rate for every model option on /pricing, and POST /v1/estimate prices one request with your exact settings without a key. WaveSpeedAI sets its own prices and changes them on its own schedule, so check their current page before you compare two figures.
+        VidsLab lists a rate for every model option on /pricing, and POST /v1/estimate prices one request with your exact settings without a key. WaveSpeedAI sets its own prices and changes them on its own schedule, so check their current page before you compare two figures.
       </p>
       <h3>How much work is it to move a call over?</h3>
       <p>
-        {"One request shape covers every model: POST /v1/generations with a VidLab model id and the inputs, then GET /v1/generations/{id} for the result. Each model's own page shows its id, its options and a code sample, so the change is the base URL, the key and the model id."}
+        {"One request shape covers every model: POST /v1/generations with a VidsLab model id and the inputs, then GET /v1/generations/{id} for the result. Each model's own page shows its id, its options and a code sample, so the change is the base URL, the key and the model id."}
       </p>
       <h3>Are failed generations billed?</h3>
       <p>
-        A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
+        A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
       </p>
       <p>
         <a href="/models">Every model</a>

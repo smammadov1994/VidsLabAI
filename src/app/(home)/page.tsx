@@ -15,15 +15,15 @@ import { HashLinks } from "@/components/home/hash-links";
 import { HOME_JSON_LD } from "@/data/home";
 
 const base = pageMetadata({
-  title: "VidLab · Same models, for less · Video, Image & Audio Model API",
+  title: "VidsLab · Same models, for less · Video, Image & Audio Model API",
   description:
-    "VidLab is one API for every top video, image and audio model, each at the lowest price, and failed calls cost nothing.",
+    "VidsLab is one API for every top video, image and audio model, each at the lowest price, and failed calls cost nothing.",
   path: "/",
-  ogTitle: "VidLab: one API key for every image, video and audio model",
+  ogTitle: "VidsLab: one API key for every image, video and audio model",
   ogDescription: "One API for every top video, image and audio model, each at the lowest price. Failed calls cost nothing.",
 });
 
-export const metadata: Metadata = { ...base, other: { "vidlab-docs": "https://docs.vidlab.ai" } };
+export const metadata: Metadata = { ...base, other: { "vidslab-docs": "https://docs.vidslab.ai" } };
 
 export default function HomePage() {
   return (

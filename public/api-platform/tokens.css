@@ -1,5 +1,5 @@
 /*
- * VidLab API platform: design tokens and the shared pieces every page uses (api-platform/CONTRACT.md).
+ * VidsLab API platform: design tokens and the shared pieces every page uses (api-platform/CONTRACT.md).
  * Premium black, the old agent app's look (owner 2026-11-03): a near-black page, flat quiet panels, hairline borders,
  * generous radius, pill buttons, readable type (15px body, light grey secondary text, nothing greyed that is meant to be
  * read), no gradients, glass or blur, a pure-white primary button, Google Sans Flex headings, Geist body, Geist Mono for numbers, ids and code. The accent
@@ -383,7 +383,7 @@ button.vla-avatar:hover,
 .vla-side__nav,
 .vla-side__help { display: flex; flex-direction: column; gap: 2px; }
 .vla-side__help { flex: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--vla-line); }
-/* Bring VidLab into your agent (owner 2026-11-04): the side card above Docs and Support, and on phones the top bar's
+/* Bring VidsLab into your agent (owner 2026-11-04): the side card above Docs and Support, and on phones the top bar's
    icon button. Flat: the panel grey, one line border, a plain button (each page keeps its own one loud action). */
 .vla-bring { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 14px; border: 1px solid var(--vla-line-2); border-radius: var(--vla-r); background: var(--vla-panel); }
 .vla-bring__icons { display: flex; }

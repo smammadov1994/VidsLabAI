@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand-mark";
 
-export const DOCS_URL = "https://docs.vidlab.ai/";
+export const DOCS_URL = "https://docs.vidslab.ai/";
 
 /**
  * The public nav bar and its phone menu sheet (landing/hero.js on the live site):
@@ -72,9 +72,9 @@ export function SiteNav({ onHome = false }: { onHome?: boolean }) {
     <>
       <header className={navClass} id="lp-nav" ref={navRef}>
         <div className="lp-top lp-nav__inner">
-          <a className="lp-nav__brand" href="/" aria-label="VidLab home">
+          <a className="lp-nav__brand" href="/" aria-label="VidsLab home">
             <BrandMark />
-            <span>VidLab</span>
+            <span>VidsLab</span>
           </a>
           <nav className="lp-nav__links" aria-label="Main">
             <a href={models}>Models</a>

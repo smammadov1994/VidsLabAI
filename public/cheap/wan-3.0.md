@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-Wan 3.0 on VidLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p.
+Wan 3.0 on VidsLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p.
 That is 30% under the highest listed rate at 720p (Fal, $0.10, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to video
 
-| Setting | VidLab | Higgsfield | Fal | Sunra | Sume |
+| Setting | VidsLab | Higgsfield | Fal | Sunra | Sume |
 | --- | --- | --- | --- | --- | --- |
 | 480p | $0.04 | n/a | $0.05 | $0.10 | $0.05 |
 | 720p | $0.07 | $0.0858 | $0.10 | $0.10 | $0.10 |
@@ -32,21 +32,21 @@ That is 30% under the highest listed rate at 720p (Fal, $0.10, checked 2 Nov 202
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"wan-3.0","input":{"prompt":"A product on a table","resolution":"480p","duration":2,"aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"wan-3.0","input":{"prompt":"A product on a table","resolution":"480p","duration":2,"aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Wan 3.0 API cost?
 
-Wan 3.0 on VidLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Wan 3.0 on VidsLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Wan 3.0 price compare?
+### How does VidsLab's Wan 3.0 price compare?
 
 That is 30% under the highest listed rate at 720p (Fal, $0.10, checked 2 Nov 2026).
 
@@ -56,4 +56,4 @@ Send POST /v1/estimate with the model id wan-3.0 to price a request before you s
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

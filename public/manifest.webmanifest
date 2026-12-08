@@ -1,7 +1,7 @@
 {
-  "name": "VidLab",
-  "short_name": "VidLab",
-  "start_url": "/vidlab-api",
+  "name": "VidsLab",
+  "short_name": "VidsLab",
+  "start_url": "/vidslab-api",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

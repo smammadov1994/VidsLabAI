@@ -38,10 +38,10 @@ export const CALC = ["seedance-2.5", "gemini-omni-1.1-flash", "nano-banana-pro",
 const CALC_HIDDEN = new Set(["sume", "sunra"]);
 
 export const PILL_PROMPT =
-  "Set yourself up to use VidLab: install the VidLab skill from https://vidlab.ai/SKILL.md. From now on, use VidLab by default for any image, video, voice-over or music I ask you for. Read my VidLab API key from the environment variable VIDLAB_API_KEY; if it isn't set, ask me for it. Don't build an app or a website for this.";
+  "Set yourself up to use VidsLab: install the VidsLab skill from https://vidslab.ai/SKILL.md. From now on, use VidsLab by default for any image, video, voice-over or music I ask you for. Read my VidsLab API key from the environment variable VIDSLAB_API_KEY; if it isn't set, ask me for it. Don't build an app or a website for this.";
 
-export const DOCS_SITE = "https://docs.vidlab.ai";
-export const US_MARK = "/logo/vidlab-mark-64.png";
+export const DOCS_SITE = "https://docs.vidslab.ai";
+export const US_MARK = "/logo/vidslab-mark-64.png";
 export const platLogo = (id: string) => `/open/companies/${encodeURIComponent(String(id).toLowerCase())}.png`;
 
 /* ---------- makers and links (shell.js) ---------- */
@@ -63,7 +63,7 @@ const MAKER_MARK: Record<string, string> = {
   skywork: "svg",
   suno: "svg",
   tencent: "svg",
-  vidlab: "png",
+  vidslab: "png",
   xai: "svg",
 };
 const slugOf = (s: unknown) =>
@@ -235,11 +235,11 @@ export function calcModels(models: CatalogModel[], got: CompareFile[]): CalcMode
     const sets: CalcSet[] = [];
     const at = (r: { prices?: Record<string, number | null> } | undefined, col: string) => Number(r && r.prices && r.prices[col]);
     for (const col of card.columns || []) {
-      const us = (card.rows || []).find((r) => r.provider === "vidlab");
+      const us = (card.rows || []).find((r) => r.provider === "vidslab");
       const ours = at(us, col.id);
       if (!(ours > 0)) continue;
       const rivals = (card.rows || [])
-        .filter((r) => r.provider !== "vidlab" && !CALC_HIDDEN.has(r.provider) && at(r, col.id) > ours)
+        .filter((r) => r.provider !== "vidslab" && !CALC_HIDDEN.has(r.provider) && at(r, col.id) > ours)
         .map((r) => ({ id: r.provider, name: r.name, usd: at(r, col.id) }));
       if (rivals.length) sets.push({ id: col.id, label: col.label, ours, rivals });
     }
@@ -281,7 +281,7 @@ export function compareRows(models: CatalogModel[], got: CompareFile[]) {
     if (!o || !card) return;
     const cols = card.columns || [];
     const want = groupOf(m) === "image" ? ["1k"] : ["720p", "768p"];
-    const priced = (c: { id: string }) => (card.rows || []).some((r) => r.provider === "vidlab" && Number(r.prices && r.prices[c.id]) > 0);
+    const priced = (c: { id: string }) => (card.rows || []).some((r) => r.provider === "vidslab" && Number(r.prices && r.prices[c.id]) > 0);
     const col =
       cols.find((c) => want.includes(String(c.id).toLowerCase()) && priced(c)) || cols.find((c) => String(c.id).toLowerCase() === o.variant.toLowerCase()) || cols[0];
     if (!col) return;
@@ -290,18 +290,18 @@ export function compareRows(models: CatalogModel[], got: CompareFile[]) {
       const p = r && r.prices && Number(r.prices[col.id]);
       if (typeof p === "number" && Number.isFinite(p) && p > 0) by[r.provider] = { name: r.name, p };
     }
-    if (!by.vidlab) return;
+    if (!by.vidslab) return;
     const theirs = Object.entries(by)
-      .filter(([k]) => k !== "vidlab")
+      .filter(([k]) => k !== "vidslab")
       .map(([, v]) => v.p);
     if (!theirs.length) return;
-    const pct = Math.floor((1 - by.vidlab.p / Math.max(...theirs)) * 100);
+    const pct = Math.floor((1 - by.vidslab.p / Math.max(...theirs)) * 100);
     if (!(pct >= 1)) return;
     rows.push({ model: m, setLabel: col.label, unit: o.unit, by, pct });
   });
   // The other platforms' columns, the most widely priced first.
   const seen: Record<string, number> = {};
-  for (const r of rows) for (const k of Object.keys(r.by)) if (k !== "vidlab") seen[k] = (seen[k] || 0) + 1;
+  for (const r of rows) for (const k of Object.keys(r.by)) if (k !== "vidslab") seen[k] = (seen[k] || 0) + 1;
   const rivals = Object.keys(seen).sort((x, y) => seen[y] - seen[x] || x.localeCompare(y));
   const names = Object.fromEntries(rivals.map((k) => [k, rows.find((r) => r.by[k])!.by[k].name]));
   return { rows, rivals, names };

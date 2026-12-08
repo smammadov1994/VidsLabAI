@@ -3,10 +3,10 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "FAQ · VidLab",
+  "title": "FAQ · VidsLab",
   "description": "Short answers on billing, failed jobs, API keys, limits, uploads and how long results are kept.",
   "path": "/faq",
-  "ogTitle": "VidLab: FAQ",
+  "ogTitle": "VidsLab: FAQ",
   "ogDescription": "Short answers on billing, failed jobs, API keys, limits, uploads and how long results are kept.",
   "robots": "index, follow"
 });
@@ -103,7 +103,7 @@ export default function FaqPage() {
             <div className="lg-q__a">
               <p>
                 {"Limits apply to requests that start work, per key and per account. Checking a result never counts. The numbers are in the "}
-                <a href="https://docs.vidlab.ai/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
+                <a href="https://docs.vidslab.ai/rate-limits" rel="noopener noreferrer" target="_blank">docs</a>
                 .
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function FaqPage() {
             <div className="lg-q__a">
               <p>
                 {"Write to "}
-                <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>
+                <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>
                 {" from your account email."}
               </p>
             </div>

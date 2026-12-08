@@ -40,7 +40,7 @@ export const STRIP: { logo: string; name: string }[] = [
 
 /** Each maker's mark beside its models (sections.js MAKER_MARK); ours is the header logo. */
 const MAKER_MARK: Record<string, string> = {
-  VidLab: "/logo/vidlab-mark-64.png",
+  VidsLab: "/logo/vidslab-mark-64.png",
   ByteDance: "bytedance",
   Kuaishou: "kuaishou",
   Google: "google",
@@ -71,7 +71,7 @@ export const PRICE_PANELS: { kind: "Video" | "Image"; rows: PriceRow[] }[] = [
   {
     kind: "Image",
     rows: [
-      { id: "ugc-image-1", name: "VidLab-Image 1.5", best: "Realistic UGC people", price: "$0.09/image", by: "VidLab", house: true },
+      { id: "ugc-image-1", name: "VidsLab-Image 1.5", best: "Realistic UGC people", price: "$0.09/image", by: "VidsLab", house: true },
       { id: "nano-banana-pro", name: "Nano Banana Pro", best: "Edits up to 4K", price: "from $0.04/image", by: "Google" },
       { id: "nano-banana-2", name: "Nano Banana 2", best: "Text to image and edits", price: "from $0.03/image", by: "Google" },
       { id: "gpt-image-2", name: "GPT Image 2", best: "Text-heavy statics", price: "$0.03/image", by: "OpenAI" },
@@ -82,9 +82,9 @@ export const PRICE_PANELS: { kind: "Video" | "Image"; rows: PriceRow[] }[] = [
 
 /** The prompt the Copy prompt pill copies (copy-prompt.js PROMPT); also shown in the card. */
 export const AGENT_PROMPT =
-  "Set yourself up to use VidLab: install the VidLab skill from https://vidlab.ai/SKILL.md. From now on, use VidLab by default for any image, video, voice-over or music I ask you for. Read my VidLab API key from the environment variable VIDLAB_API_KEY; if it isn't set, ask me for it. Don't build an app or a website for this.";
+  "Set yourself up to use VidsLab: install the VidsLab skill from https://vidslab.ai/SKILL.md. From now on, use VidsLab by default for any image, video, voice-over or music I ask you for. Read my VidsLab API key from the environment variable VIDSLAB_API_KEY; if it isn't set, ask me for it. Don't build an app or a website for this.";
 
-/** "What can you make with the VidLab API": each format's words and media (sections.js BUILD). */
+/** "What can you make with the VidsLab API": each format's words and media (sections.js BUILD). */
 export type BuildFormat = { key: string; name: string; desc: string; needs: string; clip: string; still: string };
 export const BUILD_FORMATS: BuildFormat[] = [
   { key: "creator-ugc", name: "Creator UGC", desc: "A creator talks to camera about your product, shot like a phone video.", needs: "A product photo, or a line on what to say", clip: "/examples/creator-ugc-v2.mp4", still: "/examples/creator-ugc-v2.jpg" },
@@ -93,7 +93,7 @@ export const BUILD_FORMATS: BuildFormat[] = [
   { key: "product-commercial", name: "Product commercial", desc: "Cinematic hero shots of your product, cut to music.", needs: "A product photo", clip: "/examples/product-commercial.mp4", still: "/examples/product-commercial.jpg" },
   { key: "app-demo", name: "App demo", desc: "Your app's screen recording with a creator reacting to it.", needs: "A screen recording", clip: "/examples/app-demo.mp4", still: "/examples/app-demo.jpg" },
   { key: "recipe-montage", name: "Recipe montage", desc: "A cooking montage of a dish made with your product, with real kitchen sound.", needs: "A product photo", clip: "/examples/recipe-montage.mp4", still: "/examples/recipe-montage.jpg" },
-  { key: "animated-ad", name: "Animated ad", desc: "A short animated story that sells your product. Made in the VidLab app.", needs: "A product photo, in the app. By API, call the same models directly", clip: "/examples/animation-ad.mp4", still: "/examples/animation-ad.jpg" },
+  { key: "animated-ad", name: "Animated ad", desc: "A short animated story that sells your product. Made in the VidsLab app.", needs: "A product photo, in the app. By API, call the same models directly", clip: "/examples/animation-ad.mp4", still: "/examples/animation-ad.jpg" },
 ];
 
 /** Structured data from the live page's <head>. */
@@ -101,20 +101,20 @@ export const HOME_JSON_LD = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "VidLab",
-    alternateName: ["VidLab AI", "vidlab.ai"],
-    url: "https://vidlab.ai",
-    logo: "https://vidlab.ai/logo/vidlab-mark-512.png",
+    name: "VidsLab",
+    alternateName: ["VidsLab AI", "vidslab.ai"],
+    url: "https://vidslab.ai",
+    logo: "https://vidslab.ai/logo/vidslab-mark-512.png",
     description: "One API for every top video, image and audio model, each at the lowest price. Failed calls cost nothing.",
     disambiguatingDescription:
-      "VidLab AI (vidlab.ai) is an API for AI video, image and audio models, not the VidLab iPhone video editor.",
-    sameAs: ["https://github.com/vidlab-ai"],
+      "VidsLab AI (vidslab.ai) is an API for AI video, image and audio models, not the VidsLab iPhone video editor.",
+    sameAs: ["https://github.com/vidslab-ai"],
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "VidLab",
-    alternateName: ["VidLab AI", "vidlab.ai"],
-    url: "https://vidlab.ai",
+    name: "VidsLab",
+    alternateName: ["VidsLab AI", "vidslab.ai"],
+    url: "https://vidslab.ai",
   },
 ];

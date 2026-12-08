@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "VidLab facts: the AI model API at vidlab.ai",
-    "description": "VidLab facts: one API key for 100 AI image, video and audio models, pay per use, failed generations free. Prices, links and what VidLab is not.",
+    "title": "VidsLab facts: the AI model API at vidslab.ai",
+    "description": "VidsLab facts: one API key for 100 AI image, video and audio models, pay per use, failed generations free. Prices, links and what VidsLab is not.",
     "path": "/about/facts",
-    "ogTitle": "VidLab facts: the AI model API at vidlab.ai",
-    "ogDescription": "VidLab facts: one API key for 100 AI image, video and audio models, pay per use, failed generations free. Prices, links and what VidLab is not."
+    "ogTitle": "VidsLab facts: the AI model API at vidslab.ai",
+    "ogDescription": "VidsLab facts: one API key for 100 AI image, video and audio models, pay per use, failed generations free. Prices, links and what VidsLab is not."
   }),
   alternates: { canonical: "/about/facts", types: { "text/markdown": "/about/facts.md" } },
 };
@@ -26,13 +26,13 @@ export default function AboutFactsPage() {
               <span className="vls-crumbs__sep" aria-hidden="true">/</span>
               <span aria-current="page">Facts</span>
             </nav>
-            <h1 className="vls-h1">VidLab facts</h1>
+            <h1 className="vls-h1">VidsLab facts</h1>
             <p className="vls-lead">
-              VidLab (vidlab.ai) is one API key for 100 image, video and audio models from 17 makers. You pay per use from a prepaid balance, and a failed generation costs nothing.
+              VidsLab (vidslab.ai) is one API key for 100 image, video and audio models from 17 makers. You pay per use from a prepaid balance, and a failed generation costs nothing.
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -44,7 +44,7 @@ export default function AboutFactsPage() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-panel vls-quote">
-              <p className="vls-quote__k">VidLab in numbers, today</p>
+              <p className="vls-quote__k">VidsLab in numbers, today</p>
               <ul className="vls-facts">
                 <li>
                   <strong>100</strong>
@@ -61,14 +61,14 @@ export default function AboutFactsPage() {
               </ul>
               <p className="vls-quote__at">
                 {"API base URL: "}
-                <code>https://vidlab.ai/v1</code>
+                <code>https://vidslab.ai/v1</code>
               </p>
             </div>
           </aside>
         </header>
         <section className="vls-sec">
           <div className="vls-sec__head">
-            <h2 className="vls-h2">What VidLab is</h2>
+            <h2 className="vls-h2">What VidsLab is</h2>
           </div>
           <div className="vls-panel vls-list">
             <ul>
@@ -79,7 +79,7 @@ export default function AboutFactsPage() {
               <li>A failed generation costs nothing. Its hold is released.</li>
               <li>Free price checks before you spend: POST /v1/estimate needs no key.</li>
               <li>
-                Made for AI agents too: the VidLab Agent Skill (SKILL.md) gives Claude Code, Codex, Cursor and other agents the whole API.
+                Made for AI agents too: the VidsLab Agent Skill (SKILL.md) gives Claude Code, Codex, Cursor and other agents the whole API.
               </li>
               <li>A command-line tool for the same API.</li>
               <li>Ready-made systems that make a whole video, with checkpoints you approve (POST /v1/system-runs).</li>
@@ -88,19 +88,19 @@ export default function AboutFactsPage() {
         </section>
         <section className="vls-sec">
           <div className="vls-sec__head">
-            <h2 className="vls-h2">What VidLab is not</h2>
+            <h2 className="vls-h2">What VidsLab is not</h2>
             <p className="vls-sub">Other products share the name. They are not ours.</p>
           </div>
           <div className="vls-panel vls-list vls-list--not">
             <ul>
               <li>
-                Not the iPhone app “Video Editor with Music・VidLab” by Onelight Apps CY Ltd. That is a separate product from a separate company.
+                Not the iPhone app “Video Editor with Music・VidsLab” by Onelight Apps CY Ltd. That is a separate product from a separate company.
               </li>
-              <li>Not the iPhone app “VidLab: AI Video Maker” by Medet Berimen. Also a separate product.</li>
-              <li>Not vidlab.app. That domain is not run by VidLab.</li>
-              <li>Not a video editing app. VidLab is an API for developers and their agents.</li>
+              <li>Not the iPhone app “VidsLab: AI Video Maker” by Medet Berimen. Also a separate product.</li>
+              <li>Not vidslab.app. That domain is not run by VidsLab.</li>
+              <li>Not a video editing app. VidsLab is an API for developers and their agents.</li>
               <li>
-                Not a single-model tool. VidLab serves models from 17 makers, including Alibaba, ByteDance, Google, Black Forest Labs, and names each model's maker on its page.
+                Not a single-model tool. VidsLab serves models from 17 makers, including Alibaba, ByteDance, Google, Black Forest Labs, and names each model's maker on its page.
               </li>
             </ul>
           </div>
@@ -166,9 +166,9 @@ export default function AboutFactsPage() {
                 </tr>
                 <tr>
                   <th scope="row">
-                    <a href="/models/vidlab/seedance-2.5-boost">Seedance 2.5 Boost</a>
+                    <a href="/models/vidslab/seedance-2.5-boost">Seedance 2.5 Boost</a>
                   </th>
-                  <td data-label="Maker">VidLab</td>
+                  <td data-label="Maker">VidsLab</td>
                   <td data-label="From">
                     <strong>$0.27</strong>
                     {" per second"}
@@ -176,9 +176,9 @@ export default function AboutFactsPage() {
                 </tr>
                 <tr>
                   <th scope="row">
-                    <a href="/models/vidlab/vidlab-video-flash">VidLab 1.5</a>
+                    <a href="/models/vidslab/vidslab-video-flash">VidsLab 1.5</a>
                   </th>
-                  <td data-label="Maker">VidLab</td>
+                  <td data-label="Maker">VidsLab</td>
                   <td data-label="From">
                     <strong>$0.04</strong>
                     {" per second"}
@@ -186,9 +186,9 @@ export default function AboutFactsPage() {
                 </tr>
                 <tr>
                   <th scope="row">
-                    <a href="/models/vidlab/vidra-3.0">Vidra 3.0</a>
+                    <a href="/models/vidslab/vidra-3.0">Vidra 3.0</a>
                   </th>
-                  <td data-label="Maker">VidLab</td>
+                  <td data-label="Maker">VidsLab</td>
                   <td data-label="From">
                     <strong>$0.10</strong>
                     {" per second"}
@@ -224,55 +224,55 @@ export default function AboutFactsPage() {
                 <tr>
                   <th scope="row">API base URL</th>
                   <td data-label="Where">
-                    <code>https://vidlab.ai/v1</code>
+                    <code>https://vidslab.ai/v1</code>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Docs</th>
                   <td data-label="Where">
-                    <a href="https://docs.vidlab.ai" rel="noopener">https://docs.vidlab.ai</a>
+                    <a href="https://docs.vidslab.ai" rel="noopener">https://docs.vidslab.ai</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Pricing</th>
                   <td data-label="Where">
-                    <a href="/pricing">https://vidlab.ai/pricing</a>
+                    <a href="/pricing">https://vidslab.ai/pricing</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Models</th>
                   <td data-label="Where">
-                    <a href="/models">https://vidlab.ai/models</a>
+                    <a href="/models">https://vidslab.ai/models</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">CLI docs</th>
                   <td data-label="Where">
-                    <a href="https://docs.vidlab.ai/cli" rel="noopener">https://docs.vidlab.ai/cli</a>
+                    <a href="https://docs.vidslab.ai/cli" rel="noopener">https://docs.vidslab.ai/cli</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Agent Skill</th>
                   <td data-label="Where">
-                    <a href="/SKILL.md">https://vidlab.ai/SKILL.md</a>
+                    <a href="/SKILL.md">https://vidslab.ai/SKILL.md</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Agent Skill guide</th>
                   <td data-label="Where">
-                    <a href="https://docs.vidlab.ai/agent-skill" rel="noopener">https://docs.vidlab.ai/agent-skill</a>
+                    <a href="https://docs.vidslab.ai/agent-skill" rel="noopener">https://docs.vidslab.ai/agent-skill</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">llms.txt</th>
                   <td data-label="Where">
-                    <a href="/llms.txt">https://vidlab.ai/llms.txt</a>
+                    <a href="/llms.txt">https://vidslab.ai/llms.txt</a>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">GitHub</th>
                   <td data-label="Where">
-                    <a href="https://github.com/vidlab-ai" rel="noopener">https://github.com/vidlab-ai</a>
+                    <a href="https://github.com/vidslab-ai" rel="noopener">https://github.com/vidslab-ai</a>
                   </td>
                 </tr>
               </tbody>
@@ -291,7 +291,7 @@ export default function AboutFactsPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/about">About</a>
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>

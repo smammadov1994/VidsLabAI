@@ -2,14 +2,14 @@
 
 Prices checked 2 Nov 2026.
 
-Nano Banana on VidLab is $0.03/image at Any setting.
+Nano Banana on VidsLab is $0.03/image at Any setting.
 That is 25% under the highest listed rate at Any size (Sunra, $0.04, checked 2 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to image
 
-| Setting | VidLab | Fal | Sunra | Sume |
+| Setting | VidsLab | Fal | Sunra | Sume |
 | --- | --- | --- | --- | --- |
 | Any size | $0.03 | $0.0398 | $0.04 | $0.039 |
 
@@ -22,21 +22,21 @@ That is 25% under the highest listed rate at Any size (Sunra, $0.04, checked 2 N
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"nano-banana","input":{"prompt":"A product on a table","aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"nano-banana","input":{"prompt":"A product on a table","aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Nano Banana API cost?
 
-Nano Banana on VidLab is $0.03/image at Any setting. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Nano Banana on VidsLab is $0.03/image at Any setting. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Nano Banana price compare?
+### How does VidsLab's Nano Banana price compare?
 
 That is 25% under the highest listed rate at Any size (Sunra, $0.04, checked 2 Nov 2026).
 
@@ -46,4 +46,4 @@ Send POST /v1/estimate with the model id nano-banana to price a request before y
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

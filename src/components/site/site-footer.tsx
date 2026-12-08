@@ -44,9 +44,9 @@ export function SiteFooter({ onHome = false }: { onHome?: boolean }) {
       <div className="lp-wrap">
         <div className="lp-footer__top">
           <div className="lp-footer__lead">
-            <a className="lp-footer__brand" href="/" aria-label="VidLab home">
+            <a className="lp-footer__brand" href="/" aria-label="VidsLab home">
               <BrandMark />
-              <span>VidLab</span>
+              <span>VidsLab</span>
             </a>
             <p className="lp-footer__line">Every top model. One key.</p>
           </div>
@@ -72,7 +72,7 @@ export function SiteFooter({ onHome = false }: { onHome?: boolean }) {
           </nav>
         </div>
         <div className="lp-footer__bottom">
-          <p className="lp-footer__copy">© 2026 VidLab. All rights reserved.</p>
+          <p className="lp-footer__copy">© 2026 VidsLab. All rights reserved.</p>
           <a className="lp-footer__top-link" href={onHome ? "#main" : "/#main"}>
             Back to top
           </a>

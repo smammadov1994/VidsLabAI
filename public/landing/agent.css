@@ -79,7 +79,7 @@
 .lp-agents__stack img + img { margin-left: -7px; }
 .lp-agents__stack--sm img { width: 18px; height: 18px; border-color: #050505; border-width: 1.5px; }
 .lp-agents__stack--sm img + img { margin-left: -6px; }
-/* Hover: the agents slide past one by one in the window of three (as the old app's "Bring VidLab into your agent" pill) */
+/* Hover: the agents slide past one by one in the window of three (as the old app's "Bring VidsLab into your agent" pill) */
 .lp-agents__stack--cycle { width: 52px; overflow: hidden; border-radius: 999px; }
 .lp-agents__row { display: inline-flex; flex: none; will-change: transform; }
 .lp-agents:hover .lp-agents__row,
@@ -91,7 +91,7 @@
 .lp-agents:hover .lp-agents__arrow { transform: translateX(2px); }
 
 /* ───────────────────────── the visualizer: a Claude desktop window ─────────────────────────
-   A copy of Claude's own dark chat window (home screen, then the thread) asking for an ad with VidLab.
+   A copy of Claude's own dark chat window (home screen, then the thread) asking for an ad with VidsLab.
    The markup is the finished thread (no JavaScript, reduced motion); agent.js arms it and plays it: the home screen
    types the request, it sends, each part of the thread drops in and pushes the older ones up, replies stream word by
    word. Parts not reached yet are display:none so the thread grows from the bottom like the real one. */

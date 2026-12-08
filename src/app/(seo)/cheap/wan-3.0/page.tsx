@@ -3,10 +3,10 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Cheapest Wan 3.0 API — from $0.04/s · VidLab",
+    "title": "Cheapest Wan 3.0 API — from $0.04/s · VidsLab",
     "description": "Wan 3.0 API from $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. Pay per second, failed generations free.",
     "path": "/cheap/wan-3.0",
-    "ogTitle": "VidLab: Cheapest Wan 3.0 API — from $0.04/s",
+    "ogTitle": "VidsLab: Cheapest Wan 3.0 API — from $0.04/s",
     "ogDescription": "Wan 3.0 API from $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. Pay per second, failed generations free."
   }),
   alternates: { canonical: "/cheap/wan-3.0", types: { "text/markdown": "/cheap/wan-3.0.md" } },
@@ -28,11 +28,11 @@ export default function CheapWan30Page() {
             </nav>
             <h1 className="vls-h1">Cheapest Wan 3.0 API</h1>
             <p className="vls-lead">
-              Wan 3.0 on VidLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. That is 30% under the highest listed rate at 720p (Fal, $0.10, checked 2 Nov 2026).
+              Wan 3.0 on VidsLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. That is 30% under the highest listed rate at 720p (Fal, $0.10, checked 2 Nov 2026).
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -44,7 +44,7 @@ export default function CheapWan30Page() {
           </div>
           <aside className="vls-hero__aside">
             <div className="vls-panel vls-quote">
-              <p className="vls-quote__k">Wan 3.0 on VidLab, from</p>
+              <p className="vls-quote__k">Wan 3.0 on VidsLab, from</p>
               <span className="vls-big">
                 $0.04
                 <small>/s</small>
@@ -68,7 +68,7 @@ export default function CheapWan30Page() {
                 <p className="vls-quote__k">At 720p, per second of video</p>
                 <ul className="vls-meters">
                   <li className="is-us">
-                    <span className="vls-meters__name">VidLab</span>
+                    <span className="vls-meters__name">VidsLab</span>
                     <meter min="0" max="0.1" value="0.07" aria-hidden="true" />
                     <span className="vls-meters__usd">$0.07/s</span>
                   </li>
@@ -122,7 +122,7 @@ export default function CheapWan30Page() {
                   <tr className="is-us">
                     <th scope="row">
                       <span className="vls-plat">
-                        <span className="vls-plat__name">VidLab</span>
+                        <span className="vls-plat__name">VidsLab</span>
                         <span className="vls-plat__src">Our price today</span>
                       </span>
                     </th>
@@ -241,7 +241,7 @@ export default function CheapWan30Page() {
           <div className="vls-sec__head">
             <h2 className="vls-h2">Call it from your code</h2>
             <p className="vls-sub">
-              {"Getting a price is free and needs no key. Running it uses your VidLab key. The model id is "}
+              {"Getting a price is free and needs no key. Running it uses your VidsLab key. The model id is "}
               <code>wan-3.0</code>
               .
             </p>
@@ -257,7 +257,7 @@ export default function CheapWan30Page() {
             </div>
             <pre>
               <code>
-                {"curl -s https://vidlab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"wan-3.0\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":2,\"aspect_ratio\":\"9:16\"}}'\n\ncurl -s https://vidlab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"wan-3.0\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":2,\"aspect_ratio\":\"9:16\"}}'"}
+                {"curl -s https://vidslab.ai/v1/estimate \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"wan-3.0\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":2,\"aspect_ratio\":\"9:16\"}}'\n\ncurl -s https://vidslab.ai/v1/generations \\\n  -H \"authorization: Bearer $VIDSLAB_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"wan-3.0\",\"input\":{\"prompt\":\"A product on a table\",\"resolution\":\"480p\",\"duration\":2,\"aspect_ratio\":\"9:16\"}}'"}
               </code>
             </pre>
           </div>
@@ -281,11 +281,11 @@ export default function CheapWan30Page() {
             <div className="vls-qa">
               <h3>How much does the Wan 3.0 API cost?</h3>
               <p>
-                Wan 3.0 on VidLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                Wan 3.0 on VidsLab is $0.04/s at 480p, $0.07/s at 720p, $0.14/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
             <div className="vls-qa">
-              <h3>How does VidLab's Wan 3.0 price compare?</h3>
+              <h3>How does VidsLab's Wan 3.0 price compare?</h3>
               <p>That is 30% under the highest listed rate at 720p (Fal, $0.10, checked 2 Nov 2026).</p>
             </div>
             <div className="vls-qa">
@@ -297,7 +297,7 @@ export default function CheapWan30Page() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -314,7 +314,7 @@ export default function CheapWan30Page() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>

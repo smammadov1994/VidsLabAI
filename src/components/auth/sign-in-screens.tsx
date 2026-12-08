@@ -146,7 +146,7 @@ export function SignInScreen({ go, next, email: prefill, error: firstError, ok, 
 
   return (
     <>
-      <h1>Get your VidLab API key</h1>
+      <h1>Get your VidsLab API key</h1>
       {/* The line never points at a button that is not there. */}
       <p className="line">{OPTIONS.google ? "Continue with Google, or get a sign‑in link by email." : "Get a sign‑in link by email."}</p>
       {ok ? <p className="ok">{ok}</p> : null}

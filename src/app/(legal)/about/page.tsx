@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 
 export const metadata = pageMetadata({
-  "title": "About · VidLab",
-  "description": "VidLab is one API for every top image, video and audio model.",
+  "title": "About · VidsLab",
+  "description": "VidsLab is one API for every top image, video and audio model.",
   "path": "/about",
-  "ogTitle": "VidLab: About",
-  "ogDescription": "VidLab is one API for every top image, video and audio model.",
+  "ogTitle": "VidsLab: About",
+  "ogDescription": "VidsLab is one API for every top image, video and audio model.",
   "robots": "index, follow"
 });
 
@@ -19,12 +19,12 @@ export default function AboutPage() {
         <article className="lg-doc">
           <h1 id="about">About</h1>
           <p>
-            VidLab is one API and one key for every top image, video and audio model. Each request runs on the cheapest provider that can run it, and you pay only when it succeeds.
+            VidsLab is one API and one key for every top image, video and audio model. Each request runs on the cheapest provider that can run it, and you pay only when it succeeds.
           </p>
           <p>
             <a href="/models">See the models</a>
             {" or "}
-            <a href="https://docs.vidlab.ai" rel="noopener noreferrer" target="_blank">read the docs</a>
+            <a href="https://docs.vidslab.ai" rel="noopener noreferrer" target="_blank">read the docs</a>
             .
           </p>
           <h2 id="models-and-authentication">Models and authentication</h2>
@@ -32,7 +32,7 @@ export default function AboutPage() {
             {"Every model, its options and its prices, as JSON. "}
             <code>GET /v1/models</code>
             {" needs no key. The price you see is the listed price. You pay the listed price; if a backup route has to finish a call it can cost more, but never more than was held on your balance when it started, and a failed run costs nothing. See "}
-            <a href="https://docs.vidlab.ai/billing" rel="noopener noreferrer" target="_blank">Billing</a>
+            <a href="https://docs.vidslab.ai/billing" rel="noopener noreferrer" target="_blank">Billing</a>
             .
           </p>
           <p>

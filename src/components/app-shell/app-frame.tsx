@@ -4,15 +4,15 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type 
 
 /**
  * The signed-out app frame (live: api-platform/shell.js `frameHtml(null, def)` + `wireFrame`), used by /status and
- * /systems: the top bar (VidLab, Docs, Support, Log in, Get started, the phone burger), the page column, and the phone
+ * /systems: the top bar (VidsLab, Docs, Support, Log in, Get started, the phone burger), the page column, and the phone
  * menu sheet. Signed out there is no side column, no balance and no Models mega menu; the scrim stays hidden (the live
  * shell only uses it for that menu).
  */
 
 export type AppNav = "models" | "docs" | "pricing" | "systems" | "status";
 
-const DOCS_SITE = "https://docs.vidlab.ai";
-const SUPPORT_MAIL = "support@vidlab.ai";
+const DOCS_SITE = "https://docs.vidslab.ai";
+const SUPPORT_MAIL = "support@vidslab.ai";
 const LOG_IN = "/sign-in?next=%2Fhome";
 const GET_STARTED = "/sign-in?mode=up&next=%2Fhome";
 
@@ -63,9 +63,9 @@ export function AppFrame({ nav, serverPage, children }: { nav: AppNav; serverPag
           <header className="vla-top">
             {/* A plain link on purpose: / is another root layout, so it is a full page load either way, as on the live site. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a className="vla-brand" href="/" aria-label="VidLab API home">
-              <img src="/logo/vidlab-mark-32.png" srcSet="/logo/vidlab-mark-32.png 1x, /logo/vidlab-mark-64.png 2x" alt="" width="22" height="22" draggable="false" />
-              VidLab
+            <a className="vla-brand" href="/" aria-label="VidsLab API home">
+              <img src="/logo/vidslab-mark-32.png" srcSet="/logo/vidslab-mark-32.png 1x, /logo/vidslab-mark-64.png 2x" alt="" width="22" height="22" draggable="false" />
+              VidsLab
             </a>
             <nav className="vla-topnav" aria-label="Main">
               <DocsLink on={nav === "docs"} />
@@ -107,7 +107,7 @@ export function AppFrame({ nav, serverPage, children }: { nav: AppNav; serverPag
       <div className="vla-sheet" id="vla-sheet" hidden={!sheetOpen} onClick={onSheetClick}>
         <div className="vla-sheet__body">
           <nav className="vla-sheet__nav" aria-label="Site">
-            <div className="vla-side__group vla-k">VidLab API</div>
+            <div className="vla-side__group vla-k">VidsLab API</div>
             {SHEET_LINKS.map(([id, label, href]) =>
               href === "docs-site" ? (
                 <DocsLink key={id} on={id === nav} label={label} />

@@ -75,7 +75,7 @@ body.vla .vla-me .vla-dd__menu [role="menuitem"]:hover .vla-me__ic { color: var(
 /* every row of the chip's menu the same height, links and buttons alike */
 body.vla .vla-me .vla-dd__menu [role="menuitem"] { box-sizing: border-box; height: 38px; margin: 0; padding: 0 12px; line-height: 1; }
 
-/* "Bring VidLab into your agent": a small ✕ in its corner; closed, it stays closed (the account remembers) */
+/* "Bring VidsLab into your agent": a small ✕ in its corner; closed, it stays closed (the account remembers) */
 body.vla .vla-bring { position: relative; }
 body.vla .vla-bring__x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--vla-ink-3); cursor: pointer; }
 body.vla .vla-bring__x:hover { background: var(--vla-hover); color: var(--vla-ink); }

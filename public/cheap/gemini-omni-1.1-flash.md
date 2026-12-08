@@ -2,14 +2,14 @@
 
 Prices checked 1 Nov 2026.
 
-Gemini Omni 1.1 Flash on VidLab is $0.043/s at 360p, $0.071/s at 720p, $0.071/s at 1080p.
+Gemini Omni 1.1 Flash on VidsLab is $0.043/s at 360p, $0.071/s at 720p, $0.071/s at 1080p.
 That is 51% under the highest listed rate at 720p (Higgsfield, $0.147, checked 1 Nov 2026).
 
 ## How the published rates compare
 
 ### Text to video
 
-| Setting | VidLab | Higgsfield |
+| Setting | VidsLab | Higgsfield |
 | --- | --- | --- |
 | 360p | $0.043 | $0.049 |
 | 720p | $0.071 | $0.147 |
@@ -28,21 +28,21 @@ That is 51% under the highest listed rate at 720p (Higgsfield, $0.147, checked 1
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"gemini-omni-1.1-flash","input":{"prompt":"A product on a table","resolution":"360p","aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"gemini-omni-1.1-flash","input":{"prompt":"A product on a table","resolution":"360p","aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Gemini Omni 1.1 Flash API cost?
 
-Gemini Omni 1.1 Flash on VidLab is $0.043/s at 360p, $0.071/s at 720p, $0.071/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Gemini Omni 1.1 Flash on VidsLab is $0.043/s at 360p, $0.071/s at 720p, $0.071/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Gemini Omni 1.1 Flash price compare?
+### How does VidsLab's Gemini Omni 1.1 Flash price compare?
 
 That is 51% under the highest listed rate at 720p (Higgsfield, $0.147, checked 1 Nov 2026).
 
@@ -52,4 +52,4 @@ Send POST /v1/estimate with the model id gemini-omni-1.1-flash to price a reques
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

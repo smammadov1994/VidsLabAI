@@ -1,7 +1,7 @@
 /*
- * Tailwind + shadcn layer for the VidLab recreation.
+ * Tailwind + shadcn layer for the VidsLab recreation.
  *
- * The page look comes from VidLab's own stylesheets in /public (loaded by each root
+ * The page look comes from VidsLab's own stylesheets in /public (loaded by each root
  * layout in the original order). They are unlayered, so they always win over anything
  * here. Tailwind's preflight and shadcn's base element rules are left out on purpose:
  * both would change how the original CSS renders (border colours, img display, etc.).
@@ -47,7 +47,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* shadcn tokens mapped onto VidLab's palette (landing/tokens.css --lp-*). The site is dark only. */
+/* shadcn tokens mapped onto VidsLab's palette (landing/tokens.css --lp-*). The site is dark only. */
 :root,
 .dark {
   --background: #050505;

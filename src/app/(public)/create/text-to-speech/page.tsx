@@ -3,11 +3,11 @@ import { PublicShell } from "@/components/site/public-shell";
 
 export const metadata = {
   ...pageMetadata({
-    "title": "Text to Speech API — 3 models from $0.005/s · VidLab",
-    "description": "Text to Speech on the VidLab API: 3 models, from $0.005 per second. One key, one endpoint, and failed generations cost nothing.",
+    "title": "Text to Speech API — 3 models from $0.005/s · VidsLab",
+    "description": "Text to Speech on the VidsLab API: 3 models, from $0.005 per second. One key, one endpoint, and failed generations cost nothing.",
     "path": "/create/text-to-speech",
-    "ogTitle": "VidLab: Text to Speech API — 3 models from $0.005/s",
-    "ogDescription": "Text to Speech on the VidLab API: 3 models, from $0.005 per second. One key, one endpoint, and failed generations cost nothing."
+    "ogTitle": "VidsLab: Text to Speech API — 3 models from $0.005/s",
+    "ogDescription": "Text to Speech on the VidsLab API: 3 models, from $0.005 per second. One key, one endpoint, and failed generations cost nothing."
   }),
 };
 
@@ -17,7 +17,7 @@ export default function CreateTextToSpeechPage() {
     <article>
       <h1 className="vla-h1">Text to Speech API</h1>
       <p>
-        Turn written text into spoken audio you can direct. On VidLab, text to speech runs on 3 models, from $0.005 per second on Seed Audio 1.5. One API key and one endpoint cover all of them, and a failed generation costs nothing.
+        Turn written text into spoken audio you can direct. On VidsLab, text to speech runs on 3 models, from $0.005 per second on Seed Audio 1.5. One API key and one endpoint cover all of them, and a failed generation costs nothing.
       </p>
       <h2>Models for text to speech</h2>
       <table className="vla-table">
@@ -66,7 +66,7 @@ export default function CreateTextToSpeechPage() {
       <p>
         Between them, these models accept clips up to 360 seconds, up to 1 reference images, no audio track. Each model's page lists the exact values it takes and the rate for each option, so check the model you pick rather than the group.
       </p>
-      <h2>How text to speech works on VidLab</h2>
+      <h2>How text to speech works on VidsLab</h2>
       <ol>
         <li>
           {"Send "}
@@ -89,11 +89,11 @@ export default function CreateTextToSpeechPage() {
       <h2>Choosing a model</h2>
       <p>
         {"The cheapest three in this group are Seed Audio 1.5 at $0.005 per second, Seed Audio 1.5 Video to Audio at $0.03 per second, MiniMax Speech 2.8 at $0.09 per 1,000 characters. Price is not the whole decision: check the resolution, the clip length and whether the model takes the input you have. The "}
-        <a href="https://docs.vidlab.ai/price-it-first">pricing guide</a>
+        <a href="https://docs.vidslab.ai/price-it-first">pricing guide</a>
         {" shows how to compare two models on the same request."}
       </p>
       <h2>Frequently asked questions</h2>
-      <h3>How much does Text to Speech cost on VidLab?</h3>
+      <h3>How much does Text to Speech cost on VidsLab?</h3>
       <p>
         Text to Speech runs on 3 models here. The lowest rate is $0.005 per second, on Seed Audio 1.5. Every model's own page lists its options and what each option costs, and POST /v1/estimate prices a request with your exact settings before you submit it.
       </p>
@@ -103,14 +103,14 @@ export default function CreateTextToSpeechPage() {
       </p>
       <h3>What do I send to run text to speech?</h3>
       <p>
-        {"Send POST /v1/generations with the model id in the model field and the inputs in input. The response returns a job id immediately, and GET /v1/generations/{id} reports the status and, on success, the output URLs. One VidLab key calls every model in the catalogue."}
+        {"Send POST /v1/generations with the model id in the model field and the inputs in input. The response returns a job id immediately, and GET /v1/generations/{id} reports the status and, on success, the output URLs. One VidsLab key calls every model in the catalogue."}
       </p>
       <h3>Are failed generations billed?</h3>
       <p>
-        A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
+        A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails; you are charged once, on success. Retry with a new idempotency key after a job reaches a failed state, and keep the original key when you retry a request whose answer you never received.
       </p>
       <p>
-        <a href="/models">Every model on VidLab</a>
+        <a href="/models">Every model on VidsLab</a>
         {" · "}
         <a href="/pricing">All rates</a>
         {" · "}

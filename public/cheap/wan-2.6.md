@@ -2,7 +2,7 @@
 
 Prices checked 2 Nov 2026.
 
-Wan 2.6 on VidLab is $0.07/s at 720p, $0.11/s at 1080p.
+Wan 2.6 on VidsLab is $0.07/s at 720p, $0.11/s at 1080p.
 We don't have another platform's price for this model yet.
 
 
@@ -18,21 +18,21 @@ We don't have another platform's price for this model yet.
 ## Call it
 
 ```
-curl -s https://vidlab.ai/v1/estimate \
+curl -s https://vidslab.ai/v1/estimate \
   -H "content-type: application/json" \
   -d '{"model":"wan-2.6","input":{"prompt":"A product on a table","resolution":"720p","aspect_ratio":"9:16"}}'
 
-curl -s https://vidlab.ai/v1/generations \
-  -H "authorization: Bearer $VIDLAB_API_KEY" \
+curl -s https://vidslab.ai/v1/generations \
+  -H "authorization: Bearer $VIDSLAB_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"wan-2.6","input":{"prompt":"A product on a table","resolution":"720p","aspect_ratio":"9:16"}}'
 ```
 
 ### How much does the Wan 2.6 API cost?
 
-Wan 2.6 on VidLab is $0.07/s at 720p, $0.11/s at 1080p. A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+Wan 2.6 on VidsLab is $0.07/s at 720p, $0.11/s at 1080p. A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
 
-### How does VidLab's Wan 2.6 price compare?
+### How does VidsLab's Wan 2.6 price compare?
 
 We don't have another platform's price for this model yet.
 
@@ -42,4 +42,4 @@ Send POST /v1/estimate with the model id wan-2.6 to price a request before you s
 
 ### Are failed generations billed?
 
-A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.

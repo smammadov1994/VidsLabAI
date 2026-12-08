@@ -2,7 +2,7 @@
 
 Prices checked 2 Nov 2026.
 
-The lowest VidLab rate for 26 models, each linked to its own price page. Failed generations cost nothing.
+The lowest VidsLab rate for 26 models, each linked to its own price page. Failed generations cost nothing.
 
 | Model | From |
 | --- | --- |

@@ -108,7 +108,7 @@ export function PricingWhy({ seedance }: { seedance: CatalogModel | null }) {
   );
 }
 
-/** VidLab against the alternatives: the headline models at the same setting, side by side, with the saving. */
+/** VidsLab against the alternatives: the headline models at the same setting, side by side, with the saving. */
 export function PricingCompare({ data }: { data: ReturnType<typeof compareRows> }) {
   const { rows, rivals, names } = data;
   if (!rows.length) return null;
@@ -117,7 +117,7 @@ export function PricingCompare({ data }: { data: ReturnType<typeof compareRows> 
       <div className="vlpr-sec__head">
         <Kicker n="02" label="Compare" />
         <h2 className="vlpr-sec__h" id="vlpr-cmp-h">
-          VidLab against the alternatives
+          VidsLab against the alternatives
         </h2>
         <p className="vlpr-sec__lede">The same model at the same setting, side by side.</p>
       </div>
@@ -127,7 +127,7 @@ export function PricingCompare({ data }: { data: ReturnType<typeof compareRows> 
             <tr>
               <th scope="col">Model</th>
               <th scope="col" className="vlpr-cmp__us">
-                VidLab
+                VidsLab
               </th>
               {rivals.map((k) => (
                 <th key={k} scope="col">
@@ -149,8 +149,8 @@ export function PricingCompare({ data }: { data: ReturnType<typeof compareRows> 
                     </span>
                   </a>
                 </th>
-                <td className="vlpr-cmp__us vla-mono" data-label="VidLab">
-                  {usd(r.by.vidlab.p)}
+                <td className="vlpr-cmp__us vla-mono" data-label="VidsLab">
+                  {usd(r.by.vidslab.p)}
                 </td>
                 {rivals.map((k) =>
                   r.by[k] ? (
@@ -177,7 +177,7 @@ export function PricingCompare({ data }: { data: ReturnType<typeof compareRows> 
 
 const FAQ: [string, React.ReactNode][] = [
   [
-    "How much does VidLab cost?",
+    "How much does VidsLab cost?",
     <>
       You pay per generation: per image, per second of video or per run, at the price on this page. There is no subscription, no seat price and no minimum. Top up once from $10, spend it on any model, and only the runs that succeed are charged. The exact price of each call comes back on the call itself as <code>price_usd</code>.
     </>,
@@ -187,7 +187,7 @@ const FAQ: [string, React.ReactNode][] = [
     "The lowest price on every model, or you don't pay. Every call runs the model at its full quality, and if a run fails we try it again for you. A run that fails costs you nothing.",
   ],
   [
-    "Why is VidLab cheaper?",
+    "Why is VidsLab cheaper?",
     "We keep every model at the lowest price we can and add nothing on top: no subscription, no seats, no platform fee. You pay the listed price per image or per second, and only for the runs that work (a run a backup route has to finish can cost more, never more than was held on your balance when it started).",
   ],
   ["Is it the same model and the same quality?", "Yes. The same model at its full settings, on every call. The quality never drops to make a price work."],
@@ -197,11 +197,11 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     "Does this work with my stack?",
-    "Yes. VidLab is one REST API with one key, so anything that can send an HTTP request can use it: your backend, a no-code tool or an AI agent. Agents call it with your key and the VidLab skill.",
+    "Yes. VidsLab is one REST API with one key, so anything that can send an HTTP request can use it: your backend, a no-code tool or an AI agent. Agents call it with your key and the VidsLab skill.",
   ],
   [
     "I already use another API. How do I switch?",
-    "Tell your coding agent to do it. Copy the prompt at the top of this page into Claude Code, Cursor or Codex, then ask it to switch your image and video calls to VidLab and keep the same models.",
+    "Tell your coding agent to do it. Copy the prompt at the top of this page into Claude Code, Cursor or Codex, then ask it to switch your image and video calls to VidsLab and keep the same models.",
   ],
   [
     "How do you compare to other platforms?",
@@ -209,12 +209,12 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     "Can my AI agent use it?",
-    "Yes. Give Claude Code, Codex, Cursor or any agent your API key and the VidLab skill. Copy the prompt at the top of this page to start.",
+    "Yes. Give Claude Code, Codex, Cursor or any agent your API key and the VidsLab skill. Copy the prompt at the top of this page to start.",
   ],
   [
     "Who do I talk to?",
     <>
-      Email <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>. A person answers.
+      Email <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>. A person answers.
     </>,
   ],
 ];
@@ -232,7 +232,7 @@ export function PricingFaq() {
           Questions, answered
         </h2>
         <p className="vlpr-sec__lede">
-          Anything else, email <a href="mailto:support@vidlab.ai">support@vidlab.ai</a>. A person answers.
+          Anything else, email <a href="mailto:support@vidslab.ai">support@vidslab.ai</a>. A person answers.
         </p>
       </div>
       <div className="vlpr-faq__list">

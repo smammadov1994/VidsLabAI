@@ -67,7 +67,7 @@
 .vls-facts strong { color: #fff; font: 500 28px/1 var(--lp-font-body); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .vls-facts span { color: var(--vls-muted); font-size: 13px; }
 
-/* the bars: one per platform, cheapest first, VidLab's in white */
+/* the bars: one per platform, cheapest first, VidsLab's in white */
 .vls-meters { display: grid; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
 .vls-meters li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 74px; align-items: center; gap: 12px; color: var(--vls-muted); font-size: 13.5px; }
 .vls-meters__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -116,7 +116,7 @@
 .vls-table tbody tr:hover > * { background: rgba(255, 255, 255, .02); }
 .vls-table td.is-low { color: #fff; font-weight: 600; }
 .vls-table td.is-low::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--vls-good); vertical-align: middle; }
-/* VidLab's own row: lit */
+/* VidsLab's own row: lit */
 .vls-table tr.is-us > * { background: rgba(255, 255, 255, .055); }
 .vls-table tr.is-us > th { box-shadow: inset 3px 0 0 #fff; }
 .vls-table tr.is-us td { color: #fff; }

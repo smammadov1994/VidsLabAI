@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AGENT_PROMPT } from "@/data/home";
 
-const LABEL = "Copy a prompt that sets up your agent with VidLab";
+const LABEL = "Copy a prompt that sets up your agent with VidsLab";
 
 async function copy(text: string) {
   try {
@@ -110,7 +110,7 @@ export function CopyPrompt() {
             <a ref={link} href="/sign-in?mode=up&next=%2Fwelcome">
               Sign up
             </a>
-            {" to get your API key for VIDLAB_API_KEY."}
+            {" to get your API key for VIDSLAB_API_KEY."}
           </>
         )}
       </p>

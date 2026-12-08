@@ -6,7 +6,7 @@ export const metadata = {
     "title": "Gemini Omni 1.2 Flash vs Seedance 2.5 Boost API price",
     "description": "At 1080p, Gemini Omni 1.2 Flash is $0.049 per second and Seedance 2.5 Boost is $0.27 per second. Failed generations cost nothing.",
     "path": "/compare/gemini-omni-1.2-flash-vs-seedance-2.5-boost",
-    "ogTitle": "VidLab: Gemini Omni 1.2 Flash vs Seedance 2.5 Boost API price",
+    "ogTitle": "VidsLab: Gemini Omni 1.2 Flash vs Seedance 2.5 Boost API price",
     "ogDescription": "At 1080p, Gemini Omni 1.2 Flash is $0.049 per second and Seedance 2.5 Boost is $0.27 per second. Failed generations cost nothing.",
     "robots": "noindex,follow"
   }),
@@ -33,7 +33,7 @@ export default function CompareGeminiOmni12FlashVsSeedance25BoostPage() {
             </p>
             <div className="vls-cta">
               <a className="lp-btn lp-btn--primary vls-btn" href="/sign-in?mode=up&next=%2Fapi-keys">Get an API key</a>
-              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidlab.ai/" target="_blank" rel="noopener">View docs</a>
+              <a className="lp-btn vls-btn vls-btn--alt" href="https://docs.vidslab.ai/" target="_blank" rel="noopener">View docs</a>
             </div>
             <p className="vls-checked">
               <span className="vls-checked__dot" aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function CompareGeminiOmni12FlashVsSeedance25BoostPage() {
                 </div>
                 <span className="vls-vs__mid" aria-hidden="true">vs</span>
                 <div className="vls-vs__side">
-                  <span className="vls-vs__maker">VidLab</span>
+                  <span className="vls-vs__maker">VidsLab</span>
                   <span className="vls-vs__name">Seedance 2.5 Boost</span>
                   <span className="vls-big">
                     $0.27
@@ -189,7 +189,7 @@ export default function CompareGeminiOmni12FlashVsSeedance25BoostPage() {
           </div>
           <nav className="vls-chips" aria-label="Related">
             <a href="/models/google/gemini-omni-1.2-flash">Gemini Omni 1.2 Flash</a>
-            <a href="/models/vidlab/seedance-2.5-boost">Seedance 2.5 Boost</a>
+            <a href="/models/vidslab/seedance-2.5-boost">Seedance 2.5 Boost</a>
             <a href="/compare">All comparisons</a>
           </nav>
         </section>
@@ -209,7 +209,7 @@ export default function CompareGeminiOmni12FlashVsSeedance25BoostPage() {
             <div className="vls-qa">
               <h3>Are failed generations billed?</h3>
               <p>
-                A failed generation costs nothing. VidLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
+                A failed generation costs nothing. VidsLab holds the price while a call runs and releases the hold if the call fails. You are charged once, on success.
               </p>
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function CompareGeminiOmni12FlashVsSeedance25BoostPage() {
             </div>
           </div>
         </section>
-        <nav className="vls-chips" aria-label="More from VidLab">
+        <nav className="vls-chips" aria-label="More from VidsLab">
           <a href="/models">Models</a>
           <a href="/pricing">Pricing</a>
           <a href="/create">Jobs</a>
