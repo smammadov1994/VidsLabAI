@@ -1,0 +1,27 @@
+/* VidLab API platform: Status (pages/status.js). Prefix: vls-. */
+.vls-head { margin-bottom: 24px; }
+.vls-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vls-count { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 18px 24px; overflow: hidden; }
+.vls-count::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--vla-ok); }
+.vls-count--degraded::before { background: var(--vla-warn); }
+.vls-count--down::before { background: var(--vla-bad); }
+.vls-count__n { font: 500 30px/1 var(--vla-font-display); font-variant-numeric: tabular-nums; }
+.vls-bar { display: flex; margin: 20px 0 12px; max-width: 100%; overflow-x: auto; }
+.vls-list { overflow: hidden; }
+.vls-model { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-weight: 500; }
+.vls-model:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.vls-kind { color: var(--vla-ink-2); }
+.vls-state { width: 1%; white-space: nowrap; text-align: right; }
+.vls-table th.vls-state { text-align: right; }
+.vls-none { color: var(--vla-ink-3); }
+
+@media (max-width: 700px) {
+  .vls-counts { gap: 8px; }
+  .vls-count { padding: 14px 12px 14px 16px; }
+  .vls-count .vla-k { font-size: 10px; letter-spacing: .08em; }
+  .vls-count__n { font-size: 24px; }
+  .vls-table th,
+  .vls-table td { padding-left: 14px; padding-right: 14px; }
+  .vls-kind { display: none; }
+  .vls-bar .vla-tab { padding: 0 11px; }
+}
